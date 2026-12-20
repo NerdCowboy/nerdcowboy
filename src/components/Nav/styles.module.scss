@@ -27,9 +27,12 @@ $navMobile: '>330px';
 }
 
 .socialLink {
-  display: block;
+  display: inline-flex;
+  align-items: center;
   color: $brown-1000;
-  transition: fill, color 0.2s ease-in-out;
+  transition:
+    fill,
+    color 0.2s ease-in-out;
   padding: rem(10px 10px 5px);
 
   @include media('>xxs') {

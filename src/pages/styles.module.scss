@@ -37,14 +37,15 @@ $homeAboveMobile: '>550px';
   }
 }
 
-// 1. Override Gatsby default so we can add borders
-// 2. Adjust for outside border
+// Circle crop + gradient ring (wrapper around Astro <Image>, like Gatsby StaticImage)
 .borderCircleImg {
+  position: relative;
+  display: block;
   border-radius: 50%;
-  overflow: visible !important; // 1
-  width: calc(100% - #{rem(10px)}) !important; // 2
+  overflow: visible;
+  width: calc(100% - #{rem(10px)});
 
-  &:after {
+  &::after {
     content: '';
     border-radius: 50%;
     position: absolute;
@@ -55,7 +56,7 @@ $homeAboveMobile: '>550px';
     border: solid 0.2em $text-color;
   }
 
-  &:before {
+  &::before {
     content: '';
     border-radius: 50%;
     position: absolute;
@@ -64,6 +65,7 @@ $homeAboveMobile: '>550px';
     bottom: 0;
     left: 0;
     z-index: 1;
+    pointer-events: none;
     background-image: linear-gradient(
       -31deg,
       rgba(67, 39, 16, 0.5) 22%,
@@ -73,6 +75,9 @@ $homeAboveMobile: '>550px';
   }
 
   img {
+    display: block;
+    width: 100%;
+    height: auto;
     border-radius: 50%;
     filter: grayscale(100%);
   }

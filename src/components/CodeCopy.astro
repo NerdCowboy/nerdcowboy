@@ -1,0 +1,10 @@
+---
+/** Adds one-click copy buttons to Shiki-highlighted code blocks. */
+---
+
+<script>
+  import { enhanceCodeCopy } from '../lib/enhanceCodeCopy'
+
+  enhanceCodeCopy()
+  document.addEventListener('astro:page-load', enhanceCodeCopy)
+</script>

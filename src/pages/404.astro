@@ -1,0 +1,29 @@
+---
+import { Button } from '../components/library/Button'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import classNames from 'classnames'
+import styles from './404/styles.module.scss'
+import tumbleweed from './404/images/404-tumbleweed.svg'
+
+
+---
+
+<BaseLayout title="404: Not Found">
+  <div class="textWidth tac">
+    <header class="pageHeader">
+      <h1 class="pageTitle">This page is a goner</h1>
+    </header>
+    <img
+      src={tumbleweed.src ?? tumbleweed}
+      alt="Tumbleweed with 404 in the middle"
+      class={classNames(styles.tumbleweed, 'no-box-shadow')}
+    />
+    <p>
+      Real sorry, but there's nothing to see in these parts. The page you tried
+      to visit was moved or deleted.
+    </p>
+    <p>You can use the top navigation to try to find it.</p>
+    <p>Or if you know a page should be here, please report it.</p>
+    <Button variant="primary" to="/contact/">Report broken page</Button>
+  </div>
+</BaseLayout>

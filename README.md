@@ -1,11 +1,22 @@
-# gatsby-starter-blog
+# Nerd Cowboy
 
-Gatsby starter for creating a blog
+Personal site of Brent Larson — built with [Astro](https://astro.build/), React islands, and MDX.
 
-### Howdy! 🤠
+```bash
+nvm use   # Node 26+
+pnpm install
+pnpm dev
+```
 
-Nerd Cowboy is the personal website of Brent Larson.
+| Script         | Description                                           |
+| -------------- | ----------------------------------------------------- |
+| `pnpm dev`     | Local development server                              |
+| `pnpm build`   | Production build → `dist/`                            |
+| `pnpm preview` | Preview production build                              |
+| `pnpm lint`    | Oxlint (`@cloudflare/oxlint-config` + all categories) |
+| `pnpm fmt`     | Format with Oxfmt                                     |
+| `pnpm test`    | Vitest unit tests                                     |
+| `pnpm check`   | Format check + lint + tests + `astro check`           |
+| `pnpm noIndex` | Build with `Disallow: /` robots (Netlify previews)    |
 
-Viewing source these days can be difficult with modern tooling, so I've published my site so you can take a gander.
-
-If you find any issues, please submit a pull request or [send me a message](https://nerdcowboy.com/contact).
+Content lives in `content/blog` and `content/pages`. Drafts go in `content/blog/drafts` (gitignored).

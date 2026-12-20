@@ -6,8 +6,6 @@ date: '2020-09-12'
 tags: css, webdev
 ---
 
-import Button from '../../../src/components/library/Button'
-
 Underlined links are as old as the web itself. The underline gives affordance to users that it will link somewhere else. By default, all links are underlined and that's good enough for a lot of websites.
 
 However, adding a little bit of motion to an underline can create a delightful micro-animation that can help bring your website to life. (did I buzzword right?)
@@ -167,7 +165,8 @@ Since everything else for the lines are the same, we just need to adjust their p
 ```css
 a {
   color: saddlebrown;
-  background-image: linear-gradient(#d99a5a, #d99a5a), linear-gradient(#d99a5a, #d99a5a);
+  background-image:
+    linear-gradient(#d99a5a, #d99a5a), linear-gradient(#d99a5a, #d99a5a);
   background-size: 0% 0.1em;
   background-position-y: 100%;
   background-position-x: 0%, 100%;
@@ -197,8 +196,11 @@ If you do want an underline to always be present, you can still use the first fo
 */
 a {
   color: saddlebrown;
-  background-image: linear-gradient(#d99a5a, #d99a5a), linear-gradient(saddlebrown, saddlebrown);
-  background-size: 0% 0.1em, 100% 0.1em;
+  background-image:
+    linear-gradient(#d99a5a, #d99a5a), linear-gradient(saddlebrown, saddlebrown);
+  background-size:
+    0% 0.1em,
+    100% 0.1em;
   background-position-y: 100%;
   background-repeat: no-repeat;
   transition: background-size 0.2s ease-in-out;
@@ -215,7 +217,9 @@ a {
 .slide-in-back:hover,
 .slide-in-back:focus,
 .slide-in-back:active {
-  background-size: 100% 0.1em, 100% 0.1em;
+  background-size:
+    100% 0.1em,
+    100% 0.1em;
 }
 
 /*
@@ -228,7 +232,9 @@ a {
 .slide-in-out:hover,
 .slide-in-out:focus,
 .slide-in-out:active {
-  background-size: 100% 0.1em, 100% 0.1em;
+  background-size:
+    100% 0.1em,
+    100% 0.1em;
   background-position-x: 0%;
 }
 
@@ -242,25 +248,32 @@ a {
 .slide-middle-out:hover,
 .slide-middle-out:focus,
 .slide-middle-out:active {
-  background-size: 100% 0.1em, 100% 0.1em;
+  background-size:
+    100% 0.1em,
+    100% 0.1em;
 }
 
 /*
 // Slide to middle
 */
 .slide-to-middle {
-  background-image: linear-gradient(#d99a5a, #d99a5a), linear-gradient(
-      #d99a5a,
-      #d99a5a
-    ), linear-gradient(saddlebrown, saddlebrown);
-  background-size: 0% 0.1em, 0% 0.1em, 100% 0.1em;
+  background-image:
+    linear-gradient(#d99a5a, #d99a5a), linear-gradient(#d99a5a, #d99a5a),
+    linear-gradient(saddlebrown, saddlebrown);
+  background-size:
+    0% 0.1em,
+    0% 0.1em,
+    100% 0.1em;
   background-position-x: 0%, 100%;
 }
 
 .slide-to-middle:hover,
 .slide-to-middle:focus,
 .slide-to-middle:active {
-  background-size: 100% 0.1em, 100% 0.1em, 100% 0.1em;
+  background-size:
+    100% 0.1em,
+    100% 0.1em,
+    100% 0.1em;
 }
 ```
 

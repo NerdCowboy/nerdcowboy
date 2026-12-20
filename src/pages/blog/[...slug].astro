@@ -1,0 +1,99 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import type { GetStaticPathsResult } from 'astro'
+import {
+  blogSlug,
+  getBlogPostsSorted,
+  isPublishedBlogEntry,
+} from '../../lib/articles'
+import { getCollection, render } from 'astro:content'
+import { IconGithub } from '../../components/Icons'
+import { mdxComponents } from '../../components/mdx-components'
+import { REPO } from '../../consts'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import cx from 'classnames'
+import styles from '../../templates/blog-post-styles.module.scss'
+
+interface Props {
+  post: CollectionEntry<'blog'>
+}
+
+export const getStaticPaths = async (): Promise<GetStaticPathsResult> => {
+  const posts = await getCollection('blog', isPublishedBlogEntry)
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }))
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+const posts = await getBlogPostsSorted()
+const index = posts.findIndex((entry) => entry.id === post.id)
+
+let previous = null
+if (index < posts.length - 1) {
+  previous = posts[index + 1]
+}
+
+let next = null
+if (index > 0) {
+  next = posts[index - 1]
+}
+
+const formattedDate = post.data.date.toLocaleDateString('en-US', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+})
+const editUrl = `${REPO.baseUrl}${REPO.editContentPath}/blog/${post.id}/index.mdx`
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description || post.data.subtitle}
+>
+  <header class="pageHeader">
+    <h1 class="pageTitle">{post.data.title}</h1>
+    {post.data.subtitle && <p class="pageSubTitle">{post.data.subtitle}</p>}
+    <div class={styles.postInfo}>
+      <p class={styles.date}>{formattedDate}</p>
+      <a
+        class={cx(styles.editLink, 'actualLink')}
+        href={editUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <IconGithub /> <span class="fauxLink">Edit Post</span>
+      </a>
+    </div>
+  </header>
+  <div class="textWidth">
+    <Content components={mdxComponents} />
+  </div>
+
+  <ul class={cx('resetList', styles.articleNav)}>
+    {
+      previous && (
+        <li>
+          <div class={styles.prevNextLabel}>Prev Post:</div>
+          <a href={blogSlug(previous)} rel="prev">
+            ← {previous.data.title}
+          </a>
+          {previous.data.description}
+        </li>
+      )
+    }
+    {
+      next && (
+        <li>
+          <div class={styles.prevNextLabel}>Next Post:</div>
+          <a href={blogSlug(next)} rel="next">
+            {next.data.title} →
+          </a>
+          {next.data.description}
+        </li>
+      )
+    }
+  </ul>
+</BaseLayout>

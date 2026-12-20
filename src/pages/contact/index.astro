@@ -1,0 +1,30 @@
+---
+import { ContactForm } from '../../components/ContactForm'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="Contact">
+  <header class="pageHeader">
+    <h1 class="pageTitle">Contact</h1>
+    <p class="pageSubTitle">
+      Want to talk shop or just say howdy?
+      <br />
+      Fill in your info down yonder and I'll get back to you right quick.
+    </p>
+  </header>
+
+  <!-- Static form for Netlify detection at build time -->
+  <form
+    name="contact"
+    data-netlify="true"
+    data-netlify-honeypot="bot-field"
+    hidden
+    aria-hidden="true"
+  >
+    <input type="text" name="name" />
+    <input type="email" name="email" />
+    <textarea name="message"></textarea>
+  </form>
+
+  <ContactForm client:load />
+</BaseLayout>

@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { CAREER_START_YEAR } from '../../consts'
+import cx from 'classnames'
+import headshot from '../../media/images/headshot-wide.jpg'
+import styles from './styles.module.scss'
+
+const yearsOfExperience = new Date().getFullYear() - CAREER_START_YEAR
+---
+
+<BaseLayout
+  title="About"
+  description="Brent Larson wrangles code and pixels at Hearst Magazines as a Tech Lead"
+>
+  <header class={cx('pageHeader', styles.aboutHeader)}>
+    <h1 class="pageTitle">About Me</h1>
+    <p class="pageSubTitle">
+      I wrangle code and pixels at{' '}
+      <a href="https://www.hearst.com/magazines">Hearst Magazines</a> as a Tech
+      Lead
+    </p>
+  </header>
+
+  <div class={styles.headshotWrapper}>
+    <div class={styles.headshot}>
+      <Image
+        src={headshot}
+        alt="Headshot of me looking dapper"
+        widths={[800, 1200, 1600]}
+        sizes="100vw"
+        loading="eager"
+      />
+    </div>
+  </div>
+
+  <div class="textWidth">
+    <h2>What I Do</h2>
+    <p>
+      While earning a degree in Graphic Communications from Minnesota State
+      University Moorhead, I discovered I didn’t have to choose between design
+      and development.
+    </p>
+    <p>
+      Designing and coding for over {yearsOfExperience} years has allowed me to acquire a wide
+      breadth of skills that help me bring ideas to life quickly and to think of
+      creative solutions to complex problems.
+    </p>
+    <h3>How I Work</h3>
+    <p>
+      Many designers get stuck in the trap of creating design artifacts that get
+      them no closer to a solution. When I create mockups, I refer to them as
+      "conversation pieces." They’re meant to be iterated on and adjusted to
+      meet deadlines.
+    </p>
+    <p>I do my best to never waste time.</p>
+    <p>
+      I loosely follow a{' '}
+      <a
+        href="https://www.scaledagileframework.com/lean-ux/"
+        rel="noopener noreferrer"
+      >
+        Lean UX model
+      </a>{' '}
+      by creating a prototype (clickable or coded) and regularly testing it to
+      ensure no time is wasted going too far down the wrong path.
+    </p>
+    <p>
+      Through research-led UI/UX design decisions, I’m able to design clean,
+      accessible, intuitive, and professionally polished user interfaces.
+    </p>
+    <p>
+      <a href="/my-design-process/">Read more about my design process</a>
+    </p>
+    <p>
+      Historically, my expertise has been in front-end development, especially
+      CSS and{' '}
+      <a href="https://react.dev/" rel="noopener noreferrer">React</a>. I’m
+      also a designer, so I think about the user at every step. This site is
+      built with{' '}
+      <a href="https://astro.build/" rel="noopener noreferrer">Astro</a>, and I
+      use AI tools to move faster across the stack.
+    </p>
+    <p>
+      These days, my focus has shifted more toward solving system-level
+      problems. I’m currently leading our AI software factory initiative at
+      Hearst, where I run a team of bots that monitor every part of the
+      development workflow, including catching issues, suggesting improvements,
+      and surfacing what actually needs my attention.
+    </p>
+    <p>
+      Accessibility isn’t an afterthought for me. I make sure AI-generated code
+      uses semantic HTML, proper ARIA labels, and good color contrast. Since
+      code is easier than ever to write, I focus on making it durable and making
+      sure the interface works for everyone.
+    </p>
+    <h3>Getting Personal</h3>
+    <p>
+      I grew up on a small dairy farm in Minnesota. Farming was never really my
+      thing, so when my dad bought a Windows 3.1 computer to help with his
+      accounting, it opened up a whole world for me.
+    </p>
+    <p>
+      I’m currently living in Phoenix, Arizona, with my beautiful wife,
+      Kimberly, and our derpy dog, Winston.
+    </p>
+    <p>
+      When I’m not learning more about design and development, I like to work
+      out, hike, play/watch sports, cook, make cocktails, garden, and study
+      languages.
+    </p>
+  </div>
+</BaseLayout>
