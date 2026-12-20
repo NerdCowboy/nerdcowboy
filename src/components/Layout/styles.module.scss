@@ -2,6 +2,23 @@
   display: grid;
   grid-template-rows: auto 1fr auto;
   min-height: 100vh;
+  position: relative;
+}
+
+.skipLink {
+  position: absolute;
+  top: rem(-40px);
+  left: rem(10px);
+  z-index: 100;
+  padding: rem(8px) rem(16px);
+  background: $brown-1000;
+  color: $white;
+  text-decoration: none;
+  border-radius: rem(3px);
+
+  &:focus {
+    top: rem(10px);
+  }
 }
 
 .container {

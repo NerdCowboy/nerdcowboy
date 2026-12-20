@@ -1,0 +1,180 @@
+---
+import { ArticlesPreview } from './ArticlesPreview'
+import { Button } from './library/Button'
+import { getBlogPostsSorted, toArticlePreview } from '../lib/articles'
+import { homeMedia } from './home/media'
+import { IconCircleRightArrow } from './Icons'
+import { Image } from 'astro:assets'
+import cx from 'classnames'
+import styles from '../pages/styles.module.scss'
+
+const posts = await getBlogPostsSorted()
+const previewArticles = posts.slice(0, 2).map((post) => toArticlePreview(post))
+
+const {
+  CvsLogo,
+  headshot,
+  recommendationBas,
+  recommendationJared,
+  recommendationRoland,
+  TivityLogo,
+  Twenty47Logo,
+  WalmartLogo,
+} = homeMedia
+---
+
+<div>
+  <div class={styles.intro}>
+    <div class={styles.headshotWrapper}>
+      <div class={cx(styles.borderCircleImg, styles.headshotImg)}>
+        <Image
+          alt="Headshot of me looking dapper"
+          height={320}
+          loading="eager"
+          src={headshot}
+          widths={[160, 320]}
+          width={320}
+        />
+      </div>
+    </div>
+    <div class={styles.introCopy}>
+      <h1>Howdy! I’m Brent Larson</h1>
+      <p>
+        I wrangle code and pixels at{' '}
+        <a href="https://www.hearst.com/magazines">Hearst Magazines</a> as a
+        Tech Lead
+      </p>
+    </div>
+  </div>
+
+  <div class={styles.workedWith}>
+    <h2 class={cx(styles.capsTitle, styles.workedWithTitle)}>
+      I’ve Worked With
+    </h2>
+    <div class={styles.logos}>
+      <WalmartLogo />
+      <div class={styles.border}></div>
+      <TivityLogo />
+      <div class={styles.border}></div>
+      <Twenty47Logo className={styles.twenty47Logo} />
+      <div class={styles.border}></div>
+      <CvsLogo />
+    </div>
+  </div>
+
+  <div class={styles.quotes}>
+    <blockquote class={styles.quote}>
+      <p>
+        Brent has an incredible talent for arranging a complex set of pieces
+        into an intuitive product.
+      </p>
+      <footer>
+        <cite>
+          <a
+            class={styles.quoteLink}
+            href="https://linkedin.com/in/nerdcowboy#recommendations"
+            title="View on LinkedIn"
+          >
+            <div class={styles.quoteImgWrapper}>
+              <div class={styles.borderCircleImg}>
+                <Image
+                  alt="Jared Ray"
+                  height={80}
+                  src={recommendationJared}
+                  widths={[40, 80]}
+                  width={80}
+                />
+              </div>
+            </div>
+            <span>
+              <span class={styles.quoteAuthorName}>Jared Ray</span>
+              <span class={styles.quoteAuthorTitle}>
+                Fmr. Manager of Marketing & Client Services at SyCara Local
+              </span>
+            </span>
+          </a>
+        </cite>
+      </footer>
+    </blockquote>
+
+    <blockquote class={styles.quote}>
+      <p>Working with Brent feels like working with a team of 2 to 3 people.</p>
+      <footer>
+        <cite>
+          <a
+            class={styles.quoteLink}
+            href="https://linkedin.com/in/nerdcowboy#recommendations"
+            title="View on LinkedIn"
+          >
+            <div class={styles.quoteImgWrapper}>
+              <div class={styles.borderCircleImg}>
+                <Image
+                  alt="Bas Van Helvoort"
+                  height={80}
+                  src={recommendationBas}
+                  widths={[40, 80]}
+                  width={80}
+                />
+              </div>
+            </div>
+            <span>
+              <span class={styles.quoteAuthorName}>Bas Van Helvoort</span>
+              <span class={styles.quoteAuthorTitle}>
+                Fmr. Product Manager at [24]7.ai
+              </span>
+            </span>
+          </a>
+        </cite>
+      </footer>
+    </blockquote>
+
+    <blockquote class={styles.quote}>
+      <p>
+        Brent is an amazing colleague to work with, and expertly comes up with
+        new solutions to complex problems.
+      </p>
+      <footer>
+        <cite>
+          <a
+            class={styles.quoteLink}
+            href="https://linkedin.com/in/nerdcowboy#recommendations"
+            title="View on LinkedIn"
+          >
+            <div class={styles.quoteImgWrapper}>
+              <div class={styles.borderCircleImg}>
+                <Image
+                  alt="Roland Coops"
+                  height={80}
+                  src={recommendationRoland}
+                  widths={[40, 80]}
+                  width={80}
+                />
+              </div>
+            </div>
+            <span>
+              <span class={styles.quoteAuthorName}>Roland Coops</span>
+              <span class={styles.quoteAuthorTitle}>
+                Fmr. Frontend Developer at [24]7.ai
+              </span>
+            </span>
+          </a>
+        </cite>
+      </footer>
+    </blockquote>
+  </div>
+
+  <div class={styles.ctaSection}>
+    <p>Want to talk shop or say howdy?</p>
+    <Button to="/contact/" variant="primary">Get in Touch</Button>
+  </div>
+
+  <div class={styles.blogPreview}>
+    <header class={styles.blogHeader}>
+      <h2 class={cx(styles.capsTitle, styles.blogTitle)}>Nerd Posts</h2>
+      <a class={styles.viewAllLink} href="/blog/">
+        View All <IconCircleRightArrow />
+      </a>
+    </header>
+    <ArticlesPreview articles={previewArticles} />
+  </div>
+</div>

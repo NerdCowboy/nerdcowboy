@@ -5,10 +5,12 @@
   font-weight: 700;
   /* prettier-ignore */
   unicode-range: U+0020-007F;
-  src: local('Patua One'), local('PatuaOne-Regular'),
+  src:
+    local('Patua One'),
+    local('PatuaOne-Regular'),
     url('../media/fonts/patua-one-v10-latin-regular.woff2') format('woff2'),
     /* Chrome 26+, Opera 23+, Firefox 39+ */
-      url('../media/fonts/patua-one-v10-latin-regular.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
+    url('../media/fonts/patua-one-v10-latin-regular.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }
 
 /* libre-franklin-300 - latin */
@@ -18,10 +20,12 @@
   font-weight: 300;
   /* prettier-ignore */
   unicode-range: U+0020-007F;
-  src: local('Libre Franklin Light'), local('LibreFranklin-Light'),
+  src:
+    local('Libre Franklin Light'),
+    local('LibreFranklin-Light'),
     url('../media/fonts/libre-franklin-v4-latin-300.woff2') format('woff2'),
     /* Chrome 26+, Opera 23+, Firefox 39+ */
-      url('../media/fonts/libre-franklin-v4-latin-300.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
+    url('../media/fonts/libre-franklin-v4-latin-300.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }
 
 /* libre-franklin-700 - latin */
@@ -31,10 +35,12 @@
   font-weight: 700;
   /* prettier-ignore */
   unicode-range: U+0020-007F;
-  src: local('Libre Franklin Bold'), local('LibreFranklin-Bold'),
+  src:
+    local('Libre Franklin Bold'),
+    local('LibreFranklin-Bold'),
     url('../media/fonts/libre-franklin-v4-latin-700.woff2') format('woff2'),
     /* Chrome 26+, Opera 23+, Firefox 39+ */
-      url('../media/fonts/libre-franklin-v4-latin-700.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
+    url('../media/fonts/libre-franklin-v4-latin-700.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }
 
 html {
@@ -45,8 +51,8 @@ main {
   //
   // Links
   //
-  p a:not([class^='styles-module--button']):not(.gatsby-resp-image-link),
-  li a:not([class^='styles-module--button']):not(.gatsby-resp-image-link),
+  p a:not([class*='button']):not(.astro-image),
+  li a:not([class*='button']):not(.astro-image),
   .underlineLink {
     --underlineDeg: 179.5deg;
     --underlineHeight: 10;
@@ -77,6 +83,9 @@ main {
   img {
     box-shadow: rem(0 2px 10px -2px) rgba($brown-1000, 0.2);
     width: 100%;
+    margin-top: $space5;
+    margin-bottom: $space5;
+    border-radius: 0.3125rem;
   }
 
   //
@@ -91,18 +100,6 @@ main {
   h4 {
     margin-top: $space4;
     margin-bottom: $space2;
-  }
-
-  .gatsby-resp-image-wrapper {
-    margin-top: $space5;
-    margin-bottom: $space5;
-    box-shadow: rem(0 0 10px) rgba($brown-1000, 0.1);
-    // Match default for regular images
-    border-radius: 0.3125rem;
-
-    > span {
-      border-radius: 0.3125rem;
-    }
   }
 }
 
@@ -123,6 +120,40 @@ main {
     &:active {
       transform: translateX(#{rem(-3px)});
     }
+  }
+}
+
+// Astro / Shiki fenced code
+pre.astro-code {
+  position: relative;
+  margin-top: $space5;
+  margin-bottom: $space5;
+  padding: rem(16px);
+  border-radius: rem(5px);
+  overflow-x: auto;
+  font-size: rem(14px);
+  line-height: 1.5;
+  box-shadow: rem(0 0 10px) rgba($brown-1000, 0.1);
+}
+
+.code-copy-button {
+  @include resetButton();
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  cursor: pointer;
+  padding: rem(5px 8px);
+  font-family: $sans-serif;
+  font-size: rem(12px);
+  color: rgba($white, 0.85);
+  background: rgba($brown-1000, 0.35);
+  border-radius: 0 rem(5px) 0 rem(4px);
+
+  &:hover,
+  &:focus-visible {
+    color: $white;
+    background: rgba($brown-1000, 0.55);
   }
 }
 
