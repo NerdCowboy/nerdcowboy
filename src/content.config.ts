@@ -1,5 +1,6 @@
-import { defineCollection, z } from 'astro:content'
+import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
+import { z } from 'astro/zod'
 
 /** Parse YYYY-MM-DD as a local calendar date (avoid UTC off-by-one). */
 const localDate = z.string().transform((value) => {

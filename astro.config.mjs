@@ -8,6 +8,8 @@ import svgr from 'vite-plugin-svgr'
 const projectRoot = import.meta.dirname
 
 export default defineConfig({
+  // Astro 7 defaults to JSX whitespace handling, which strips spaces between inline elements.
+  compressHTML: true,
   integrations: [react(), mdx(), sitemap()],
   markdown: {
     shikiConfig: {

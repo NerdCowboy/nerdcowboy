@@ -98,7 +98,9 @@ const imageUrl = new URL(image, Astro.site ?? SITE_URL).href
   </head>
   <body>
     <div class={styles.layout}>
-      <a href="#main" class={styles.skipLink}>Skip to content</a>
+      <a href="#main" class={styles.skipLink}>
+        Skip to content
+      </a>
       <Nav client:load currentPath={Astro.url.pathname} />
       <div class={styles.container}>
         <main id="main">

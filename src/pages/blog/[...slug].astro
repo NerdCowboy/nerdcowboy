@@ -73,27 +73,23 @@ const editUrl = `${REPO.baseUrl}${REPO.editContentPath}/blog/${post.id}/index.md
   </div>
 
   <ul class={cx('resetList', styles.articleNav)}>
-    {
-      previous && (
-        <li>
-          <div class={styles.prevNextLabel}>Prev Post:</div>
-          <a href={blogSlug(previous)} rel="prev">
-            ← {previous.data.title}
-          </a>
-          {previous.data.description}
-        </li>
-      )
-    }
-    {
-      next && (
-        <li>
-          <div class={styles.prevNextLabel}>Next Post:</div>
-          <a href={blogSlug(next)} rel="next">
-            {next.data.title} →
-          </a>
-          {next.data.description}
-        </li>
-      )
-    }
+    {previous && (
+      <li>
+        <div class={styles.prevNextLabel}>Prev Post:</div>
+        <a href={blogSlug(previous)} rel="prev">
+          ← {previous.data.title}
+        </a>
+        {previous.data.description}
+      </li>
+    )}
+    {next && (
+      <li>
+        <div class={styles.prevNextLabel}>Next Post:</div>
+        <a href={blogSlug(next)} rel="next">
+          {next.data.title} →
+        </a>
+        {next.data.description}
+      </li>
+    )}
   </ul>
 </BaseLayout>

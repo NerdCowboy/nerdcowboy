@@ -8,8 +8,6 @@ import { Image } from 'astro:assets'
 import cx from 'classnames'
 import styles from '../pages/styles.module.scss'
 
-
-
 const posts = await getBlogPostsSorted()
 const previewArticles = posts.slice(0, 2).map((post) => toArticlePreview(post))
 
@@ -43,8 +41,8 @@ const {
       <h1>Howdy! I’m Brent Larson</h1>
       <p>
         I wrangle code and pixels at{' '}
-        <a href="https://www.hearst.com/magazines">Hearst Magazines</a> as a Tech
-        Lead
+        <a href="https://www.hearst.com/magazines">Hearst Magazines</a> as a
+        Tech Lead
       </p>
     </div>
   </div>
@@ -100,9 +98,7 @@ const {
     </blockquote>
 
     <blockquote class={styles.quote}>
-      <p>
-        Working with Brent feels like working with a team of 2 to 3 people.
-      </p>
+      <p>Working with Brent feels like working with a team of 2 to 3 people.</p>
       <footer>
         <cite>
           <a

@@ -3,10 +3,7 @@ import cx from 'classnames'
 
 import { ArticlesPreview } from '../../components/ArticlesPreview'
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import {
-  getBlogPostsSorted,
-  toArticlePreview,
-} from '../../lib/articles'
+import { getBlogPostsSorted, toArticlePreview } from '../../lib/articles'
 import styles from './styles.module.scss'
 
 const posts = await getBlogPostsSorted()
@@ -28,22 +25,20 @@ const pageDescription =
   </header>
   <ArticlesPreview articles={previewArticles} />
 
-  {
-    restOfArticles.length > 0 && (
-      <div class={cx(styles.archive, 'textWidth')}>
-        <h2 class={styles.archiveTitle}>More Nerd Posts</h2>
-        {restOfArticles.map((article) => (
-          <a href={article.slug} class={styles.articleLink}>
-            <div>
-              <header>
-                <h3 class={styles.articleTitle}>{article.title}</h3>
-                <p>{article.subtitle}</p>
-              </header>
-              {article.description || article.excerpt}
-            </div>
-          </a>
-        ))}
-      </div>
-    )
-  }
+  {restOfArticles.length > 0 && (
+    <div class={cx(styles.archive, 'textWidth')}>
+      <h2 class={styles.archiveTitle}>More Nerd Posts</h2>
+      {restOfArticles.map((article) => (
+        <a href={article.slug} class={styles.articleLink}>
+          <div>
+            <header>
+              <h3 class={styles.articleTitle}>{article.title}</h3>
+              <p>{article.subtitle}</p>
+            </header>
+            {article.description || article.excerpt}
+          </div>
+        </a>
+      ))}
+    </div>
+  )}
 </BaseLayout>
