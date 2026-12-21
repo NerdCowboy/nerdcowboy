@@ -6,6 +6,11 @@ publish = "dist"
 NODE_VERSION = "26"
 PNPM_FLAGS = "--frozen-lockfile"
 
+[[headers]]
+for = "/sw.js"
+[headers.values]
+Cache-Control = "no-cache"
+
 [context.deploy-preview]
 command = "pnpm run noIndex"
 
