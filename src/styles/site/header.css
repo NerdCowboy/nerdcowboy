@@ -264,15 +264,18 @@
     inset 0 -1px 0 rgb(20 8 2 / 50%),
     0 6px 12px rgb(31 20 10 / 30%);
   transform-origin: 50% -0.6875rem;
-  translate: -50% 0;
   transform: rotate(-8deg) translateY(-0.25rem);
+}
+
+/* Lightning CSS drops `translate` when it shares a rule with `transform`. */
+.lr-social li:not(:last-child) a[data-tooltip]::after {
+  translate: -50% 0;
 }
 
 .lr-social li:last-child a[data-tooltip]::after {
   left: auto;
   right: 0;
   transform-origin: calc(100% - 0.5625rem) -0.6875rem;
-  translate: none;
 }
 
 .lr-social a[data-tooltip]:hover::before,
