@@ -13,6 +13,7 @@ vi.mock(import('./horseRide'), () => ({
 }))
 
 const GAP = 3500
+const FADE = 1200
 
 interface Footer {
   button: HTMLButtonElement
@@ -45,6 +46,9 @@ const setup = (): Footer => {
 const fire = ({ footer }: Footer, type: string): void => {
   footer.dispatchEvent(new Event(type))
 }
+
+const fading = ({ footer }: Footer): boolean =>
+  footer.classList.contains('is-dusk-fading')
 
 const finishTumble = ({ startTumble }: Footer): void => {
   for (const [onDone] of startTumble.mock.calls) {
@@ -124,5 +128,59 @@ describe('initDusk calling off', () => {
     fire(dusk, 'mouseleave')
     vi.advanceTimersByTime(GAP)
     expect(spawnHorse).not.toHaveBeenCalled()
+  })
+})
+
+describe('initDusk sun fade', () => {
+  it('swaps the rising sun for a fading one in a single step', () => {
+    const dusk = setup()
+    fire(dusk, 'mouseenter')
+    expect(dusk.footer.classList.contains('is-dusk')).toBe(true)
+    expect(fading(dusk)).toBe(false)
+    fire(dusk, 'mouseleave')
+    expect(dusk.footer.classList.contains('is-dusk')).toBe(false)
+    expect(fading(dusk)).toBe(true)
+  })
+
+  it('resets the sun once the fade has finished', () => {
+    const dusk = setup()
+    fire(dusk, 'mouseenter')
+    fire(dusk, 'mouseleave')
+    vi.advanceTimersByTime(FADE - 1)
+    expect(fading(dusk)).toBe(true)
+    vi.advanceTimersByTime(1)
+    expect(fading(dusk)).toBe(false)
+  })
+
+  it('resumes the sunset when the pointer returns mid-fade', () => {
+    const dusk = setup()
+    fire(dusk, 'mouseenter')
+    fire(dusk, 'mouseleave')
+    vi.advanceTimersByTime(FADE / 2)
+    fire(dusk, 'mouseenter')
+    expect(fading(dusk)).toBe(false)
+    fire(dusk, 'mouseleave')
+    vi.advanceTimersByTime(FADE / 2)
+    expect(fading(dusk)).toBe(true)
+    vi.advanceTimersByTime(FADE / 2)
+    expect(fading(dusk)).toBe(false)
+  })
+
+  it('keeps the sun up while focus stays in the footer', () => {
+    const dusk = setup()
+    fire(dusk, 'focusin')
+    fire(dusk, 'mouseenter')
+    fire(dusk, 'mouseleave')
+    expect(fading(dusk)).toBe(false)
+  })
+
+  it('fades the sun once focus has left the footer', () => {
+    const dusk = setup()
+    fire(dusk, 'focusin')
+    dusk.outside.focus()
+    fire(dusk, 'focusout')
+    expect(fading(dusk)).toBe(false)
+    vi.advanceTimersByTime(0)
+    expect(fading(dusk)).toBe(true)
   })
 })

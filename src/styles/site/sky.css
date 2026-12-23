@@ -54,6 +54,7 @@
   width: 0;
   height: 0;
   transform: translateY(-3.125rem);
+  transition: opacity 1.2s ease;
 }
 
 .lr-sun,
@@ -126,23 +127,37 @@
   opacity: 1;
 }
 
-.lr-footer:is(:hover, :focus-within) .lr-sun-track {
+/* .is-dusk-fading keeps the sun's animations applied but paused after the footer
+   is left, so it fades out in place instead of snapping back to its start. */
+.lr-footer:is(:hover, :focus-within, .is-dusk, .is-dusk-fading) .lr-sun-track {
   animation: lr-sun-track 18s cubic-bezier(0.25, 0.5, 0.6, 0.85) forwards;
 }
 
 .lr-footer:is(:hover, :focus-within) .lr-sun {
   opacity: 1;
+}
+
+.lr-footer:is(:hover, :focus-within, .is-dusk, .is-dusk-fading) .lr-sun {
   animation: lr-sun-swell 18s cubic-bezier(0.25, 0.5, 0.6, 0.85) forwards;
 }
 
-.lr-footer:is(:hover, :focus-within) .lr-sun::after {
+.lr-footer:is(:hover, :focus-within, .is-dusk, .is-dusk-fading) .lr-sun::after {
   animation: lr-sun-redden 12s ease-in forwards;
 }
 
-.lr-footer:is(:hover, :focus-within) .lr-sun-rays {
+.lr-footer:is(:hover, :focus-within, .is-dusk, .is-dusk-fading) .lr-sun-rays {
   animation:
     lr-rays-in 18s ease-in-out forwards,
     lr-rays-turn 70s linear infinite;
+}
+
+.lr-footer.is-dusk-fading .lr-sun-track {
+  opacity: 0;
+}
+
+.lr-footer.is-dusk-fading :is(.lr-sun-track, .lr-sun, .lr-sun-rays),
+.lr-footer.is-dusk-fading .lr-sun::after {
+  animation-play-state: paused;
 }
 
 .lr-footer:is(:hover, :focus-within) .lr-afterglow {
@@ -331,7 +346,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lr-footer:is(:hover, :focus-within) :is(.lr-sun, .lr-sun-rays) {
+  .lr-footer:is(:hover, :focus-within, .is-dusk, .is-dusk-fading)
+    :is(.lr-sun, .lr-sun-rays) {
     animation: none;
     opacity: 0;
   }

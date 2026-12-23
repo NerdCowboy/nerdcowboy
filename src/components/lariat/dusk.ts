@@ -8,6 +8,8 @@ import { spawnHorse } from './horseRide'
 
 const START_DELAY_MS = 3500
 const GAP_MS = 3500
+// Matches the sun's opacity transition in sky.css.
+const SUN_FADE_MS = 1200
 
 export const initDusk = (
   footer: HTMLElement,
@@ -20,6 +22,7 @@ export const initDusk = (
   const star = footer.querySelector<HTMLElement>('.lr-shooting-star')
   const sprite = desert.dataset.horseSrc ?? ''
   let timer: ReturnType<typeof setTimeout> | null = null
+  let fadeTimer: ReturnType<typeof setTimeout> | null = null
   let active = false
   let hovering = false
   let focused = false
@@ -94,16 +97,50 @@ export const initDusk = (
     active = false
   }
 
+  const stopFade = (): void => {
+    if (fadeTimer !== null) {
+      globalThis.clearTimeout(fadeTimer)
+      fadeTimer = null
+    }
+    footer.classList.remove('is-dusk-fading')
+  }
+
+  // The sun's animations hang off this class rather than :hover alone, since
+  // Chrome restyles between losing :hover and firing mouseleave, which would
+  // restart them before the fade could freeze them.
+  const raiseSun = (): void => {
+    stopFade()
+    footer.classList.add('is-dusk')
+  }
+
+  // Freezes the sun where it is and fades it out, so it doesn't snap back to
+  // its starting point; once it's invisible the sunset resets.
+  const fadeSun = (): void => {
+    if (engaged()) {
+      return
+    }
+    stopFade()
+    footer.classList.remove('is-dusk')
+    footer.classList.add('is-dusk-fading')
+    fadeTimer = globalThis.setTimeout(() => {
+      fadeTimer = null
+      footer.classList.remove('is-dusk-fading')
+    }, SUN_FADE_MS)
+  }
+
   footer.addEventListener('mouseenter', () => {
     hovering = true
+    raiseSun()
     settle()
   })
   footer.addEventListener('mouseleave', () => {
     hovering = false
     callOff()
+    fadeSun()
   })
   footer.addEventListener('focusin', () => {
     focused = true
+    raiseSun()
     settle()
   })
   // Focus has moved on by the next task, so activeElement is the new target.
@@ -114,11 +151,13 @@ export const initDusk = (
       }
       focused = false
       callOff()
+      fadeSun()
     }, 0)
   })
   globalThis.addEventListener('pagehide', () => {
     hovering = false
     focused = false
     callOff()
+    fadeSun()
   })
 }
