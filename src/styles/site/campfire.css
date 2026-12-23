@@ -1,0 +1,211 @@
+.lr-fire-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -0.875rem;
+  width: 10rem;
+  height: 4.375rem;
+  margin-left: -5rem;
+  background: radial-gradient(
+    ellipse at 50% 70%,
+    rgb(240 140 60 / 45%),
+    rgb(240 140 60 / 0%) 65%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.lr-campfire {
+  left: 50%;
+  width: 3.75rem;
+  height: 3.125rem;
+  margin-left: -1.875rem;
+}
+
+.lr-desert .lr-campfire {
+  overflow: visible;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.lr-logs {
+  fill: none;
+  stroke: var(--silhouette);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.lr-stones {
+  fill: #4a3f38;
+}
+
+.lr-flames,
+.lr-flame {
+  transform-origin: 30px 45px;
+}
+
+.lr-flames {
+  transform: scale(0);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lr-flame-outer {
+  fill: var(--accent);
+}
+
+.lr-flame-mid {
+  fill: var(--fire-mid);
+}
+
+.lr-flame-core {
+  fill: var(--fire-core);
+}
+
+.lr-sparks {
+  fill: var(--fire-core);
+  opacity: 0;
+}
+
+.lr-sparks circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.lr-footer:is(:hover, :focus-within) .lr-fire-glow {
+  opacity: 1;
+  animation: lr-glow-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.lr-footer:is(:hover, :focus-within) .lr-flames {
+  transform: scale(1);
+}
+
+.lr-footer:is(:hover, :focus-within) .lr-flame-outer {
+  animation: lr-flicker 0.9s ease-in-out infinite alternate;
+}
+
+.lr-footer:is(:hover, :focus-within) .lr-flame-mid {
+  animation: lr-flicker 0.6s ease-in-out infinite alternate-reverse;
+}
+
+.lr-footer:is(:hover, :focus-within) .lr-flame-core {
+  animation: lr-flicker 0.45s ease-in-out infinite alternate;
+}
+
+.lr-footer:is(:hover, :focus-within) .lr-sparks {
+  opacity: 1;
+}
+
+.lr-footer:is(:hover, :focus-within) .lr-sparks circle {
+  animation: lr-spark 1.6s ease-out var(--delay, 0s) infinite;
+}
+
+.lr-sparks circle:nth-child(2) {
+  --delay: 0.4s;
+  --drift: 0.375rem;
+}
+
+.lr-sparks circle:nth-child(3) {
+  --delay: 0.85s;
+  --drift: -0.4375rem;
+}
+
+.lr-sparks circle:nth-child(4) {
+  --delay: 1.2s;
+  --drift: 0.25rem;
+}
+
+@keyframes lr-flicker {
+  0% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+
+  35% {
+    transform: scale(0.94, 1.08) skewX(-3deg);
+  }
+
+  70% {
+    transform: scale(1.04, 0.95) skewX(2deg);
+  }
+
+  100% {
+    transform: scale(0.97, 1.05) skewX(-1deg);
+  }
+}
+
+@keyframes lr-spark {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(var(--drift, -0.25rem), -2.125rem);
+    opacity: 0;
+  }
+}
+
+@keyframes lr-glow-pulse {
+  from {
+    opacity: 0.75;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.lr-ember {
+  position: absolute;
+  left: calc(50% + var(--x));
+  bottom: 1.25rem;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--fire-core);
+  box-shadow: 0 0 0.375rem 0.0625rem rgb(240 140 60 / 75%);
+  pointer-events: none;
+  opacity: 0;
+  animation: lr-ember 2s ease-out forwards;
+}
+
+@keyframes lr-ember {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  50% {
+    background: var(--fire-mid);
+    transform: translate(calc(var(--dx) * -0.35), calc(var(--dy) * 0.5))
+      scale(0.85);
+  }
+
+  100% {
+    opacity: 0;
+    background: var(--accent);
+    transform: translate(var(--dx), var(--dy)) scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-flames {
+    transition: none;
+  }
+
+  .lr-footer:is(:hover, :focus-within)
+    :is(.lr-flame, .lr-sparks circle, .lr-fire-glow) {
+    animation: none;
+  }
+
+  .lr-footer:is(:hover, :focus-within) .lr-sparks {
+    opacity: 0;
+  }
+}

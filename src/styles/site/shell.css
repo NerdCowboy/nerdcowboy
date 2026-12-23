@@ -1,0 +1,135 @@
+.lr,
+.lr *,
+.lr *::before,
+.lr *::after {
+  box-sizing: border-box;
+}
+
+body:has(> .lr) {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One class of specificity: beats base.css element rules, never a component class. */
+.lr-header :where(ul, li),
+.lr-footer :where(ul, li) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lr-header :where(a) {
+  color: inherit;
+}
+
+.lr-header :where(svg),
+.lr-footer :where(svg) {
+  display: block;
+  max-width: 100%;
+}
+
+.lr-social :where(li),
+.lr-footer :where(li) {
+  flex-shrink: 0;
+}
+
+.lr::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url('../../media/images/asfalt-dark.png');
+  opacity: 0.8;
+}
+
+/* Filters can't live under display: none, so the defs sheet is just collapsed. */
+.lr-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.lr-skip {
+  position: absolute;
+  top: -2.5rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 0.875rem var(--sans);
+  border-radius: 0.1875rem;
+}
+
+.lr-skip:focus {
+  top: 1.5rem;
+}
+
+#main:focus {
+  outline: none;
+}
+
+.lr-nav a[aria-current='page'] {
+  color: var(--accent);
+}
+
+html:has(.lr) {
+  background: var(--bg);
+}
+
+html:has(.lr) body {
+  padding-bottom: 0;
+}
+
+.lr {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+.lr > * {
+  max-width: 73.75rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+
+  @media (width <= 53.75em) {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+.lr a {
+  text-decoration: none;
+}
+
+.lr-arrow {
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.lr-arrow-link:hover .lr-arrow,
+.lr-arrow-link:focus-visible .lr-arrow {
+  transform: translateX(0.25rem);
+}
+
+/* Theme switches fade colors; keep this under 0.2s so the swap still feels instant. */
+body,
+.lr {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}

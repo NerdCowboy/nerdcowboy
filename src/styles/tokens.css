@@ -1,0 +1,123 @@
+:root {
+  --bg: #f5efe6;
+  --paper: #f1e9d5;
+  --cream: #efece1;
+  --ink: #1f1916;
+  --shadow: #1f1916;
+  --muted: #6b5f55;
+  --accent: #b5482a;
+  --accent-dark: #7f2e18;
+  --accent-hover: #9e3d22;
+  --rule: rgb(31 25 22 / 16%);
+  --rope: #9c7d55;
+  --rope-dark: #664a2d;
+  --brown-900: #3b2b1e;
+  --gold: #d99a5a;
+  --code-bg: #1f1916;
+  --code-ink: #efece1;
+  --highlight: rgb(255 255 255 / 70%);
+
+  /* Footer leather and desert scene. */
+  --leather-base: #4a2a17;
+  --leather-ink: #e9d6b4;
+  --leather-text: #f3e4c8;
+  --leather-hover: #ffb98f;
+  --leather-night: none;
+  --hill-far: #eee1d4;
+  --hill-mid: #e2d4c4;
+  --hill-near: #cdbba8;
+  --hill-far-dusk: #b48b7a;
+  --hill-mid-dusk: #977060;
+  --hill-near-dusk: #7c5b4b;
+  --silhouette: var(--ink);
+  --fire-core: #f6cb6e;
+  --fire-mid: #e2803f;
+  --serif: 'Fraunces', georgia, serif;
+  --sans:
+    'Instrument Sans', -apple-system, blinkmacsystemfont, 'Segoe UI', roboto,
+    sans-serif;
+
+  /* Fluid vertical rhythm for content pages: 1rem on phones, 1.5rem on desktop. */
+  --flow: clamp(1rem, 2vw, 1.5rem);
+  --space-2: calc(var(--flow) * 0.4375);
+  --space-4: calc(var(--flow) * 1.3125);
+  --space-5: calc(var(--flow) * 1.75);
+  --space-6: calc(var(--flow) * 2.1875);
+
+  /* Terracotta bar run through the same ink-stamp texture as #lr-ink-stamp. One long strip cropped (not stretched) to the box via `slice`, so width can animate without distorting the grain. */
+  --ink-underline: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='2400' height='8' viewBox='0 0 2400 8' preserveAspectRatio='xMinYMid slice'><filter id='i' x='-1%25' y='-60%25' width='102%25' height='220%25'><feTurbulence type='fractalNoise' baseFrequency='0.18 0.55' numOctaves='2' seed='7' result='e'/><feDisplacementMap in='SourceGraphic' in2='e' scale='2.2' xChannelSelector='R' yChannelSelector='G' result='r'/><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='12' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.6' result='m'/><feComposite in='r' in2='m' operator='in'/></filter><rect x='-4' y='2' width='2408' height='4' fill='%23b5482a' fill-opacity='0.9' filter='url(%23i)'/></svg>");
+
+  /* Second pass of the same chalk, darker and with its own grain, drawn over the resting line on hover. */
+  --ink-underline-deep: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='2400' height='8' viewBox='0 0 2400 8' preserveAspectRatio='xMinYMid slice'><filter id='i' x='-1%25' y='-60%25' width='102%25' height='220%25'><feTurbulence type='fractalNoise' baseFrequency='0.18 0.55' numOctaves='2' seed='19' result='e'/><feDisplacementMap in='SourceGraphic' in2='e' scale='2.2' xChannelSelector='R' yChannelSelector='G' result='r'/><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='3' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.6' result='m'/><feComposite in='r' in2='m' operator='in'/></filter><rect x='-4' y='2' width='2408' height='4' fill='%237a2a16' fill-opacity='0.9' filter='url(%23i)'/></svg>");
+  --deckle-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 290 362' preserveAspectRatio='none'><filter id='e' x='-5%25' y='-5%25' width='110%25' height='110%25'><feTurbulence type='fractalNoise' baseFrequency='0.045 0.06' numOctaves='4' seed='7'/><feDisplacementMap in='SourceGraphic' scale='9' xChannelSelector='R' yChannelSelector='G'/></filter><rect x='5' y='5' width='280' height='352' fill='white' filter='url(%23e)'/></svg>");
+  --paper-aged: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 290 362' preserveAspectRatio='none'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.018 0.024' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0.66  0 0 0 0 0.5  0 0 0 0 0.26  1.6 0 0 0 -0.62'/></filter><rect width='290' height='362' filter='url(%23a)'/></svg>");
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #171311;
+  --paper: #211b17;
+  --cream: #29221d;
+  --ink: #f2ebe1;
+  --shadow: #000;
+  --muted: #b0a396;
+  --accent: #e06d48;
+  --accent-dark: #a8462a;
+  --accent-hover: #ec8a68;
+  --rule: rgb(242 235 225 / 16%);
+  --rope: #7a5e40;
+  --rope-dark: #3a2918;
+  --brown-900: #2b1f16;
+  --gold: #e5aa68;
+  --code-bg: #0d0a09;
+  --highlight: rgb(255 255 255 / 4%);
+
+  /* Saddle-brown leather, night hills that stay dark through the hover dusk, and near-black silhouettes. */
+  --leather-night: brightness(0.5) sepia(0.4) saturate(0.85) contrast(1.1);
+  --hill-far: #2c241f;
+  --hill-mid: #241d19;
+  --hill-near: #1c1613;
+  --hill-far-dusk: var(--hill-far);
+  --hill-mid-dusk: var(--hill-mid);
+  --hill-near-dusk: var(--hill-near);
+  --silhouette: #0d0a09;
+  --ink-underline: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='2400' height='8' viewBox='0 0 2400 8' preserveAspectRatio='xMinYMid slice'><filter id='i' x='-1%25' y='-60%25' width='102%25' height='220%25'><feTurbulence type='fractalNoise' baseFrequency='0.18 0.55' numOctaves='2' seed='7' result='e'/><feDisplacementMap in='SourceGraphic' in2='e' scale='2.2' xChannelSelector='R' yChannelSelector='G' result='r'/><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='12' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.6' result='m'/><feComposite in='r' in2='m' operator='in'/></filter><rect x='-4' y='2' width='2408' height='4' fill='%23e06d48' fill-opacity='0.9' filter='url(%23i)'/></svg>");
+  --ink-underline-deep: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='2400' height='8' viewBox='0 0 2400 8' preserveAspectRatio='xMinYMid slice'><filter id='i' x='-1%25' y='-60%25' width='102%25' height='220%25'><feTurbulence type='fractalNoise' baseFrequency='0.18 0.55' numOctaves='2' seed='19' result='e'/><feDisplacementMap in='SourceGraphic' in2='e' scale='2.2' xChannelSelector='R' yChannelSelector='G' result='r'/><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='3' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.6' result='m'/><feComposite in='r' in2='m' operator='in'/></filter><rect x='-4' y='2' width='2408' height='4' fill='%23f2a07f' fill-opacity='0.9' filter='url(%23i)'/></svg>");
+}
+
+/* Without JS, data-theme is never set; follow the OS instead. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --bg: #171311;
+    --paper: #211b17;
+    --cream: #29221d;
+    --ink: #f2ebe1;
+    --shadow: #000;
+    --muted: #b0a396;
+    --accent: #e06d48;
+    --accent-dark: #a8462a;
+    --accent-hover: #ec8a68;
+    --rule: rgb(242 235 225 / 16%);
+    --rope: #7a5e40;
+    --rope-dark: #3a2918;
+    --brown-900: #2b1f16;
+    --gold: #e5aa68;
+    --code-bg: #0d0a09;
+    --highlight: rgb(255 255 255 / 4%);
+
+    /* Saddle-brown leather, night hills that stay dark through the hover dusk, and near-black silhouettes. */
+    --leather-night: brightness(0.5) sepia(0.4) saturate(0.85) contrast(1.1);
+    --hill-far: #2c241f;
+    --hill-mid: #241d19;
+    --hill-near: #1c1613;
+    --hill-far-dusk: var(--hill-far);
+    --hill-mid-dusk: var(--hill-mid);
+    --hill-near-dusk: var(--hill-near);
+    --silhouette: #0d0a09;
+    --ink-underline: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='2400' height='8' viewBox='0 0 2400 8' preserveAspectRatio='xMinYMid slice'><filter id='i' x='-1%25' y='-60%25' width='102%25' height='220%25'><feTurbulence type='fractalNoise' baseFrequency='0.18 0.55' numOctaves='2' seed='7' result='e'/><feDisplacementMap in='SourceGraphic' in2='e' scale='2.2' xChannelSelector='R' yChannelSelector='G' result='r'/><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='12' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.6' result='m'/><feComposite in='r' in2='m' operator='in'/></filter><rect x='-4' y='2' width='2408' height='4' fill='%23e06d48' fill-opacity='0.9' filter='url(%23i)'/></svg>");
+    --ink-underline-deep: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='2400' height='8' viewBox='0 0 2400 8' preserveAspectRatio='xMinYMid slice'><filter id='i' x='-1%25' y='-60%25' width='102%25' height='220%25'><feTurbulence type='fractalNoise' baseFrequency='0.18 0.55' numOctaves='2' seed='19' result='e'/><feDisplacementMap in='SourceGraphic' in2='e' scale='2.2' xChannelSelector='R' yChannelSelector='G' result='r'/><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='3' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.6' result='m'/><feComposite in='r' in2='m' operator='in'/></filter><rect x='-4' y='2' width='2408' height='4' fill='%23f2a07f' fill-opacity='0.9' filter='url(%23i)'/></svg>");
+  }
+}

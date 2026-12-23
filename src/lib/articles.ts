@@ -2,29 +2,28 @@ import type { CollectionEntry } from 'astro:content'
 
 import { getCollection } from 'astro:content'
 
-import type { ArticlePreviewItem } from '../components/ArticleCard'
-import { isPublishedBlogId } from './blogFilters'
+import { formatPostDate, sortByDateDesc } from './posts'
 
-export const isPublishedBlogEntry = (
-  entry: Readonly<CollectionEntry<'blog'>>
-): boolean => isPublishedBlogId(entry.id)
+export interface ArticlePreviewItem {
+  id: string
+  slug: string
+  title: string
+  subtitle?: string
+  description?: string
+  date?: string
+}
 
 export const blogSlug = (entry: Readonly<CollectionEntry<'blog'>>): string =>
   `/blog/${entry.id}/`
 
-export const pageSlug = (entry: Readonly<CollectionEntry<'pages'>>): string => {
-  const id = entry.id.replace(/\/index$/u, '')
-  return `/${id}/`
-}
+export const pageRouteSlug = (
+  entry: Readonly<CollectionEntry<'pages'>>
+): string => entry.id.replace(/\/index$/u, '')
 
 export const toArticlePreview = (
   entry: Readonly<CollectionEntry<'blog'>>
 ): ArticlePreviewItem => ({
-  date: entry.data.date.toLocaleDateString('en-US', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }),
+  date: formatPostDate(entry.data.date),
   description: entry.data.description,
   id: entry.id,
   slug: blogSlug(entry),
@@ -34,9 +33,4 @@ export const toArticlePreview = (
 
 export const getBlogPostsSorted = async (): Promise<
   Array<CollectionEntry<'blog'>>
-> => {
-  const posts = await getCollection('blog', isPublishedBlogEntry)
-  return posts.toSorted(
-    (left, right) => right.data.date.valueOf() - left.data.date.valueOf()
-  )
-}
+> => sortByDateDesc(await getCollection('blog'))

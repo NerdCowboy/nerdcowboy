@@ -1,16 +1,8 @@
 ---
-import '../styles/globals.scss'
-import {
-  DEFAULT_OG_IMAGE,
-  SITE_AUTHOR,
-  SITE_DESCRIPTION,
-  SITE_TITLE,
-  SITE_URL,
-} from '../consts'
+import '../styles/globals.css'
 import CodeCopy from '../components/CodeCopy.astro'
-import { IconGithub } from '../components/Icons'
-import { Nav } from '../components/Nav'
-import styles from '../components/Layout/styles.module.scss'
+import Cta from '../components/lariat/Cta.astro'
+import SiteLayout from './SiteLayout.astro'
 
 interface Props {
   title?: string
@@ -18,109 +10,33 @@ interface Props {
   keywords?: Array<string>
   image?: string
   imageAlt?: string
+  noindex?: boolean
+  ogType?: 'article' | 'website'
+  publishedDate?: string
+  showCta?: boolean
+  tumbleDrift?: boolean
 }
 
-const {
-  title,
-  description = SITE_DESCRIPTION,
-  keywords = [],
-  image = DEFAULT_OG_IMAGE,
-  imageAlt = SITE_TITLE,
-} = Astro.props
-
-const buildPageTitle = (pageTitle: string | undefined): string => {
-  if (pageTitle) {
-    return `${pageTitle} | ${SITE_TITLE}`
-  }
-  return SITE_TITLE
-}
-
-const pageTitle = buildPageTitle(title)
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? SITE_URL).href
-const imageUrl = new URL(image, Astro.site ?? SITE_URL).href
+const { showCta = true, ...siteProps } = Astro.props
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle}</title>
-    <link rel="canonical" href={canonicalUrl} />
-    <meta name="description" content={description} />
-    <meta name="author" content={SITE_AUTHOR} />
-    {keywords.length > 0 && (
-      <meta name="keywords" content={keywords.join(', ')} />
-    )}
-    <meta property="og:title" content={title ?? SITE_TITLE} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:alt" content={imageAlt} />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:image" content={imageUrl} />
-    <meta name="twitter:image:alt" content={imageAlt} />
-    <meta name="twitter:creator" content={SITE_AUTHOR} />
-    <meta name="twitter:title" content={title ?? SITE_TITLE} />
-    <meta name="twitter:description" content={description} />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="/favicons/apple-touch-icon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="/favicons/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="/favicons/favicon-16x16.png"
-    />
-    <link rel="manifest" href="/favicons/site.webmanifest" />
-    <link
-      rel="mask-icon"
-      href="/favicons/safari-pinned-tab.svg"
-      color="#3b2b1e"
-    />
-    <meta name="msapplication-TileColor" content="#ffffff" />
-    <meta name="theme-color" content="#ffffff" />
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title={SITE_TITLE}
-      href="/rss.xml"
-    />
-  </head>
-  <body>
-    <div class={styles.layout}>
-      <a href="#main" class={styles.skipLink}>
-        Skip to content
-      </a>
-      <Nav client:load currentPath={Astro.url.pathname} />
-      <div class={styles.container}>
-        <main id="main">
-          <slot />
-        </main>
-        <CodeCopy />
-      </div>
-      <footer class={styles.footer}>
-        <span>
-          Built in <span class={styles.builtIcon}></span> AZ
-        </span>
-        <span>{new Date().getFullYear()} © Nerd Cowboy, LLC</span>
-        <a
-          class={styles.footerSourceLink}
-          href="https://github.com/NerdCowboy/nerdcowboy"
-        >
-          <IconGithub className={`${styles.footerIcon} mrs`} />
-          <span class={styles.footerSourceText}>View Source</span>
-        </a>
-      </footer>
-    </div>
-  </body>
-</html>
+<SiteLayout {...siteProps}>
+  <slot name="head" slot="head" />
+  <div class="page">
+    <slot />
+    {showCta && <Cta />}
+  </div>
+  <CodeCopy />
+</SiteLayout>
+
+<style>
+  .page {
+    width: 100%;
+    margin: 0 auto;
+    padding-block: var(--space-6) 9.375rem;
+  }
+
+  .page :global(.lr-cta) {
+    padding-bottom: 0;
+  }
+</style>

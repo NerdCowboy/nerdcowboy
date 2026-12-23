@@ -1,0 +1,88 @@
+---
+import Cowbell from './Cowbell.astro'
+import RopeDivider from './RopeDivider.astro'
+---
+
+<RopeDivider />
+<section class="lr-cta">
+  <p>Want to talk shop or say howdy?</p>
+  <a class="lr-cta-link lr-arrow-link" href="/contact/">
+    Holler at me{' '}
+    <span class="lr-arrow" aria-hidden="true">
+      →
+    </span>
+  </a>
+  <div class="lr-cowbell-row">
+    <span>or ring</span>
+    <Cowbell />
+  </div>
+</section>
+
+<style is:global>
+  /* CTA */
+  .lr-cta {
+    text-align: center;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  .lr-cta p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+
+  .lr-cta .lr-cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.9375rem 1.875rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    border-bottom: 0.1875rem solid var(--accent-dark, #7f2e18);
+    border-radius: 0.1875rem;
+    text-decoration: none;
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--ink) 16%, transparent);
+    transition:
+      background-color 150ms ease,
+      transform 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .lr-cta .lr-cta-link:hover,
+  .lr-cta .lr-cta-link:focus-visible {
+    color: var(--bg);
+    background: var(--accent-hover, #9e3d22);
+    transform: translateY(-0.0625rem);
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--ink) 20%, transparent);
+  }
+
+  .lr-cta .lr-cta-link:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .lr-cta .lr-cta-link:active {
+    transform: translateY(0.0625rem);
+    box-shadow: 0 3px 8px color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+
+  .lr-cowbell-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    margin-top: 1.75rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.0625rem;
+    color: var(--muted);
+  }
+</style>

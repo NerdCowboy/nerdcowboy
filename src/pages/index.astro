@@ -1,8 +1,11 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'
-import HomePageContent from '../components/HomePageContent.astro'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import HomeContent from '../components/lariat/HomeContent.astro'
 ---
 
-<BaseLayout description="Brent Larson wrangles code and pixels at Hearst Magazines as a Tech Lead">
-  <HomePageContent />
-</BaseLayout>
+<SiteLayout
+  description="Brent Larson wrangles code and pixels at Hearst Magazines as a Tech Lead"
+  mainClass="lr-home"
+>
+  <HomeContent />
+</SiteLayout>

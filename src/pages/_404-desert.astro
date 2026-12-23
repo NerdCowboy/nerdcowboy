@@ -1,0 +1,284 @@
+---
+// Stashed desert + vultures 404. Rename to 404.astro to restore.
+import BaseLayout from '../layouts/BaseLayout.astro'
+import PageHeader from '../components/PageHeader.astro'
+import desert from '../media/images/desert-404.webp'
+import tumbleweed from '../media/images/tumbleweed.webp'
+
+// A soaring vulture from below: wings in a shallow V, fingered primaries.
+const WING =
+  'M31 10.6C25 8.6 17 5.6 8 3.8L5 3L3.2 3.4L5.6 4.6L2.4 5.2L5.4 6.2L2.6 7.4L6 7.8L3.8 9.6L8.4 9.4C17 11.8 25 14.8 31 16.4Z'
+---
+
+<BaseLayout title="404: Not Found" tumbleDrift={false} noindex>
+  <PageHeader
+    title="This page is a goner"
+    subtitle="Ain’t nothin’ out here, pardner."
+    wide
+  />
+
+  <div class="stage" data-stage aria-hidden="true">
+    <img
+      class="scene"
+      src={desert.src}
+      width={desert.width}
+      height={desert.height}
+      alt=""
+      decoding="async"
+    />
+    <div class="numerals">
+      <span class="four">4</span>
+      <span class="sun">
+        <span class="sun-glow"></span>
+      </span>
+      <span class="four">4</span>
+    </div>
+    <div class="vultures">
+      {[1, 2, 3].map((n) => (
+        <svg class={`vulture v${n}`} data-vulture viewBox="0 0 64 24">
+          <g class="wing">
+            <path d={WING} />
+          </g>
+          <g transform="matrix(-1 0 0 1 64 0)">
+            <g class="wing">
+              <path d={WING} />
+            </g>
+          </g>
+          <ellipse cx="32" cy="12.8" rx="2.6" ry="2.1" />
+          <circle cx="32" cy="10.4" r="1.15" />
+          <path d="M30.7 14L31.3 17.4H32.7L33.3 14Z" />
+        </svg>
+      ))}
+    </div>
+    <div class="shadow" data-shadow></div>
+    <div class="weed" data-weed>
+      <div class="squash" data-squash>
+        <img
+          class="weed-img"
+          data-spin
+          src={tumbleweed.src}
+          width="160"
+          height="160"
+          alt=""
+          decoding="async"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="copy" data-copy>
+    <p>
+      Real sorry, but there’s nothing to see in these parts. The page you tried
+      to visit was moved or deleted.
+    </p>
+    <p>You can use the top navigation to try to find it.</p>
+    <p>Or if you know a page should be here, please report it.</p>
+    <a class="cta" href="/contact/">
+      Report broken page <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initDesert404 } from '../components/lariat/desert404'
+
+  initDesert404()
+</script>
+
+<style>
+  .stage {
+    position: relative;
+    aspect-ratio: 1280 / 576;
+    margin: 0 0 3rem;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .numerals {
+    position: absolute;
+    left: 50%;
+    bottom: 44.4%;
+    display: flex;
+    align-items: flex-end;
+    gap: 1.6cqw;
+    transform: translateX(-50%);
+    font-family: var(--serif);
+    font-weight: 600;
+    font-variation-settings: 'opsz' 30;
+    font-size: 24cqw;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .four {
+    display: block;
+    margin-bottom: -0.215em;
+    color: transparent;
+    background: repeating-linear-gradient(
+      120deg,
+      var(--ink) 0 0.125rem,
+      #46362a 0.125rem 0.1875rem
+    );
+    background-clip: text;
+    opacity: 0.94;
+    mix-blend-mode: multiply;
+  }
+
+  .sun {
+    position: relative;
+    display: block;
+    width: 0.72em;
+    height: 0.72em;
+    margin-bottom: -0.05em;
+    border-radius: 50%;
+    background:
+      repeating-linear-gradient(
+        180deg,
+        transparent 0 0.1875rem,
+        rgb(127 46 24 / 35%) 0.1875rem 0.2625rem
+      ),
+      radial-gradient(circle at 42% 38%, #e3925e 0%, #c9603a 55%, #a7432a 100%);
+    box-shadow: inset 0 0 0 2px rgb(127 46 24 / 55%);
+    clip-path: inset(-50% -50% 7% -50%);
+    mix-blend-mode: multiply;
+  }
+
+  .sun-glow {
+    position: absolute;
+    inset: -45%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(217 123 74 / 32%),
+      rgb(217 123 74 / 12%) 55%,
+      transparent
+    );
+  }
+
+  .shadow {
+    position: absolute;
+    left: 0;
+    bottom: -0.25rem;
+    width: clamp(2rem, 7.4cqw, 4.5rem);
+    height: 0.625rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--ink) 55%, transparent),
+      transparent
+    );
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .weed {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: clamp(2.5rem, 9cqw, 5.5rem);
+    height: clamp(2.5rem, 9cqw, 5.5rem);
+    opacity: 0;
+    transition: opacity 300ms ease;
+    will-change: transform;
+  }
+
+  .squash {
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 100%;
+  }
+
+  .weed-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+    filter: drop-shadow(0 1px 0 rgb(60 40 20 / 20%));
+  }
+
+  .vultures {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .vulture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: clamp(2.5rem, 7cqw, 4.75rem);
+    fill: #2f2318;
+    opacity: 0;
+    overflow: visible;
+    will-change: transform;
+  }
+
+  .v2 {
+    width: clamp(2rem, 5.6cqw, 3.75rem);
+  }
+
+  .v3 {
+    width: clamp(1.5rem, 4.4cqw, 3rem);
+  }
+
+  .wing {
+    transform-box: view-box;
+    transform-origin: 50% 52%;
+  }
+
+  .vulture.is-flapping .wing {
+    animation: vulture-flap 280ms ease-in-out infinite alternate;
+  }
+
+  @keyframes vulture-flap {
+    from {
+      transform: rotate(26deg);
+    }
+
+    to {
+      transform: rotate(-22deg);
+    }
+  }
+
+  .copy {
+    max-width: 38.75rem;
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .cta {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding-bottom: 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .cta span {
+    display: inline-block;
+    transition: transform 200ms ease;
+  }
+
+  .cta:hover span,
+  .cta:focus-visible span {
+    transform: translateX(0.3125rem);
+  }
+</style>

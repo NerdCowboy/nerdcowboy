@@ -1,0 +1,473 @@
+---
+import { LogoEmblem } from '../LogoEmblem'
+
+const SCROLL =
+  'M154 10C164 10 168 3.5 176 3.5S186 9 181 11.5S173 9 176.5 6.5M146 10C138 10 134 14.5 127 14.5S119 10 123 8S129 10.5 126.5 12'
+---
+
+<section class="wall" aria-labelledby="wanted-title">
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <filter id="wanted-tear">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.035"
+        numOctaves="3"
+        seed="4"
+      />
+      <feDisplacementMap in="SourceGraphic" scale="9" />
+    </filter>
+    <filter id="wanted-ink">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.75"
+        numOctaves="2"
+        seed="11"
+      />
+      <feColorMatrix
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -16 12.4"
+        result="worn"
+      />
+      <feComposite in="SourceGraphic" in2="worn" operator="in" />
+    </filter>
+    <pattern
+      id="wanted-cross"
+      width="2.6"
+      height="2.6"
+      patternUnits="userSpaceOnUse"
+      patternTransform="rotate(-38)"
+    >
+      <line
+        x1="0"
+        y1="0"
+        x2="0"
+        y2="2.6"
+        stroke="#2b1d12"
+        stroke-width="1.1"
+      ></line>
+    </pattern>
+    <symbol id="wanted-flourish" viewBox="0 0 400 20">
+      <path d="M2 10H112M288 10H398" stroke-width="1.6"></path>
+      <path
+        d="M2 10H112M288 10H398"
+        stroke-width="0.6"
+        transform="translate(0 3.2)"
+      ></path>
+      <path d={SCROLL}></path>
+      <path d={SCROLL} transform="matrix(-1 0 0 1 400 0)"></path>
+      <path d="M200 3.5L207 10L200 16.5L193 10Z" class="gem"></path>
+      <circle cx="116" cy="10" r="2" class="gem"></circle>
+      <circle cx="284" cy="10" r="2" class="gem"></circle>
+    </symbol>
+  </svg>
+
+  <div class="poster">
+    <span class="tack" aria-hidden="true"></span>
+    <div class="paper" aria-hidden="true"></div>
+    <div class="ink">
+      <p class="order">
+        <span aria-hidden="true">★</span> By order of the Sheriff
+        <span aria-hidden="true">★</span>
+      </p>
+      <h2 class="wanted" id="wanted-title">
+        Wanted
+      </h2>
+      <p class="doa">Dead or Alive</p>
+      <svg class="flourish" aria-hidden="true">
+        <use href="#wanted-flourish"></use>
+      </svg>
+
+      <p class="known">The page known as</p>
+      <p class="name" data-wanted-path>
+        /nope
+      </p>
+      <svg class="flourish" aria-hidden="true">
+        <use href="#wanted-flourish"></use>
+      </svg>
+
+      <div class="body">
+        <figure class="likeness">
+          <div class="photo" aria-hidden="true">
+            <LogoEmblem className="wanted-emblem" />
+            <svg class="bandana" viewBox="0 0 293.7 324.58">
+              <path
+                d="M66 186Q147 174 228 186L234 214Q212 248 147 294Q82 248 60 214Z"
+                fill="#2b1d12"
+              ></path>
+              <path
+                d="M72 197Q147 187 222 197M76 214Q147 242 218 214M98 242Q147 272 196 242"
+                fill="none"
+                stroke="#e6d4ad"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                opacity="0.55"
+              ></path>
+              <path
+                d="M116 215l4-4 4 4-4 4zM143 212l4-4 4 4-4 4zM170 215l4-4 4 4-4 4zM130 236l4-4 4 4-4 4zM156 236l4-4 4 4-4 4zM143 258l4-4 4 4-4 4z"
+                fill="#e6d4ad"
+                opacity="0.48"
+              ></path>
+            </svg>
+          </div>
+          <figcaption>
+            Likeness unknown · Last seen wearin’ a bandana
+          </figcaption>
+        </figure>
+
+        <div class="text">
+          <p class="charge">
+            For desertin’ its post and leavin’ honest folk stranded out here
+            with nothin’ but tumbleweeds.
+          </p>
+          <p class="report">
+            Report sightin’s to <a href="/contact/">the Sheriff</a>, or
+            <a href="/">ride back to town</a>.
+          </p>
+        </div>
+      </div>
+
+      <svg class="flourish" aria-hidden="true">
+        <use href="#wanted-flourish"></use>
+      </svg>
+      <p class="reward">$404 Reward</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wall {
+    display: grid;
+    place-items: center;
+    margin: 0 0 3rem;
+    padding: 2rem 1rem 1rem;
+  }
+
+  .defs {
+    position: absolute;
+  }
+
+  .poster {
+    position: relative;
+    width: min(34rem, 100%);
+    padding: 2.75rem 2rem 2rem;
+    container-type: inline-size;
+    color: #2b1d12;
+    text-align: center;
+    transform: rotate(-1.2deg);
+    transform-origin: 50% 1.25rem;
+    filter: drop-shadow(0 0.875rem 1.25rem rgb(20 10 4 / 38%));
+  }
+
+  .poster:hover {
+    animation: wanted-sway 2.4s ease-in-out;
+  }
+
+  @keyframes wanted-sway {
+    0%,
+    100% {
+      transform: rotate(-1.2deg);
+    }
+
+    25% {
+      transform: rotate(1.4deg);
+    }
+
+    55% {
+      transform: rotate(-2.2deg);
+    }
+
+    80% {
+      transform: rotate(-0.6deg);
+    }
+  }
+
+  /* Aged handbill: grain, water stains, fold creases, and scorched edges. */
+  .paper {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(
+        ellipse 38% 26% at 16% 14%,
+        rgb(140 90 30 / 22%),
+        transparent
+      ),
+      radial-gradient(
+        circle at 84% 72%,
+        rgb(140 90 30 / 16%) 0 2.5rem,
+        rgb(140 90 30 / 8%) 2.6rem 2.8rem,
+        transparent 3rem
+      ),
+      radial-gradient(
+        ellipse 30% 20% at 70% 24%,
+        rgb(150 100 40 / 12%),
+        transparent
+      ),
+      linear-gradient(
+        180deg,
+        transparent 33%,
+        rgb(90 55 20 / 16%) 33.3%,
+        rgb(255 245 220 / 30%) 33.6%,
+        transparent 34%,
+        transparent 66%,
+        rgb(90 55 20 / 16%) 66.3%,
+        rgb(255 245 220 / 30%) 66.6%,
+        transparent 67%
+      ),
+      linear-gradient(
+        90deg,
+        transparent 49.7%,
+        rgb(90 55 20 / 14%) 50%,
+        transparent 50.4%
+      ),
+      radial-gradient(
+        ellipse 75% 70% at 50% 48%,
+        #ead9b2 55%,
+        #d6bb85 82%,
+        #a8783f 100%
+      );
+    box-shadow:
+      inset 0 0 0.5rem rgb(70 35 8 / 70%),
+      inset 0 0 3rem rgb(110 66 20 / 45%);
+    clip-path: polygon(
+      0 0.6%,
+      38% 0.2%,
+      40% 0.9%,
+      100% 0,
+      99.6% 44%,
+      100% 93%,
+      97.5% 94.5%,
+      95.5% 98%,
+      92% 99%,
+      90% 100%,
+      2% 99.4%,
+      0.4% 62%
+    );
+    filter: url('#wanted-tear');
+  }
+
+  .tack {
+    position: absolute;
+    top: 0.875rem;
+    left: 50%;
+    z-index: 1;
+    width: 1rem;
+    height: 1rem;
+    margin-left: -0.5rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 35% 30%,
+      #f6dc9c,
+      #c79a3c 45%,
+      #6e4f18 100%
+    );
+    box-shadow:
+      0.125rem 0.25rem 0.25rem rgb(0 0 0 / 40%),
+      inset -1px -1px 1px rgb(60 35 5 / 50%);
+  }
+
+  .ink {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    filter: url('#wanted-ink');
+  }
+
+  .order {
+    margin: 0;
+    font-family: Oswald, var(--sans);
+    font-weight: 500;
+    font-size: 2.8cqw;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .wanted {
+    margin: 0.125rem 0 0;
+    font-family: Rye, var(--serif);
+    font-weight: 400;
+    font-size: 21cqw;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: inherit;
+  }
+
+  .doa {
+    margin: 0;
+    font-family: 'Old Standard TT', var(--serif);
+    font-weight: 700;
+    font-size: 9cqw;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .flourish {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 20;
+    margin: 0.5rem 0;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+  }
+
+  .flourish :global(.gem) {
+    fill: currentcolor;
+    stroke: none;
+  }
+
+  .known {
+    margin: 0;
+    font-family: Oswald, var(--sans);
+    font-weight: 500;
+    font-size: 3.2cqw;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .name {
+    margin: 0.125rem 0 0;
+    max-width: 100%;
+    font-family: Ultra, var(--serif);
+    font-size: 10cqw;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    width: 100%;
+    margin: 0.25rem 0;
+    text-align: left;
+  }
+
+  .likeness {
+    margin: 0;
+  }
+
+  /* Faded tintype: soft vignette with halftone grain over the portrait. */
+  .photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 0.125rem solid currentcolor;
+    background: radial-gradient(
+      ellipse 70% 65% at 50% 42%,
+      #e9d8b0 30%,
+      #c9a874 75%,
+      #8f6a3a 100%
+    );
+  }
+
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        52deg,
+        rgb(43 29 18 / 9%) 0 0.0625rem,
+        transparent 0.0625rem 0.1875rem
+      ),
+      radial-gradient(ellipse at 50% 45%, transparent 55%, rgb(43 29 18 / 35%));
+  }
+
+  .photo :global(.wanted-emblem),
+  .bandana {
+    position: absolute;
+    left: 10%;
+    top: 12%;
+    display: block;
+    width: 80%;
+    height: auto;
+  }
+
+  .photo :global(.wanted-emblem) {
+    fill: #2b1d12;
+    opacity: 0.88;
+  }
+
+  .photo :global(.wanted-emblem .lr-straw),
+  .photo :global(.wanted-emblem .lr-emblem-hair),
+  .photo :global(.wanted-emblem .lr-emblem-shine) {
+    display: none;
+  }
+
+  .photo :global(.wanted-emblem .lr-emblem-band) {
+    fill: #e6d4ad;
+  }
+
+  .likeness figcaption {
+    margin-top: 0.375rem;
+    font-family: 'Old Standard TT', var(--serif);
+    font-style: italic;
+    font-size: 2.6cqw;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .charge {
+    margin: 0;
+    font-family: 'Old Standard TT', var(--serif);
+    font-weight: 700;
+    font-size: 4.4cqw;
+    line-height: 1.3;
+  }
+
+  .report {
+    margin: 0.875rem 0 0;
+    padding-top: 0.625rem;
+    font-family: 'Old Standard TT', var(--serif);
+    font-size: 3.6cqw;
+    line-height: 1.4;
+    border-top: 0.1875rem solid currentcolor;
+  }
+
+  .report a {
+    color: inherit;
+    font-weight: 700;
+    text-decoration-thickness: 0.0625em;
+    text-underline-offset: 0.2em;
+  }
+
+  .report a:hover,
+  .report a:focus-visible {
+    color: #8c2a16;
+  }
+
+  .reward {
+    margin: 0;
+    font-family: 'Old Standard TT', var(--serif);
+    font-weight: 700;
+    font-size: 13.5cqw;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  @container (width < 24rem) {
+    .body {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .likeness {
+      width: 70%;
+      margin-inline: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .poster:hover {
+      animation: none;
+    }
+  }
+</style>

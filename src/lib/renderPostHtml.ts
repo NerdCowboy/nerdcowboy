@@ -1,59 +1,112 @@
 import type { CollectionEntry } from 'astro:content'
 
+import type { MatchGroups } from './replaceMatches'
+import type { FeedUrlContext } from './rssContent'
+
 import { marked } from 'marked'
 
+import { CODEPEN_HEIGHT_PX, codePenEmbedUrl, codePenTitle } from './codePen'
+import { replaceMatches } from './replaceMatches'
 import { absolutizeHtmlUrls } from './rssContent'
 
-const stripMdxImports = (body: string): string =>
-  body
-    .split('\n')
-    .filter((line) => !/^\s*import\s+/u.test(line))
-    .join('\n')
+interface Fence {
+  marker: string
+  rest: string
+}
 
-const codePenIframe = (codePenId: string): string =>
-  `<iframe src="https://codepen.io/embed/${codePenId}?default-tab=result" title="CodePen ${codePenId}" loading="lazy" style="width:100%;height:400px;border:0"></iframe>`
+const FENCE = /^ {0,3}(?<marker>`{3,}|~{3,})(?<rest>.*)$/u
+const IMPORT_START = /^import\s/u
+const IMPORT_END = /(?:^import\s+|\sfrom\s+)["'][^"']+["'];?\s*$/u
+const CODEPEN_TAG = /<CodePen\s(?<attributes>[^>]*?)\/>/gu
+const JSX_ATTRIBUTE =
+  /(?<name>[A-Za-z]+)=(?:"(?<double>[^"]*)"|'(?<single>[^']*)')/gu
 
-const codePenIdFromTag = (tag: string): string | null => {
-  const idMatch = /codePenId=["'](?<id>[^"']+)["']/u.exec(tag)
-  if (idMatch === null) {
-    return null
+const escapeAttribute = (value: string): string =>
+  value
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+
+const jsxAttributes = (source: string): Record<string, string> => {
+  const attributes: Record<string, string> = {}
+  for (const match of source.matchAll(JSX_ATTRIBUTE)) {
+    const groups: MatchGroups = match.groups ?? {}
+    attributes[groups.name ?? ''] = groups.single ?? groups.double ?? ''
   }
-  const { groups } = idMatch
+  return attributes
+}
+
+const codePenIframe = (attributeSource: string): string => {
+  const { codePenId = '', title = '' } = jsxAttributes(attributeSource)
+  return `<iframe src="${codePenEmbedUrl(codePenId)}" title="${escapeAttribute(codePenTitle(codePenId, title))}" loading="lazy" width="100%" height="${CODEPEN_HEIGHT_PX}" style="width:100%;height:${CODEPEN_HEIGHT_PX}px;border:0"></iframe>`
+}
+
+const embedCodePens = (line: string): string =>
+  replaceMatches(line, CODEPEN_TAG, (groups) =>
+    codePenIframe(groups.attributes ?? '')
+  )
+
+const parseFence = (line: string): Fence | null => {
+  const { groups } = FENCE.exec(line) ?? {}
   if (!groups) {
     return null
   }
-  const { id } = groups
-  if (!id) {
-    return null
-  }
-  return id
+  const { marker = '', rest = '' } = groups
+  return { marker, rest }
 }
 
-const embedCodePens = (body: string): string =>
-  body.replaceAll(
-    /<CodePen\s+codePenId=["'](?<id>[^"']+)["']\s*\/>/gu,
-    (tag: string) => {
-      const codePenId = codePenIdFromTag(tag)
-      if (codePenId === null) {
-        return tag
+/** CommonMark: same character, at least as long, and nothing but whitespace after it. */
+const closesFence = (fence: Readonly<Fence>, openFence: string): boolean =>
+  fence.marker.startsWith(openFence[0]) &&
+  fence.marker.length >= openFence.length &&
+  fence.rest.trim() === ''
+
+/** Drop top-level MDX imports and swap CodePen tags for iframes, leaving fenced code untouched. */
+export const prepareMdxForFeed = (body: string): string => {
+  const kept: Array<string> = []
+  let openFence = ''
+  let inImport = false
+  for (const line of body.split('\n')) {
+    const fence = parseFence(line)
+    if (inImport) {
+      inImport = !IMPORT_END.test(line)
+    } else if (openFence !== '') {
+      if (fence !== null && closesFence(fence, openFence)) {
+        openFence = ''
       }
-      return codePenIframe(codePenId)
+      kept.push(line)
+    } else if (fence !== null) {
+      openFence = fence.marker
+      kept.push(line)
+    } else if (IMPORT_START.test(line)) {
+      inImport = !IMPORT_END.test(line)
+    } else {
+      kept.push(embedCodePens(line))
     }
-  )
-
-const bodyFromPost = (post: Readonly<CollectionEntry<'blog'>>): string => {
-  if (typeof post.body === 'string') {
-    return post.body
   }
-  return ''
+  return kept.join('\n')
 }
 
-/** Turn MDX post body into RSS-friendly HTML (no Astro Container). */
+/** Turn an MDX body into feed-ready HTML with absolute URLs. */
+export const mdxToFeedHtml = async (
+  body: string,
+  context: Readonly<FeedUrlContext>
+): Promise<string> => {
+  const html = await marked.parse(prepareMdxForFeed(body), {
+    async: true,
+    gfm: true,
+  })
+  return absolutizeHtmlUrls(html, context)
+}
+
+/** Turn a blog post into RSS-friendly HTML (no Astro Container). */
 export const renderPostHtml = async (
   post: Readonly<CollectionEntry<'blog'>>,
-  siteOrigin: string
+  context: Readonly<FeedUrlContext>
 ): Promise<string> => {
-  const prepared = embedCodePens(stripMdxImports(bodyFromPost(post)))
-  const html = await marked.parse(prepared, { async: true, gfm: true })
-  return absolutizeHtmlUrls(html, siteOrigin)
+  let markdown = ''
+  if (typeof post.body === 'string') {
+    markdown = post.body
+  }
+  return await mdxToFeedHtml(markdown, context)
 }

@@ -1,25 +1,22 @@
 ---
 import type { CollectionEntry } from 'astro:content'
 import type { GetStaticPathsResult } from 'astro'
-import {
-  blogSlug,
-  getBlogPostsSorted,
-  isPublishedBlogEntry,
-} from '../../lib/articles'
 import { getCollection, render } from 'astro:content'
-import { IconGithub } from '../../components/Icons'
+import { blogSlug, getBlogPostsSorted } from '../../lib/articles'
+import { formatLocalIsoDate } from '../../lib/localDate'
+import { formatPostDate, pickNextPost, splitTags } from '../../lib/posts'
 import { mdxComponents } from '../../components/mdx-components'
+import PageHeader from '../../components/PageHeader.astro'
+import InkStamp from '../../components/lariat/InkStamp.astro'
 import { REPO } from '../../consts'
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import cx from 'classnames'
-import styles from '../../templates/blog-post-styles.module.scss'
 
 interface Props {
   post: CollectionEntry<'blog'>
 }
 
 export const getStaticPaths = async (): Promise<GetStaticPathsResult> => {
-  const posts = await getCollection('blog', isPublishedBlogEntry)
+  const posts = await getCollection('blog')
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
@@ -28,68 +25,203 @@ export const getStaticPaths = async (): Promise<GetStaticPathsResult> => {
 
 const { post } = Astro.props
 const { Content } = await render(post)
-const posts = await getBlogPostsSorted()
-const index = posts.findIndex((entry) => entry.id === post.id)
-
-let previous = null
-if (index < posts.length - 1) {
-  previous = posts[index + 1]
-}
-
-let next = null
-if (index > 0) {
-  next = posts[index - 1]
-}
-
-const formattedDate = post.data.date.toLocaleDateString('en-US', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-})
+const next = pickNextPost(await getBlogPostsSorted(), post.id)
+const publishedDate = formatLocalIsoDate(post.data.date)
 const editUrl = `${REPO.baseUrl}${REPO.editContentPath}/blog/${post.id}/index.mdx`
+
+const imageProps: { image?: string; imageAlt?: string } = {}
+if (post.data.image) {
+  imageProps.image = post.data.image.src
+  imageProps.imageAlt = post.data.imageAlt || post.data.title
+}
 ---
 
 <BaseLayout
   title={post.data.title}
   description={post.data.description || post.data.subtitle}
+  keywords={splitTags(post.data.tags)}
+  ogType="article"
+  publishedDate={publishedDate}
+  {...imageProps}
 >
-  <header class="pageHeader">
-    <h1 class="pageTitle">{post.data.title}</h1>
-    {post.data.subtitle && <p class="pageSubTitle">{post.data.subtitle}</p>}
-    <div class={styles.postInfo}>
-      <p class={styles.date}>{formattedDate}</p>
+  <PageHeader title={post.data.title} subtitle={post.data.subtitle}>
+    <div class="post-info">
+      <time datetime={publishedDate}>{formatPostDate(post.data.date)}</time>
       <a
-        class={cx(styles.editLink, 'actualLink')}
+        class="edit-link"
         href={editUrl}
         target="_blank"
         rel="noopener noreferrer"
       >
-        <IconGithub /> <span class="fauxLink">Edit Post</span>
+        <InkStamp glyph="GitHub" />
+        Suggest Edit
+        <span class="visually-hidden"> (opens in new tab)</span>
       </a>
     </div>
-  </header>
-  <div class="textWidth">
+  </PageHeader>
+  <div class="text-width">
     <Content components={mdxComponents} />
   </div>
 
-  <ul class={cx('resetList', styles.articleNav)}>
-    {previous && (
-      <li>
-        <div class={styles.prevNextLabel}>Prev Post:</div>
-        <a href={blogSlug(previous)} rel="prev">
-          ← {previous.data.title}
-        </a>
-        {previous.data.description}
-      </li>
-    )}
-    {next && (
-      <li>
-        <div class={styles.prevNextLabel}>Next Post:</div>
-        <a href={blogSlug(next)} rel="next">
-          {next.data.title} →
-        </a>
-        {next.data.description}
-      </li>
-    )}
-  </ul>
+  {next && (
+    <nav class="next-up" aria-label={next.label}>
+      <a class="next-card" href={blogSlug(next.entry)}>
+        <span class="next-label eyebrow">{next.label}</span>
+        <span class="next-num">{String(next.position).padStart(2, '0')}</span>
+        <span class="next-body">
+          <span class="next-title">{next.entry.data.title}</span>
+          {next.entry.data.subtitle && (
+            <span class="next-sub">{next.entry.data.subtitle}</span>
+          )}
+          {next.entry.data.description && (
+            <span class="next-desc">{next.entry.data.description}</span>
+          )}
+        </span>
+        <span class="next-arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
+    </nav>
+  )}
 </BaseLayout>
+
+<style>
+  .post-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .edit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-left: 1rem;
+    border-left: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+    color: inherit;
+    text-decoration: none;
+    transition: color 150ms ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--accent);
+    }
+  }
+
+  .edit-link :global(.lr-ink-icon) {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+
+  .next-up {
+    max-width: 43.75rem;
+    margin: 4.5rem auto 0;
+  }
+
+  .next-card {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr auto;
+    gap: 0.5rem 1.25rem;
+    align-items: baseline;
+    margin-top: 1.75rem;
+    padding: 1.75rem 1.75rem 2rem;
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+    mask: var(--deckle-mask) center / 100% 100% no-repeat;
+  }
+
+  /* The deckle mask clips anything drawn outside the card, so the focus ring sits inside it. */
+  .next-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -0.75rem;
+  }
+
+  .next-card:hover,
+  .next-card:focus-visible {
+    color: var(--ink);
+  }
+
+  .next-card:hover .next-title,
+  .next-card:focus-visible .next-title {
+    color: var(--accent);
+  }
+
+  .next-card:hover .next-arrow,
+  .next-card:focus-visible .next-arrow {
+    transform: translateX(0.375rem);
+  }
+
+  .next-card:hover .next-num,
+  .next-card:focus-visible .next-num {
+    transform: rotate(-6deg) scale(1.04);
+  }
+
+  .next-label {
+    grid-column: 1 / -1;
+  }
+
+  .next-num {
+    font-family: var(--serif);
+    font-size: 2.75rem;
+    line-height: 1;
+    color: var(--accent);
+    transform-origin: 40% 70%;
+    transition: transform 260ms cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+
+  .next-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .next-title {
+    font-family: var(--serif);
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    transition: color 150ms ease;
+  }
+
+  .next-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.1875rem;
+    color: var(--muted);
+  }
+
+  .next-desc {
+    margin-top: 0.375rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .next-arrow {
+    font-size: 1.75rem;
+    color: var(--accent);
+    transition: transform 200ms ease;
+  }
+
+  @media (width < 37.5em) {
+    .next-card {
+      grid-template-columns: 3rem 1fr;
+      padding: 1.5rem 1.25rem;
+    }
+
+    .next-num {
+      font-size: 2rem;
+    }
+
+    .next-arrow {
+      display: none;
+    }
+  }
+</style>

@@ -1,17 +1,13 @@
 ---
-import cx from 'classnames'
-
-import { ArticlesPreview } from '../../components/ArticlesPreview'
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import PageHeader from '../../components/PageHeader.astro'
+import PostList from '../../components/lariat/PostList.astro'
 import { getBlogPostsSorted, toArticlePreview } from '../../lib/articles'
-import styles from './styles.module.scss'
 
 const posts = await getBlogPostsSorted()
 const articles = posts.map((post) => toArticlePreview(post))
-const previewArticles = articles.slice(0, 2)
-const restOfArticles = articles.slice(2)
 const pageDescription =
-  'My thoughts, tips, and tricks on front-end development and UI/UX Design'
+  'My thoughts, tips, and tricks on working with AI, web development, and UX Design'
 ---
 
 <BaseLayout
@@ -19,26 +15,6 @@ const pageDescription =
   description={pageDescription}
   keywords={['blog', 'javascript', 'react', 'UI/UX', 'design', 'astro']}
 >
-  <header class="pageHeader">
-    <h1 class="pageTitle">Blog</h1>
-    <p class="pageSubTitle">{pageDescription}</p>
-  </header>
-  <ArticlesPreview articles={previewArticles} />
-
-  {restOfArticles.length > 0 && (
-    <div class={cx(styles.archive, 'textWidth')}>
-      <h2 class={styles.archiveTitle}>More Nerd Posts</h2>
-      {restOfArticles.map((article) => (
-        <a href={article.slug} class={styles.articleLink}>
-          <div>
-            <header>
-              <h3 class={styles.articleTitle}>{article.title}</h3>
-              <p>{article.subtitle}</p>
-            </header>
-            {article.description || article.excerpt}
-          </div>
-        </a>
-      ))}
-    </div>
-  )}
+  <PageHeader title="Blog" subtitle={pageDescription} wide />
+  <PostList posts={articles} featured />
 </BaseLayout>

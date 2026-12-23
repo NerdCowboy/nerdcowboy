@@ -85,11 +85,14 @@ export default defineConfig({
         files: ['**/*.d.ts'],
         rules: {
           'import/no-default-export': 'off',
+          // Ambient wildcard modules (`*.m4a`) only work from script files.
+          'import/unambiguous': 'off',
         },
       },
       {
         files: [
           'astro.config.*',
+          'stylelint.config.*',
           'vite.config.*',
           'src/pages/**/*.{ts,tsx,js,jsx}',
         ],

@@ -1,0 +1,76 @@
+/* Dark mode desert: a cratered moon instead of the sun, with a dim glow that brightens on hover. */
+:root[data-theme='dark'] .lr-horse {
+  filter: drop-shadow(0 0 1px rgb(242 235 225 / 22%));
+}
+
+:root[data-theme='dark'] .lr-drift img,
+:root[data-theme='dark'] .lr-tumble img {
+  filter: brightness(1.35) contrast(0.95) saturate(0.85);
+}
+
+:root[data-theme='dark'] .lr-dust-devil {
+  filter: brightness(1.1) saturate(0.75);
+}
+
+:root[data-theme='dark'] .lr-sun {
+  background:
+    radial-gradient(
+      circle at 30% 34%,
+      rgb(150 140 126 / 38%) 0 14%,
+      transparent 16%
+    ),
+    radial-gradient(
+      circle at 64% 28%,
+      rgb(150 140 126 / 28%) 0 9%,
+      transparent 11%
+    ),
+    radial-gradient(
+      circle at 56% 64%,
+      rgb(150 140 126 / 34%) 0 16%,
+      transparent 18%
+    ),
+    radial-gradient(
+      circle at 26% 68%,
+      rgb(150 140 126 / 22%) 0 7%,
+      transparent 9%
+    ),
+    radial-gradient(circle at 38% 36%, #f5f1e8 0%, #ddd5c7 62%, #bab09f 100%);
+  box-shadow: 0 0 22px rgb(245 239 230 / 28%);
+}
+
+:root[data-theme='dark'] .lr-sun-rays {
+  display: none;
+}
+
+:root[data-theme='dark'] .lr-footer .lr-sun {
+  opacity: 1;
+}
+
+:root[data-theme='dark'] .lr-footer .lr-sky-glow {
+  opacity: 0.35;
+}
+
+:root[data-theme='dark'] .lr-footer .lr-afterglow {
+  opacity: 0.35;
+  transform: none;
+  animation: none;
+  transition: opacity 1.8s ease;
+}
+
+:root[data-theme='dark']
+  .lr-footer:is(:hover, :focus-within)
+  :is(.lr-sky-glow, .lr-afterglow) {
+  opacity: 1;
+}
+
+/* At night the moon stays put on hover. It does not set. */
+:root[data-theme='dark']
+  .lr-footer:is(:hover, :focus-within)
+  :is(.lr-sun-track, .lr-sun),
+:root[data-theme='dark'] .lr-footer:is(:hover, :focus-within) .lr-sun::after {
+  animation: none;
+}
+
+:root[data-theme='dark'] .lr-stars {
+  opacity: 0.85;
+}
