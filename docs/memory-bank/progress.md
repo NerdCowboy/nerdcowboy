@@ -10,6 +10,8 @@ _Last updated: 2026-12-23_
 - CI: unit tests at 100% coverage, Knip, html-validate, linkinator, Playwright with axe in light and dark.
 - PR preview links from Netlify written into PR bodies.
 - Footer sun hover-off fix; header tooltip centering fix; dependency overrides for security alerts.
+- Agent docs (`AGENTS.md`, memory bank, ADRs), Dependabot, PR template.
+- AI and search discoverability: JSON-LD structured data, `/llms.txt`, `rel="me"` social links.
 
 ## In progress
 

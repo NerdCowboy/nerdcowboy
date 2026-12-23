@@ -57,5 +57,5 @@ Lint is Oxlint with every category on `error` plus `@cloudflare/oxlint-config` (
 ## Git
 
 - Commits are SSH-signed via 1Password. Agents need unsandboxed permissions to commit, push, or use `gh`.
-- Don't commit or push unless asked.
+- Commit and push by default when work is done and checks pass.
 - Leave any browser you drive on `about:blank` when done.

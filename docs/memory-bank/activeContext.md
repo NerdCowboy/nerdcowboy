@@ -12,6 +12,7 @@ The Lariat redesign on the `lariat-redesign` branch ([PR #25](https://github.com
 - The footer sun no longer jumps back to its start on hover-off; `dusk.ts` manages `is-dusk` / `is-dusk-fading` classes.
 - Patched transitive Dependabot alerts (css-what, domutils, glob, minimatch) with pnpm overrides. The esbuild alert only exists on `master` and clears when this branch merges.
 - Added `AGENTS.md`, this memory bank, and `docs/adr/`.
+- Added schema.org JSON-LD (`src/lib/structuredData.ts`): Person and WebSite on every indexable page, plus BlogPosting on posts. Added `/llms.txt` (`src/lib/buildLlmsTxt.ts`) and `rel="me"` on header social links.
 
 ## Open threads
 
