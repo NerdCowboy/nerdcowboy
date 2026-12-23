@@ -2,18 +2,6 @@ import { describe, expect, it, onTestFinished, vi } from 'vite-plus/test'
 
 import { onRelayout, trackWidth } from './dom'
 
-// A call counter; plain, since the lint config rejects every spelling of
-// "mock was called exactly once".
-const counter = (): { count: () => number; fn: () => void } => {
-  let calls = 0
-  return {
-    count: () => calls,
-    fn: (): void => {
-      calls += 1
-    },
-  }
-}
-
 describe('trackWidth', () => {
   it('caches clientWidth and refreshes it on resize', () => {
     onTestFinished(() => {
@@ -21,15 +9,11 @@ describe('trackWidth', () => {
     })
     const observers: Array<FakeResizeObserver> = []
     class FakeResizeObserver {
-      public disconnects = counter()
+      public disconnect = vi.fn<() => void>()
 
       public fire: () => void
 
       public observe = vi.fn<() => void>()
-
-      public disconnect = (): void => {
-        this.disconnects.fn()
-      }
 
       public constructor(onResize: () => void) {
         this.fire = onResize
@@ -48,7 +32,7 @@ describe('trackWidth', () => {
     observer.fire()
     expect(tracker.width()).toBe(480)
     tracker.stop()
-    expect(observer.disconnects.count()).toBe(1)
+    expect(observer.disconnect).toHaveBeenCalledOnce()
   })
 })
 
@@ -62,10 +46,10 @@ describe('onRelayout', () => {
     const listen = vi.fn<(type: string, listener: () => void) => void>()
     vi.stubGlobal('addEventListener', listen)
     vi.stubGlobal('document', { fonts: { ready: Promise.resolve() } })
-    const layout = counter()
-    onRelayout(layout.fn)
+    const layout = vi.fn<() => void>()
+    onRelayout(layout)
     await vi.waitFor(() => {
-      expect(layout.count()).toBe(1)
+      expect(layout).toHaveBeenCalledOnce()
     })
 
     const [[type, resize]] = listen.mock.calls
@@ -75,8 +59,8 @@ describe('onRelayout', () => {
     vi.advanceTimersByTime(100)
     resize()
     vi.advanceTimersByTime(149)
-    expect(layout.count()).toBe(1)
+    expect(layout).toHaveBeenCalledOnce()
     vi.advanceTimersByTime(1)
-    expect(layout.count()).toBe(2)
+    expect(layout).toHaveBeenCalledTimes(2)
   })
 })

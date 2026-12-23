@@ -3,27 +3,15 @@ import { describe, expect, it, onTestFinished, vi } from 'vite-plus/test'
 import type { TumbleState } from './tumbleweedRoll'
 import { rollTumbleweed } from './tumbleweedRoll'
 
-// A call counter; plain, since the lint config rejects every spelling of
-// "mock was called exactly once".
-const counter = (): { count: () => number; fn: () => void } => {
-  let calls = 0
-  return {
-    count: () => calls,
-    fn: (): void => {
-      calls += 1
-    },
-  }
-}
-
 type FrameFn = (now: number) => void
 
 // Queues frames instead of running them, so tests step the roll by hand.
 const stubFrames = (): {
-  cancel: ReturnType<typeof counter>
+  cancel: ReturnType<typeof vi.fn<() => void>>
   frames: Array<FrameFn>
 } => {
   const frames: Array<FrameFn> = []
-  const cancel = counter()
+  const cancel = vi.fn<() => void>()
   vi.stubGlobal(
     'requestAnimationFrame',
     vi.fn<(next: FrameFn) => number>((next) => {
@@ -31,7 +19,7 @@ const stubFrames = (): {
       return frames.length
     })
   )
-  vi.stubGlobal('cancelAnimationFrame', cancel.fn)
+  vi.stubGlobal('cancelAnimationFrame', cancel)
   onTestFinished(() => {
     vi.unstubAllGlobals()
   })
@@ -43,38 +31,33 @@ describe('rollTumbleweed', () => {
     'ends an invalid roll (size %s) once, after returning',
     async (size) => {
       stubFrames()
-      const onEnd = counter()
+      const onEnd = vi.fn<() => void>()
       const render = vi.fn<(state: TumbleState) => void>()
-      const cancel = rollTumbleweed({
-        onEnd: onEnd.fn,
-        render,
-        size,
-        width: 500,
-      })
-      expect(onEnd.count()).toBe(0)
+      const cancel = rollTumbleweed({ onEnd, render, size, width: 500 })
+      expect(onEnd).not.toHaveBeenCalled()
       cancel()
       await Promise.resolve()
-      expect(onEnd.count()).toBe(1)
+      expect(onEnd).toHaveBeenCalledOnce()
       expect(render).not.toHaveBeenCalled()
     }
   )
 
   it('calls onCancel exactly once when cancelled', () => {
     const { cancel: cancelFrame } = stubFrames()
-    const onCancel = counter()
-    const onEnd = counter()
+    const onCancel = vi.fn<() => void>()
+    const onEnd = vi.fn<() => void>()
     const cancel = rollTumbleweed({
-      onCancel: onCancel.fn,
-      onEnd: onEnd.fn,
+      onCancel,
+      onEnd,
       render: vi.fn<(state: TumbleState) => void>(),
       size: 88,
       width: 500,
     })
     cancel()
     cancel()
-    expect(onCancel.count()).toBe(1)
-    expect(onEnd.count()).toBe(0)
-    expect(cancelFrame.count()).toBe(1)
+    expect(onCancel).toHaveBeenCalledOnce()
+    expect(onEnd).not.toHaveBeenCalled()
+    expect(cancelFrame).toHaveBeenCalledOnce()
   })
 
   it('ignores a first frame stamped before the roll started', () => {

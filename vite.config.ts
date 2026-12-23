@@ -92,6 +92,7 @@ export default defineConfig({
       {
         files: [
           'astro.config.*',
+          'playwright.config.*',
           'stylelint.config.*',
           'vite.config.*',
           'src/pages/**/*.{ts,tsx,js,jsx}',
@@ -109,6 +110,8 @@ export default defineConfig({
           'vitest/no-importing-vitest-globals': 'off',
           'vitest/padding-around-all': 'off',
           'vitest/padding-around-expect-groups': 'off',
+          // Contradicts prefer-called-once, which keeps toHaveBeenCalledOnce().
+          'vitest/prefer-called-times': 'off',
           'vitest/prefer-describe-function-title': 'off',
           'vitest/prefer-expect-assertions': 'off',
           'vitest/prefer-importing-vitest-globals': 'off',

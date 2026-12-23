@@ -17,3 +17,11 @@ jobs:
           run-install: true
       - run: vp run check
       - run: vp run build
+      - run: vp exec playwright install --with-deps chromium
+      - run: vp run check:dist
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7

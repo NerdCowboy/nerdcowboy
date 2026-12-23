@@ -89,25 +89,28 @@ const { bas, fede, stephanie } = testimonials
       </figcaption>
     </figure>
   ))}
-  <figure class="lr-hook">
-    <blockquote>“{shortHook.quote}”</blockquote>
-    <figcaption>
-      <span class="lr-avatar">
-        <span class="lr-avatar-paper">
-          <Image src={shortHook.avatar} alt="" width={108} height={108} />
+  <div class="lr-hook">
+    <figure>
+      <blockquote>“{shortHook.quote}”</blockquote>
+      <figcaption>
+        <span class="lr-avatar">
+          <span class="lr-avatar-paper">
+            <Image src={shortHook.avatar} alt="" width={108} height={108} />
+          </span>
         </span>
-      </span>
-      <span>
-        <strong>{shortHook.name}</strong> {shortHook.title}, {shortHook.company}
-      </span>
-    </figcaption>
+        <span>
+          <strong>{shortHook.name}</strong>
+          {shortHook.title}, {shortHook.company}
+        </span>
+      </figcaption>
+    </figure>
     <a class="lr-arrow-link" href={recommendationsUrl}>
       More recommendations on LinkedIn{' '}
       <span class="lr-arrow" aria-hidden="true">
         →
       </span>
     </a>
-  </figure>
+  </div>
 </section>
 
 <PostList posts={posts} title="Nerd Posts" allLink />

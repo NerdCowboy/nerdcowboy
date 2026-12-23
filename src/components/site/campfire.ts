@@ -4,9 +4,14 @@ const FIRE_VOLUME = 0.45
 const FADE_IN_MS = 700
 const FADE_OUT_MS = 500
 
-const bindCampfireAudio = (
-  footer: HTMLElement,
-  audio: HTMLAudioElement
+type CampfireAudio = Pick<
+  HTMLAudioElement,
+  'pause' | 'paused' | 'play' | 'volume'
+>
+
+export const bindCampfireAudio = (
+  footer: Pick<HTMLElement, 'addEventListener'> & EventTarget,
+  audio: CampfireAudio
 ): void => {
   let fadeRaf = 0
   // play() resolves asynchronously; a douse that lands first must win.

@@ -36,6 +36,10 @@ pnpm-debug.log*
 dist/
 .astro/
 
+# Playwright
+playwright-report/
+test-results/
+
 # Mac files
 .DS_Store
 

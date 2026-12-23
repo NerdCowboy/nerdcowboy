@@ -83,8 +83,8 @@ export const ContactForm = function ContactForm(): ReactElement {
     >
       <input name="form-name" type="hidden" value="contact" />
       <p hidden>
-        <label htmlFor="bot-field">
-          Don’t fill this out: <input id="bot-field" name="bot-field" />
+        <label>
+          Don’t fill this out: <input name="bot-field" type="text" />
         </label>
       </p>
 
