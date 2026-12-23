@@ -75,8 +75,16 @@ const batchFor = (
   return batch.path
 }
 
+type GrainCanvas = Pick<
+  CanvasRenderingContext2D,
+  'fillStyle' | 'globalAlpha' | 'lineWidth' | 'strokeStyle'
+> & {
+  fill: (path: Path2D) => void
+  stroke: (path: Path2D) => void
+}
+
 const flush = (
-  ctx: CanvasRenderingContext2D,
+  ctx: GrainCanvas,
   strokes: Map<string, Batch>,
   specks: Map<string, Batch>
 ): void => {
@@ -104,7 +112,7 @@ interface Column {
 
 // Orbiting grains, drawn as short arcs trailing their motion.
 export const drawGrains = (
-  ctx: CanvasRenderingContext2D,
+  ctx: GrainCanvas,
   grains: Array<Grain>,
   { axis, dt, ground, grow, radiusAt, strength }: Column
 ): void => {

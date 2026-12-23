@@ -63,4 +63,26 @@ describe('onRelayout', () => {
     vi.advanceTimersByTime(1)
     expect(layout).toHaveBeenCalledTimes(2)
   })
+
+  it('skips the font-load layout if fonts fail, but still tracks resizes', async () => {
+    vi.useFakeTimers()
+    onTestFinished(() => {
+      vi.useRealTimers()
+      vi.unstubAllGlobals()
+    })
+    const listen = vi.fn<(type: string, listener: () => void) => void>()
+    vi.stubGlobal('addEventListener', listen)
+    const ready = Promise.reject(new Error('font blocked'))
+    vi.stubGlobal('document', { fonts: { ready } })
+    const layout = vi.fn<() => void>()
+    onRelayout(layout)
+    await expect(ready).rejects.toThrow('font blocked')
+    await Promise.resolve()
+    expect(layout).not.toHaveBeenCalled()
+
+    const [[, resize]] = listen.mock.calls
+    resize()
+    vi.advanceTimersByTime(150)
+    expect(layout).toHaveBeenCalledOnce()
+  })
 })

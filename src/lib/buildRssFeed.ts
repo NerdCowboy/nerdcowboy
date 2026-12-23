@@ -22,7 +22,7 @@ const feedAssetUrls = async (
 }
 
 export const buildRssFeed = async (
-  context: Readonly<APIContext>
+  context: Readonly<Partial<Pick<APIContext, 'site'>>>
 ): Promise<Response> => {
   const posts = await getBlogPostsSorted()
 

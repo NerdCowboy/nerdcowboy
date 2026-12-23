@@ -1,6 +1,17 @@
 import { describe, expect, it, onTestFinished, vi } from 'vite-plus/test'
 
-import { between, clamp, clamp01, easeOutCubic, panFor } from './math'
+import {
+  TAU,
+  between,
+  clamp,
+  clamp01,
+  easeOutCubic,
+  panFor,
+  pixelRatio,
+  prefersReducedMotion,
+  smooth,
+  wrap,
+} from './math'
 
 describe('between', () => {
   it('maps Math.random onto [min, max)', () => {
@@ -58,5 +69,57 @@ describe('easeOutCubic', () => {
   it('starts at 0 and ends at 1', () => {
     expect(easeOutCubic(0)).toBe(0)
     expect(easeOutCubic(1)).toBe(1)
+  })
+})
+
+describe('smooth', () => {
+  it('eases in and out around the midpoint', () => {
+    expect(smooth(0)).toBe(0)
+    expect(smooth(0.25)).toBe(0.15625)
+    expect(smooth(0.5)).toBe(0.5)
+    expect(smooth(1)).toBe(1)
+  })
+})
+
+describe('wrap', () => {
+  it('keeps angles already in (-π, π]', () => {
+    expect(wrap(1)).toBeCloseTo(1)
+    expect(wrap(-1)).toBeCloseTo(-1)
+  })
+
+  it('folds whole turns away', () => {
+    expect(wrap(TAU + 0.5)).toBeCloseTo(0.5)
+    expect(wrap(-TAU - 0.5)).toBeCloseTo(-0.5)
+    expect(wrap(Math.PI + 0.25)).toBeCloseTo(-Math.PI + 0.25)
+  })
+})
+
+describe('prefersReducedMotion', () => {
+  it('reads the reduced-motion media query', () => {
+    onTestFinished(() => {
+      vi.unstubAllGlobals()
+    })
+    const matchMedia = vi.fn<(query: string) => { matches: boolean }>(() => ({
+      matches: true,
+    }))
+    vi.stubGlobal('matchMedia', matchMedia)
+    expect(prefersReducedMotion()).toBe(true)
+    expect(matchMedia).toHaveBeenCalledWith('(prefers-reduced-motion: reduce)')
+    matchMedia.mockReturnValue({ matches: false })
+    expect(prefersReducedMotion()).toBe(false)
+  })
+})
+
+describe('pixelRatio', () => {
+  it('caps the device pixel ratio at 2 and defaults to 1', () => {
+    onTestFinished(() => {
+      vi.unstubAllGlobals()
+    })
+    vi.stubGlobal('devicePixelRatio', 1.5)
+    expect(pixelRatio()).toBe(1.5)
+    vi.stubGlobal('devicePixelRatio', 3)
+    expect(pixelRatio()).toBe(2)
+    vi.stubGlobal('devicePixelRatio', 0)
+    expect(pixelRatio()).toBe(1)
   })
 })

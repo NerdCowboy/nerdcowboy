@@ -181,7 +181,7 @@ const startWind = (): void => {
 }
 
 const stopWind = (): void => {
-  if (state.wind === null || state.rolling > 0) {
+  if (state.wind === null) {
     return
   }
   const { gain, sources } = state.wind

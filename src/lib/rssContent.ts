@@ -47,7 +47,7 @@ const rewriteAttribute = (
   groups: MatchGroups,
   context: Readonly<FeedUrlContext>
 ): string => {
-  const name = groups.name ?? ''
+  const { name = '' } = groups
   let quote = '"'
   let value = groups.double ?? ''
   if (typeof groups.single === 'string') {

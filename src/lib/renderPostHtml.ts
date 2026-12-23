@@ -29,9 +29,9 @@ const escapeAttribute = (value: string): string =>
 
 const jsxAttributes = (source: string): Record<string, string> => {
   const attributes: Record<string, string> = {}
-  for (const match of source.matchAll(JSX_ATTRIBUTE)) {
-    const groups: MatchGroups = match.groups ?? {}
-    attributes[groups.name ?? ''] = groups.single ?? groups.double ?? ''
+  for (const { groups = {} } of source.matchAll(JSX_ATTRIBUTE)) {
+    const { double = '', name = '', single = double }: MatchGroups = groups
+    attributes[name] = single
   }
   return attributes
 }
@@ -42,8 +42,8 @@ const codePenIframe = (attributeSource: string): string => {
 }
 
 const embedCodePens = (line: string): string =>
-  replaceMatches(line, CODEPEN_TAG, (groups) =>
-    codePenIframe(groups.attributes ?? '')
+  replaceMatches(line, CODEPEN_TAG, ({ attributes = '' }) =>
+    codePenIframe(attributes)
   )
 
 const parseFence = (line: string): Fence | null => {
@@ -101,7 +101,7 @@ export const mdxToFeedHtml = async (
 
 /** Turn a blog post into RSS-friendly HTML (no Astro Container). */
 export const renderPostHtml = async (
-  post: Readonly<CollectionEntry<'blog'>>,
+  post: Readonly<Pick<CollectionEntry<'blog'>, 'body'>>,
   context: Readonly<FeedUrlContext>
 ): Promise<string> => {
   let markdown = ''

@@ -15,7 +15,9 @@ export const isNight = (now: Date): boolean => {
 }
 
 // After local sundown, a few faint stars come out over the cacti.
-export const initNightSky = (footer: HTMLElement): void => {
+export const initNightSky = (footer: {
+  classList: Pick<DOMTokenList, 'toggle'>
+}): void => {
   let timer: ReturnType<typeof globalThis.setInterval> | null = null
   const update = (): void => {
     footer.classList.toggle('is-night', isNight(new Date()))

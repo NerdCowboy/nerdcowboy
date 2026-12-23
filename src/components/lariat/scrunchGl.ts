@@ -8,7 +8,48 @@ export interface Mesh {
   vbo: WebGLBuffer
 }
 
-const compileProgram = (g: WebGLRenderingContext): WebGLProgram | null => {
+export type MeshGl = Pick<
+  WebGLRenderingContext,
+  | 'ARRAY_BUFFER'
+  | 'CLAMP_TO_EDGE'
+  | 'COMPILE_STATUS'
+  | 'ELEMENT_ARRAY_BUFFER'
+  | 'FLOAT'
+  | 'FRAGMENT_SHADER'
+  | 'LINEAR'
+  | 'LINK_STATUS'
+  | 'RGBA'
+  | 'STATIC_DRAW'
+  | 'TEXTURE_2D'
+  | 'TEXTURE_MAG_FILTER'
+  | 'TEXTURE_MIN_FILTER'
+  | 'TEXTURE_WRAP_S'
+  | 'TEXTURE_WRAP_T'
+  | 'UNSIGNED_BYTE'
+  | 'VERTEX_SHADER'
+  | 'attachShader'
+  | 'bindBuffer'
+  | 'bindTexture'
+  | 'bufferData'
+  | 'compileShader'
+  | 'createBuffer'
+  | 'createProgram'
+  | 'createShader'
+  | 'createTexture'
+  | 'enableVertexAttribArray'
+  | 'getAttribLocation'
+  | 'getProgramParameter'
+  | 'getShaderParameter'
+  | 'getUniformLocation'
+  | 'linkProgram'
+  | 'shaderSource'
+  | 'texImage2D'
+  | 'texParameteri'
+  | 'useProgram'
+  | 'vertexAttribPointer'
+>
+
+const compileProgram = (g: MeshGl): WebGLProgram | null => {
   const shader = (type: number, src: string): WebGLShader | null => {
     const s = g.createShader(type)
     if (!s) {
@@ -53,7 +94,7 @@ const gridIndices = (cols: number, rows: number): Uint16Array => {
 }
 
 export const prepareMesh = (
-  gl: WebGLRenderingContext,
+  gl: MeshGl,
   img: HTMLImageElement,
   { cols, rows }: { cols: number; rows: number }
 ): Mesh | null => {

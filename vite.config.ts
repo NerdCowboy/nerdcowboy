@@ -170,7 +170,13 @@ export default defineConfig({
     },
   },
   test: {
+    coverage: {
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/**/*.d.ts'],
+      include: ['src/**/*.{ts,tsx}'],
+      provider: 'v8',
+      thresholds: { 100: true },
+    },
     environment: 'node',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 })

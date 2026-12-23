@@ -47,9 +47,7 @@ const initFooterTumble = (footer: HTMLElement): void => {
     const cancel = rollWeedOn(stage, tumble, {
       loudness: 0.6,
       onEnd: () => {
-        if (active === current) {
-          active = null
-        }
+        active = null
         tumble.classList.remove('is-rolling')
         onDone()
       },

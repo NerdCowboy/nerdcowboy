@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from 'vite-plus/test'
+import { describe, expect, it, onTestFinished, vi } from 'vite-plus/test'
 
-import { isNight } from './nightSky'
+import { initNightSky, isNight } from './nightSky'
 
 // Months are zero-based: 11 is December, 5 is June, 2 is March.
 const at = (month: number, day: number, time: string): Date => {
@@ -66,5 +66,69 @@ describe('isNight on a daylight-saving day', () => {
       expect(isNight(at(2, 8, '18:12'))).toBe(false)
       expect(isNight(at(2, 8, '18:13'))).toBe(true)
     })
+  })
+})
+
+const MINUTE = 60_000
+
+// Starts watching the sky at a December time in Denver, with fake clocks.
+const watchSky = (
+  time: string
+): {
+  doc: EventTarget & { hidden: boolean }
+  toggle: ReturnType<typeof vi.fn<(name: string, force?: boolean) => boolean>>
+} => {
+  vi.stubEnv('TZ', 'America/Denver')
+  vi.useFakeTimers()
+  vi.setSystemTime(at(11, 21, time))
+  const doc = Object.assign(new EventTarget(), { hidden: false })
+  vi.stubGlobal('document', doc)
+  onTestFinished(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
+  })
+  const toggle = vi.fn<(name: string, force?: boolean) => boolean>(() => true)
+  initNightSky({ classList: { toggle } })
+  return { doc, toggle }
+}
+
+describe('initNightSky', () => {
+  it('marks the footer by day or night right away', () => {
+    const { toggle } = watchSky('17:00')
+    expect(toggle).toHaveBeenCalledExactlyOnceWith('is-night', false)
+  })
+
+  it('re-checks every five minutes, so stars come out at sundown', () => {
+    const { toggle } = watchSky('17:10')
+    vi.advanceTimersByTime(5 * MINUTE - 1)
+    expect(toggle).toHaveBeenCalledOnce()
+    vi.advanceTimersByTime(1)
+    expect(toggle).toHaveBeenLastCalledWith('is-night', false)
+    vi.advanceTimersByTime(5 * MINUTE)
+    expect(toggle).toHaveBeenCalledTimes(3)
+    expect(toggle).toHaveBeenLastCalledWith('is-night', true)
+  })
+
+  it('stops the timer while the tab is hidden and catches up on return', () => {
+    const { doc, toggle } = watchSky('17:00')
+    doc.hidden = true
+    doc.dispatchEvent(new Event('visibilitychange'))
+    expect(toggle).toHaveBeenCalledTimes(2)
+    vi.advanceTimersByTime(60 * MINUTE)
+    expect(toggle).toHaveBeenCalledTimes(2)
+    doc.hidden = false
+    doc.dispatchEvent(new Event('visibilitychange'))
+    expect(toggle).toHaveBeenLastCalledWith('is-night', true)
+    vi.advanceTimersByTime(5 * MINUTE)
+    expect(toggle).toHaveBeenCalledTimes(4)
+  })
+
+  it('keeps a single timer when shown twice in a row', () => {
+    const { doc, toggle } = watchSky('12:00')
+    doc.dispatchEvent(new Event('visibilitychange'))
+    toggle.mockClear()
+    vi.advanceTimersByTime(5 * MINUTE)
+    expect(toggle).toHaveBeenCalledOnce()
   })
 })

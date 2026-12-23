@@ -3,8 +3,22 @@
 // The warp is rendered with WebGL; the silhouette is returned as an SVG path
 // for clip-path so the paper edge pinches with the image.
 import { clamp, pixelRatio } from './math'
-import type { Mesh } from './scrunchGl'
+import type { Mesh, MeshGl } from './scrunchGl'
 import { prepareMesh } from './scrunchGl'
+
+export type ScrunchGl = MeshGl &
+  Pick<
+    WebGLRenderingContext,
+    | 'COLOR_BUFFER_BIT'
+    | 'DYNAMIC_DRAW'
+    | 'TRIANGLES'
+    | 'UNSIGNED_SHORT'
+    | 'clear'
+    | 'clearColor'
+    | 'drawElements'
+    | 'uniform2f'
+    | 'viewport'
+  >
 
 interface Pinch {
   nx: number
@@ -35,7 +49,16 @@ const LIGHT = ((): Array<number> => {
   return l.map((v) => v / m)
 })()
 
-export const createScrunch = (photo: HTMLElement): Scrunch => {
+const webglFor = (canvas: HTMLCanvasElement): ScrunchGl | null =>
+  canvas.getContext('webgl', {
+    antialias: true,
+    premultipliedAlpha: true,
+  })
+
+export const createScrunch = (
+  photo: HTMLElement,
+  contextFor: (canvas: HTMLCanvasElement) => ScrunchGl | null = webglFor
+): Scrunch => {
   const img = photo.querySelector('img')
   let w = 0
   let h = 0
@@ -109,10 +132,7 @@ export const createScrunch = (photo: HTMLElement): Scrunch => {
   // WebGL renderer (optional: without it only the silhouette pinches)
   const canvas = document.createElement('canvas')
   canvas.setAttribute('aria-hidden', 'true')
-  const gl = canvas.getContext('webgl', {
-    antialias: true,
-    premultipliedAlpha: true,
-  })
+  const gl = contextFor(canvas)
   let mesh: Mesh | null = null
   const verts = new Float32Array((COLS + 1) * (ROWS + 1) * 5)
   const depths = new Float32Array((COLS + 1) * (ROWS + 1))
@@ -182,20 +202,6 @@ export const createScrunch = (photo: HTMLElement): Scrunch => {
     gl.drawElements(gl.TRIANGLES, COLS * ROWS * 6, gl.UNSIGNED_SHORT, 0)
   }
 
-  const init = (): void => {
-    if (!gl || !img) {
-      return
-    }
-    mesh = prepareMesh(gl, img, { cols: COLS, rows: ROWS })
-    if (!mesh) {
-      return
-    }
-    photo.append(canvas)
-    drawn = -1
-    draw()
-    img.style.opacity = '0'
-  }
-
   // Lost contexts drop back to the plain image until the GPU hands one back.
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault()
@@ -205,19 +211,26 @@ export const createScrunch = (photo: HTMLElement): Scrunch => {
       img.style.opacity = ''
     }
   })
-  const initWhenLoaded = (): void => {
-    if (!img) {
-      return
-    }
-    if (img.complete && img.naturalWidth > 0) {
-      init()
-    } else {
-      img.addEventListener('load', init, { once: true })
-    }
-  }
-  canvas.addEventListener('webglcontextrestored', initWhenLoaded)
 
-  if (gl) {
+  if (gl && img) {
+    const init = (): void => {
+      mesh = prepareMesh(gl, img, { cols: COLS, rows: ROWS })
+      if (!mesh) {
+        return
+      }
+      photo.append(canvas)
+      drawn = -1
+      draw()
+      img.style.opacity = '0'
+    }
+    const initWhenLoaded = (): void => {
+      if (img.complete && img.naturalWidth > 0) {
+        init()
+      } else {
+        img.addEventListener('load', init, { once: true })
+      }
+    }
+    canvas.addEventListener('webglcontextrestored', initWhenLoaded)
     initWhenLoaded()
   }
 

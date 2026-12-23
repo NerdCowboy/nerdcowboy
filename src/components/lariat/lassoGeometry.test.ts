@@ -1,6 +1,12 @@
+// @vitest-environment happy-dom
 import { describe, expect, it } from 'vite-plus/test'
 
-import { buildSpokePoints, measureLasso } from './lassoGeometry'
+import {
+  applyRopePoints,
+  buildLassoSvg,
+  buildSpokePoints,
+  measureLasso,
+} from './lassoGeometry'
 
 const PORTRAIT = 330
 
@@ -72,5 +78,75 @@ describe('measureLasso', () => {
   it('trails the narrow-layout tail in from off-screen left', () => {
     expect(measure(true).spokeStartX).toBe(-52)
     expect(measure(false).y0).toBe(540)
+  })
+})
+
+const newSvg = (): SVGSVGElement =>
+  document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+
+describe('buildLassoSvg', () => {
+  it('tucks the rope behind the portrait inside a wedge around the pinch', () => {
+    const geo = measure(false)
+    const svg = newSvg()
+    const { tuckPoly } = buildLassoSvg(svg, geo)
+    const [wedge] = svg.querySelectorAll('defs clipPath')
+    const [mask] = svg.querySelectorAll('defs mask')
+    expect(tuckPoly.getAttribute('points')).toBe(
+      geo.corners.map((c) => `${c.x},${c.y}`).join(' ')
+    )
+    expect(tuckPoly.getAttribute('clip-path')).toBe(`url(#${wedge.id})`)
+    expect(tuckPoly.parentNode).toBe(mask)
+  })
+
+  it('builds the rope with its honda at the loop start', () => {
+    const geo = measure(false)
+    const svg = newSvg()
+    const { basePath, knotGroup, sheenPath, strandPath } = buildLassoSvg(
+      svg,
+      geo
+    )
+    const [group] = svg.querySelectorAll('g > g.rope-group')
+    expect([...group.children]).toStrictEqual([
+      basePath,
+      strandPath,
+      sheenPath,
+      knotGroup,
+    ])
+    expect(knotGroup.getAttribute('transform')).toBe(
+      `translate(${geo.restH.x} ${geo.restH.y})`
+    )
+  })
+
+  it('replaces the previous lasso with freshly numbered defs', () => {
+    const geo = measure(true)
+    const svg = newSvg()
+    buildLassoSvg(svg, geo)
+    const [first] = svg.querySelectorAll('clipPath')
+    buildLassoSvg(svg, geo)
+    expect(svg.querySelectorAll('defs')).toHaveLength(1)
+    const [second] = svg.querySelectorAll('clipPath')
+    expect(second.id).not.toBe(first.id)
+  })
+})
+
+describe('applyRopePoints', () => {
+  it('draws the rope and turns the honda toward the loop', () => {
+    const nodes = buildLassoSvg(newSvg(), measure(false))
+    const loop = [
+      { x: 10, y: 20 },
+      { x: 12, y: 22 },
+      { x: 20, y: 30 },
+    ]
+    applyRopePoints(nodes, [{ x: 0, y: 20 }, ...loop], loop)
+    expect(nodes.basePath.getAttribute('d')).toBe(
+      'M0.0 20.0L10.0 20.0L12.0 22.0L20.0 30.0'
+    )
+    expect(nodes.sheenPath.getAttribute('d')).toBe(
+      nodes.basePath.getAttribute('d')
+    )
+    expect(nodes.strandPath.getAttribute('d')).toMatch(/^M/u)
+    expect(nodes.knotGroup.getAttribute('transform')).toBe(
+      'translate(10.0 20.0) rotate(45.0)'
+    )
   })
 })

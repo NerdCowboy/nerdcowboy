@@ -58,4 +58,34 @@ describe('collide', () => {
     expect(b.vx).toBe(50)
     expect(a.onBump).not.toHaveBeenCalled()
   })
+
+  it('ignores weeds stacked exactly on top of each other', () => {
+    const a = body({ vx: 80 })
+    const b = body({})
+    collide(a, b)
+    expect(a.vx).toBe(80)
+    expect(a.x).toBe(0)
+  })
+
+  it('only bumps a weed when the hit is hard for its size', () => {
+    const a = body({ k: 10, vx: 100 })
+    const b = body({ x: 30 })
+    collide(a, b)
+    expect(a.onBump).not.toHaveBeenCalled()
+    expect(b.onBump).toHaveBeenCalledOnce()
+
+    const c = body({ vx: 100 })
+    const d = body({ k: 10, x: 30 })
+    collide(c, d)
+    expect(c.onBump).toHaveBeenCalledOnce()
+    expect(d.onBump).not.toHaveBeenCalled()
+  })
+
+  it('caps the bump strength on a very hard hit', () => {
+    const a = body({ vx: 2000 })
+    const b = body({ k: 10, x: 30 })
+    collide(a, b)
+    expect(a.onBump).toHaveBeenCalledWith(expect.any(Number), 0.85)
+    expect(b.onBump).toHaveBeenCalledWith(expect.any(Number), 2000 / 4200)
+  })
 })

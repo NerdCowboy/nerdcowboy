@@ -92,4 +92,44 @@ describe('audio loading', () => {
     await expect(decode(clip, audio)).rejects.toThrow('bad audio')
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
+
+  it('keeps a newer request when a stale one fails', async () => {
+    const fetchMock = stubFetch()
+    const stale = Promise.withResolvers<FakeResponse>()
+    fetchMock.mockReturnValueOnce(stale.promise)
+    const clip = clipFor('/wind.m4a')
+    const first = bytesFor(clip)
+    clip.bytes = null
+    await bytesFor(clip)
+    stale.reject(new Error('offline'))
+    await expect(first).rejects.toThrow('offline')
+    expect(clip.bytes).not.toBeNull()
+    await bytesFor(clip)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('keeps a newer decode when a stale one fails', async () => {
+    stubFetch()
+    const stale = Promise.withResolvers<AudioBuffer>()
+    const staleDecode = vi.fn<() => Promise<AudioBuffer>>(
+      async () => await stale.promise
+    )
+    const clip = clipFor('/hits.m4a')
+    const first = decode(clip, { decodeAudioData: staleDecode })
+    await vi.waitFor(() => {
+      expect(staleDecode).toHaveBeenCalledOnce()
+    })
+    clip.buffer = null
+    clip.bytes = null
+    const newer = Promise.withResolvers<AudioBuffer>()
+    const second = decode(clip, {
+      decodeAudioData: async () => await newer.promise,
+    })
+    stale.reject(new Error('bad audio'))
+    await expect(first).rejects.toThrow('bad audio')
+    expect(clip.buffer).not.toBeNull()
+    expect(clip.bytes).not.toBeNull()
+    newer.reject(new Error('done'))
+    await expect(second).rejects.toThrow('done')
+  })
 })

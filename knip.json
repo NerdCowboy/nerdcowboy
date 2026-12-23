@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["content/**/*.mdx", "src/pages/_404-desert.astro"],
+  "ignore": ["public/**"],
+  "ignoreDependencies": ["lightningcss"]
+}

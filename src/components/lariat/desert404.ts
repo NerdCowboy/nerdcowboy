@@ -27,14 +27,10 @@ const placeWeed = (
 
 // Re-rolls only while the stage is visible, so a background tab stays idle.
 const keepRolling = (stage: HTMLElement, parts: WeedParts): void => {
-  let running = false
   let visible = false
   let waiting = false
 
   const roll = (): void => {
-    if (running) {
-      return
-    }
     if (!visible || document.hidden) {
       waiting = true
       return
@@ -46,10 +42,8 @@ const keepRolling = (stage: HTMLElement, parts: WeedParts): void => {
       return
     }
     waiting = false
-    running = true
     rollWeedOn(stage, parts.weed, {
       onEnd: () => {
-        running = false
         parts.weed.style.opacity = '0'
         globalThis.setTimeout(roll, between(900, 2700))
       },

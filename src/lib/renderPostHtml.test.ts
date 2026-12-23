@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vite-plus/test'
 
-import { mdxToFeedHtml, prepareMdxForFeed } from './renderPostHtml'
+import {
+  mdxToFeedHtml,
+  prepareMdxForFeed,
+  renderPostHtml,
+} from './renderPostHtml'
+
+const feedContext = {
+  assets: {},
+  pageUrl: 'https://nerdcowboy.com/blog/howdy/',
+}
 
 describe('mdx feed preparation', () => {
   it('strips top-level single-line and multi-line imports', () => {
@@ -99,5 +108,17 @@ describe('mdx to feed html', () => {
     )
     expect(html).toContain('href="https://nerdcowboy.com/contact/"')
     expect(html).not.toMatch(/<\/?(?:html|body)/u)
+  })
+})
+
+describe('post feed html', () => {
+  it('renders the post body', async () => {
+    await expect(
+      renderPostHtml({ body: "import x from 'y'\n\n# Howdy" }, feedContext)
+    ).resolves.toBe('<h1>Howdy</h1>\n')
+  })
+
+  it('renders an empty string for posts without a body', async () => {
+    await expect(renderPostHtml({}, feedContext)).resolves.toBe('')
   })
 })

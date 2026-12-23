@@ -5,10 +5,7 @@ const calendarDate = (value: string): Date | null => {
   if (match === null) {
     return null
   }
-  const { groups } = match
-  if (!groups) {
-    return null
-  }
+  const { groups = {} } = match
   const year = Number(groups.year)
   const monthIndex = Number(groups.month) - 1
   const day = Number(groups.day)
