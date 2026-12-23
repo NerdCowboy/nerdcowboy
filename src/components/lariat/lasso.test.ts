@@ -227,22 +227,6 @@ describe('initLasso', () => {
     expect(portrait.style.clipPath).toBe('')
   })
 
-  it('keys relayouts on the portrait itself when it has no parent', () => {
-    const { svg } = buildPage()
-    const root = placed(
-      document.documentElement,
-      () => new DOMRect(520, 90, 345, 345)
-    )
-    root.classList.add('lr-portrait')
-    onTestFinished(() => {
-      root.classList.remove('lr-portrait')
-    })
-    initLasso()
-    relayout()
-    expect(svg.getAttribute('viewBox')).toBe('0 0 1100 640')
-    expect(lastScrunch().setup).toHaveBeenCalledOnce()
-  })
-
   it('does nothing without the lasso markup', () => {
     const { svg, zone } = buildPage()
     zone.el.remove()

@@ -55,14 +55,14 @@ export const initLasso = (): void => {
     const svg = document.querySelector<SVGSVGElement>('.lr-lasso')
     const portrait = document.querySelector<HTMLElement>('.lr-portrait')
     const logos = document.querySelector<HTMLElement>('.lr-logos')
-    if (!zone || !svg || !portrait || !logos) {
+    // Keyed on the portrait's untransformed wrapper, so a jolt or drag in
+    // progress can't trigger a relayout on its own.
+    const anchor = document.querySelector<HTMLElement>('.lr-portrait-wrap')
+    if (!zone || !svg || !portrait || !anchor || !logos) {
       return
     }
 
-    // Keyed on the portrait's untransformed wrapper, so a jolt or drag in
-    // progress can't trigger a relayout on its own.
     const z = zone.getBoundingClientRect()
-    const anchor = portrait.parentElement ?? portrait
     const topOf = (node: Element): number =>
       node.getBoundingClientRect().top - z.top
     const key = [z.width, z.height, topOf(anchor), topOf(logos)].join(',')

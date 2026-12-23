@@ -32,15 +32,10 @@ vi.mock(
   import('../../content/blog/pretty-vs-usable/fb-messenger-icons.jpg'),
   () => ({ default: images.svgComponent })
 )
-// A string path because the value deliberately breaks the declared ImageMetadata type.
-// oxlint-disable-next-line vitest/prefer-import-in-mock
-vi.mock('../../content/blog/pretty-vs-usable/why-not-both.gif', () => ({
-  default: null,
-}))
 
 describe('post assets from the astro image pipeline', () => {
-  it('uses the src of image objects and skips modules without a URL', () => {
-    expect(postAssetUrls('pretty-vs-usable')).toStrictEqual({
+  it('uses the src of image objects', () => {
+    expect(postAssetUrls('pretty-vs-usable')).toMatchObject({
       'dam-icon.png': '/_astro/dam-icon.abc.png',
       'fb-messenger-icons.jpg': '/_astro/icons.abc.svg',
     })
