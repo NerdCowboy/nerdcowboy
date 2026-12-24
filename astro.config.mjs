@@ -22,6 +22,9 @@ export default defineConfig({
       wrap: true,
     },
   },
+  redirects: {
+    '/my-design-process': '/blog/my-design-process/',
+  },
   site: 'https://nerdcowboy.com',
   vite: {
     // Vite's default transformer (PostCSS) doesn't add vendor prefixes; Lightning CSS does.

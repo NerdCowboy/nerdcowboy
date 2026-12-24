@@ -4,6 +4,7 @@
     "attr-case": "off",
     "attribute-boolean-style": "off",
     "attribute-empty-style": "off",
+    "doctype-style": "off",
     "element-permitted-content": "off",
     "no-inline-style": "off",
     "no-trailing-whitespace": "off",

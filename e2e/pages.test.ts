@@ -6,11 +6,11 @@ const PAGES = [
   '/',
   '/about/',
   '/blog/',
+  '/blog/my-design-process/',
   '/blog/pretty-vs-usable/',
   '/blog/sliding-underlined-links/',
   '/contact/',
   '/contact/thanks/',
-  '/my-design-process/',
   '/uses/',
 ]
 
