@@ -1,0 +1,196 @@
+.lr-desert {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 6.875rem;
+  pointer-events: none;
+
+  @media (width <= 53.75em) {
+    height: 4.75rem;
+  }
+}
+
+.lr-desert svg {
+  position: absolute;
+  bottom: 0;
+  overflow: hidden;
+}
+
+.lr-dust-devil {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 10rem;
+  pointer-events: none;
+}
+
+.lr-desert-range {
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lr-desert-far,
+.lr-desert-mid,
+.lr-desert-near {
+  transition: fill 1.6s ease;
+}
+
+.lr-desert-far {
+  fill: var(--hill-far);
+}
+
+.lr-desert-mid {
+  fill: var(--hill-mid);
+}
+
+.lr-desert-near {
+  fill: var(--hill-near);
+}
+
+.lr-tumble {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.125rem;
+  height: 2.125rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform;
+}
+
+.lr-tumble.is-rolling {
+  opacity: 1;
+}
+
+.lr-tumbleweed {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+}
+
+.lr-dust {
+  position: absolute;
+  bottom: 0.125rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-left: -0.4375rem;
+  border-radius: 50%;
+  background: rgb(168 139 98 / 40%);
+  filter: blur(2.5px);
+  pointer-events: none;
+  animation: lr-dust 900ms ease-out forwards;
+}
+
+@keyframes lr-dust {
+  from {
+    transform: translate(0, 0) scale(calc(var(--s) * 0.5));
+    opacity: 0.9;
+  }
+
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(calc(var(--s) * 2.2));
+    opacity: 0;
+  }
+}
+
+.lr-pad {
+  fill: var(--silhouette);
+  stroke: color-mix(in srgb, var(--bg) 22%, transparent);
+  stroke-width: 0.8;
+}
+
+.lr-rib,
+.lr-tuft {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.lr-rib {
+  stroke: color-mix(in srgb, var(--bg) 14%, transparent);
+  stroke-width: 0.9;
+}
+
+.lr-tuft {
+  stroke: var(--silhouette);
+  stroke-width: 1.4;
+}
+
+.lr-spine {
+  fill: color-mix(in srgb, var(--bg) 35%, transparent);
+}
+
+.lr-ocotillo {
+  fill: none;
+  stroke: var(--silhouette);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.lr-bloom {
+  fill: var(--accent);
+}
+
+.lr-desert-cluster {
+  width: 15.875rem;
+  height: 6.875rem;
+
+  @media (width <= 53.75em) {
+    width: 11rem;
+    height: 4.75rem;
+  }
+}
+
+.lr-desert-left {
+  left: max(0.5rem, calc(50% - 36.875rem));
+}
+
+.lr-desert-right {
+  right: max(0.5rem, calc(50% - 36.875rem));
+}
+
+.lr-cactus-fill {
+  fill: var(--silhouette);
+}
+
+.lr-waving-cactus {
+  pointer-events: none;
+}
+
+/* Fixed hit area so the swinging arm can't drag hover on and off. */
+.lr-cactus-hit {
+  fill: none;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.lr-cactus-arm {
+  transform-origin: 178px 88px;
+}
+
+.lr-waving-cactus.is-waving .lr-cactus-arm {
+  animation: lr-cactus-wave 1100ms ease-in-out;
+}
+
+@keyframes lr-cactus-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  22% {
+    transform: rotate(-22deg);
+  }
+
+  46% {
+    transform: rotate(6deg);
+  }
+
+  70% {
+    transform: rotate(-16deg);
+  }
+}

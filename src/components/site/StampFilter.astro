@@ -1,0 +1,104 @@
+---
+// Branded-into-leather stamp: roughened edge, scorch halo, grainy ink fill,
+// inner shadow, and a lit bottom lip.
+interface Props {
+  id: string
+  // Filter region padding as a percentage of the bounding box.
+  bleed: number
+  edge: { frequency: number; seed: number; scale: number }
+  grain: { frequency: number; seed: number; contrast: number }
+  scorchBlur: number
+  inkOpacity: number
+  shadow: { offset: number; blur: number }
+  lip: { offset: number; blur: number; opacity: number }
+}
+
+const { id, bleed, edge, grain, scorchBlur, inkOpacity, shadow, lip } =
+  Astro.props
+---
+
+<filter
+  id={id}
+  x={`-${bleed}%`}
+  y={`-${bleed}%`}
+  width={`${100 + bleed * 2}%`}
+  height={`${100 + bleed * 2}%`}
+>
+  <feTurbulence
+    type="fractalNoise"
+    baseFrequency={edge.frequency}
+    numOctaves="2"
+    seed={edge.seed}
+    result="edgeNoise"
+  ></feTurbulence>
+  <feDisplacementMap
+    in="SourceAlpha"
+    in2="edgeNoise"
+    scale={edge.scale}
+    xChannelSelector="R"
+    yChannelSelector="G"
+    result="shape"
+  ></feDisplacementMap>
+
+  <feGaussianBlur
+    in="shape"
+    stdDeviation={scorchBlur}
+    result="scorchBlur"
+  ></feGaussianBlur>
+  <feFlood flood-color="#1e0b03" flood-opacity="0.45"></feFlood>
+  <feComposite in2="scorchBlur" operator="in" result="scorch"></feComposite>
+
+  <feTurbulence
+    type="fractalNoise"
+    baseFrequency={grain.frequency}
+    numOctaves="2"
+    seed={grain.seed}
+    result="grain"
+  ></feTurbulence>
+  <feColorMatrix
+    in="grain"
+    type="matrix"
+    values={`0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 ${grain.contrast} 1.45`}
+    result="grainMask"
+  ></feColorMatrix>
+  <feFlood flood-color="#160702" flood-opacity={inkOpacity}></feFlood>
+  <feComposite in2="shape" operator="in"></feComposite>
+  <feComposite in2="grainMask" operator="in" result="fill"></feComposite>
+
+  <feOffset in="shape" dy={shadow.offset} result="shifted"></feOffset>
+  <feGaussianBlur
+    in="shifted"
+    stdDeviation={shadow.blur}
+    result="shiftedBlur"
+  ></feGaussianBlur>
+  <feComposite
+    in="shape"
+    in2="shiftedBlur"
+    operator="out"
+    result="topEdge"
+  ></feComposite>
+  <feFlood flood-color="#000" flood-opacity="0.75"></feFlood>
+  <feComposite in2="topEdge" operator="in" result="innerShadow"></feComposite>
+
+  <feOffset in="shape" dy={lip.offset} result="dropped"></feOffset>
+  <feComposite
+    in="dropped"
+    in2="shape"
+    operator="out"
+    result="lip"
+  ></feComposite>
+  <feGaussianBlur
+    in="lip"
+    stdDeviation={lip.blur}
+    result="lipBlur"
+  ></feGaussianBlur>
+  <feFlood flood-color="#ffd9a8" flood-opacity={lip.opacity}></feFlood>
+  <feComposite in2="lipBlur" operator="in" result="highlight"></feComposite>
+
+  <feMerge>
+    <feMergeNode in="scorch"></feMergeNode>
+    <feMergeNode in="highlight"></feMergeNode>
+    <feMergeNode in="fill"></feMergeNode>
+    <feMergeNode in="innerShadow"></feMergeNode>
+  </feMerge>
+</filter>

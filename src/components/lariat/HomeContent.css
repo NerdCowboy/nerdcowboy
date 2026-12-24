@@ -1,0 +1,458 @@
+:where(.lr-home) :where(h1, h2, h3, p, blockquote, figure, ul, ol) {
+  margin: 0;
+}
+
+:where(.lr-home) :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+:where(.lr-home) :where(img, svg) {
+  display: block;
+  max-width: 100%;
+}
+
+:where(.lr-home) a {
+  color: inherit;
+}
+
+/* Lasso zone */
+.lr-lasso-zone {
+  position: relative;
+}
+
+.lr-lasso {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+/* Hero */
+.lr-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 4rem;
+  padding-top: 4rem;
+  padding-bottom: 4.5rem;
+  align-items: center;
+}
+
+.lr-home h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 144;
+  font-size: clamp(3rem, 6.4vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+}
+
+.lr-dek {
+  font-size: 1.3125rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 86%, var(--bg));
+  max-width: 34ch;
+}
+
+.lr-dek a {
+  padding-bottom: 0.2em;
+  background:
+    var(--ink-underline-deep) 0 100% / 0% 0.5rem no-repeat,
+    var(--ink-underline) 0 100% / 100% 0.5rem no-repeat;
+  box-decoration-break: clone;
+  transition:
+    color 150ms ease,
+    background-size 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lr-dek a:hover,
+.lr-dek a:focus-visible {
+  color: var(--accent);
+  background-size:
+    100% 0.5rem,
+    100% 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-dek a {
+    transition: none;
+  }
+}
+
+.lr-pull {
+  margin-top: 2.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.lr-pull blockquote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  max-width: 22ch;
+}
+
+.lr-home figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.125rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.lr-avatar {
+  flex-shrink: 0;
+  display: block;
+  width: 3.625rem;
+  height: 3.625rem;
+  filter: drop-shadow(0 1px 1px rgb(40 25 10 / 20%))
+    drop-shadow(0 4px 6px rgb(40 25 10 / 18%));
+}
+
+.lr-avatar-paper {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0.1875rem;
+  border-radius: 50%;
+  background: #f8f2e6;
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.lr-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: grayscale(1) sepia(0.14) contrast(1.04);
+}
+
+.lr-avatar-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0.1875rem;
+  border-radius: 50%;
+  pointer-events: none;
+  background: url('../../media/images/asfalt-dark.png');
+  mix-blend-mode: screen;
+  opacity: 0.16;
+  box-shadow:
+    inset 0 0 0 0.5px color-mix(in srgb, var(--ink) 25%, transparent),
+    inset 0 0 8px rgb(50 35 20 / 28%);
+}
+
+.lr-quotes .lr-avatar {
+  width: 3.375rem;
+  height: 3.375rem;
+}
+
+.lr-home figcaption strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lr-hook figcaption strong {
+  display: inline;
+}
+
+.lr-hook figcaption strong::after {
+  content: '';
+  display: inline-block;
+  width: 0.0625rem;
+  height: 0.95em;
+  margin: 0 0.625rem;
+  vertical-align: -0.12em;
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+.lr-portrait-wrap {
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 1px 1px rgb(40 25 10 / 18%))
+    drop-shadow(0 12px 16px rgb(40 25 10 / 20%));
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+/* Let thumbs scroll the page past the portrait; sideways drags still lasso. */
+@media (pointer: coarse) {
+  .lr-portrait-wrap {
+    touch-action: pan-y;
+  }
+}
+
+.lr-portrait-wrap.is-dragging {
+  cursor: grabbing;
+  position: relative;
+  z-index: 50;
+}
+
+.lr-portrait-wrap img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.lr-portrait {
+  position: relative;
+  width: 20.625rem;
+  height: 20.625rem;
+  max-width: 100%;
+  overflow: hidden;
+  transform: rotate(-3deg);
+  background:
+    var(--paper-aged) center / 100% 100% no-repeat,
+    var(--paper);
+  mask: var(--deckle-mask) center / 100% 100% no-repeat;
+}
+
+.lr-photo {
+  position: absolute;
+  inset: 0;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 290 362' preserveAspectRatio='none'><filter id='t' x='-5%25' y='-5%25' width='110%25' height='110%25'><feTurbulence type='fractalNoise' baseFrequency='0.07 0.09' numOctaves='3' seed='19'/><feDisplacementMap in='SourceGraphic' scale='11' xChannelSelector='G' yChannelSelector='B'/></filter><rect x='7.5' y='7.5' width='275' height='347' fill='white' filter='url(%23t)'/></svg>")
+    center / 100% 100% no-repeat;
+}
+
+.lr-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgb(242 232 210 / 6%) 45%,
+      rgb(128 92 52 / 18%) 100%
+    ),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 330'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='0.03' numOctaves='4' seed='11'/><feColorMatrix values='0 0 0 0 0.56  0 0 0 0 0.43  0 0 0 0 0.27  0.3 0 0 0 -0.1'/></filter><rect width='330' height='330' filter='url(%23w)'/></svg>")
+      center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+}
+
+.lr-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: url('../../media/images/asfalt-dark.png');
+  mix-blend-mode: screen;
+  opacity: 0.3;
+  box-shadow: inset 0 0 22px rgb(70 45 20 / 28%);
+}
+
+.lr-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.lr-photo canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lr-photo img,
+.lr-photo canvas {
+  filter: grayscale(1) sepia(0.18) contrast(1.04) brightness(0.97);
+}
+
+/* Logos */
+.lr-logos {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding-top: 1.875rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lr-logos h2 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.125rem;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.lr-logos ul {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.lr-logo {
+  height: 1.875rem;
+  width: 8.25rem;
+  fill: var(--ink);
+  opacity: 0.8;
+}
+
+/* Quotes */
+.lr-quotes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 3rem;
+}
+
+.lr-quotes figure {
+  padding-right: 3rem;
+}
+
+.lr-quotes figure + figure {
+  padding-right: 0;
+  padding-left: 3rem;
+  border-left: 1px solid var(--rule);
+}
+
+.lr-quotes blockquote {
+  font-family: var(--serif);
+  font-size: 1.3125rem;
+  line-height: 1.38;
+}
+
+.lr-quotes .lr-hook {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 3.5rem;
+  padding: 3rem 0 0;
+  border-left: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.lr-quotes .lr-hook figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+}
+
+.lr-hook blockquote {
+  font-style: italic;
+  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.lr-hook a {
+  margin-top: 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (width <= 53.75em) {
+  .lr-hero,
+  .lr-quotes {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+
+  .lr-hero {
+    padding-bottom: 3rem;
+  }
+
+  .lr-portrait-wrap {
+    order: -1;
+    padding: 1.5rem;
+  }
+
+  .lr-portrait {
+    width: 12.5rem;
+    height: 12.5rem;
+  }
+
+  .lr-quotes {
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .lr-quotes .lr-hook {
+    margin-top: 0;
+  }
+
+  .lr-quotes figure + figure {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.75rem;
+  }
+
+  /* Stacked: the portrait is centered, so center the copy under it. */
+  .lr-hero-copy,
+  .lr-quotes figure {
+    text-align: center;
+  }
+
+  .lr-dek,
+  .lr-pull blockquote,
+  .lr-quotes blockquote {
+    margin-inline: auto;
+  }
+
+  /* Avatar over name keeps every attribution on the same center line. */
+  .lr-home figcaption {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .lr-hook figcaption strong {
+    display: block;
+
+    &::after {
+      content: none;
+    }
+  }
+
+  .lr-quotes figure {
+    padding-right: 0;
+  }
+
+  .lr-logos {
+    position: relative;
+    isolation: isolate;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.25rem 1.5rem;
+    border-bottom: 0;
+  }
+
+  /* Torn-edge paper behind the logos, with its own wrapper so the shadow follows the torn outline. */
+  .lr-logos-paper {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    filter: drop-shadow(0 0.0625rem 0.375rem rgb(60 40 20 / 16%));
+  }
+
+  .lr-logos-paper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    mask: var(--deckle-mask) center / 100% 100% no-repeat;
+  }
+
+  .lr-logos ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+}

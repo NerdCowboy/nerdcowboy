@@ -12,3 +12,10 @@ catalog:
   vite-plus: 1.11.1
 overrides:
   vite@*: 'catalog:'
+  # svgo 4.1.0 (latest) pins css-select 6 / css-what 7; patched css-what 8.1 and domutils 4.1 need css-select 7.
+  css-select: ^7.0.0
+  css-what: ^8.1.0
+  domutils: ^4.1.0
+  # linkinator 8.1.0 (latest) pulls glob 13 / minimatch 10.
+  glob: ^14.0.6
+  minimatch: ^11.0.8

@@ -1,0 +1,2 @@
+# Cursor ignores. Keep the lockfile out of agent context; it is large and rarely needed.
+pnpm-lock.yaml

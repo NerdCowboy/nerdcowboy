@@ -1,0 +1,229 @@
+---
+import '../../styles/site/desert.css'
+import '../../styles/site/sky.css'
+import '../../styles/site/campfire.css'
+import '../../styles/site/night.css'
+import tumbleweedImg from '../../media/images/tumbleweed.webp'
+import horseGallopImg from '../../media/images/horse-gallop.webp'
+
+const stars = [
+  { twinkle: '3.4s', x: '6%', y: '7.5rem' },
+  { size: '0.3125rem', twinkle: '4.6s', x: '16%', y: '6.25rem' },
+  { twinkle: '2.9s', x: '27%', y: '8.25rem' },
+  { size: '0.3125rem', twinkle: '5.2s', x: '71%', y: '6.5rem' },
+  { twinkle: '3.8s', x: '79%', y: '8.5rem' },
+  { size: '0.3125rem', twinkle: '4.1s', x: '88%', y: '6rem' },
+  { twinkle: '3.1s', x: '96%', y: '7.75rem' },
+]
+---
+
+<div class="lr-desert" data-horse-src={horseGallopImg.src} aria-hidden="true">
+  <div class="lr-sky">
+    <div class="lr-sky-glow"></div>
+    <div class="lr-afterglow"></div>
+    <div class="lr-shooting-star"></div>
+    <div class="lr-stars">
+      {stars.map((star) => (
+        <span
+          style={{
+            '--size': star.size,
+            '--twinkle': star.twinkle,
+            '--x': star.x,
+            '--y': star.y,
+          }}
+        ></span>
+      ))}
+    </div>
+    <div class="lr-sun-track">
+      <div class="lr-sun-rays"></div>
+      <div class="lr-sun"></div>
+    </div>
+  </div>
+  <svg
+    class="lr-desert-range"
+    viewBox="0 0 1440 130"
+    preserveAspectRatio="none"
+  >
+    <path
+      class="lr-desert-far"
+      d="M0 130V102C60 101 92 98 104 86L110 72H232L238 86C250 98 300 100 380 101C470 102 520 100 540 92L548 80H610L616 92C626 100 700 103 800 103C900 103 960 100 980 90L988 64H1060L1066 74H1132L1138 90C1150 100 1220 102 1300 102C1370 102 1420 101 1440 100V130Z"
+    />
+    <path
+      class="lr-desert-mid"
+      d="M0 130V114C80 110 160 108 240 110C330 112 380 106 420 98L426 92H486L492 100C520 108 600 112 700 112C820 112 880 106 920 108C1000 112 1100 110 1180 106C1260 102 1360 108 1440 110V130Z"
+    />
+    <path
+      class="lr-desert-near"
+      d="M0 130V122C200 118 400 121 720 120C1040 119 1240 117 1440 121V130Z"
+    />
+  </svg>
+  <svg class="lr-desert-cluster lr-desert-left" viewBox="0 0 300 130">
+    <g class="lr-ocotillo">
+      <path d="M22 130Q17 102 9 72" />
+      <path d="M22 130Q21 98 19 64" />
+      <path d="M22 130Q26 100 32 74" />
+      <path d="M22 130Q30 110 41 92" />
+      <path d="M22 130Q14 114 3 100" />
+    </g>
+    <g class="lr-bloom">
+      <circle cx="9" cy="71" r="2.2" />
+      <circle cx="19" cy="63" r="2.2" />
+      <circle cx="32" cy="73" r="2.2" />
+      <circle cx="41" cy="91" r="2" />
+    </g>
+
+    <g class="lr-cactus-fill">
+      <path d="M62 130V30C62 18 78 18 78 30V130Z" />
+      <path d="M62 86H52C44 86 40 82 40 74V52C40 44 50 44 50 52V72C50 75 52 76 54 76H62Z" />
+      <path d="M78 70H88C94 70 96 66 96 60V40C96 32 106 32 106 40V62C106 74 100 80 90 80H78Z" />
+    </g>
+    <g class="lr-rib">
+      <path d="M66 26V130M70 22V130M74 26V130" />
+      <path d="M45 50V80M101 38V72" />
+    </g>
+
+    <g class="lr-pad">
+      <ellipse
+        cx="140"
+        cy="113"
+        rx="12"
+        ry="17"
+        transform="rotate(-8 140 113)"
+      />
+      <ellipse cx="127" cy="92" rx="9" ry="13" transform="rotate(-34 127 92)" />
+      <ellipse cx="154" cy="93" rx="9" ry="13" transform="rotate(26 154 93)" />
+      <ellipse cx="160" cy="73" rx="7" ry="10" transform="rotate(8 160 73)" />
+    </g>
+    <g class="lr-spine">
+      <circle cx="136" cy="106" r="0.9" />
+      <circle cx="144" cy="112" r="0.9" />
+      <circle cx="138" cy="120" r="0.9" />
+      <circle cx="125" cy="90" r="0.9" />
+      <circle cx="130" cy="96" r="0.9" />
+      <circle cx="153" cy="90" r="0.9" />
+      <circle cx="157" cy="98" r="0.9" />
+      <circle cx="160" cy="70" r="0.9" />
+    </g>
+    <g class="lr-bloom">
+      <ellipse cx="121" cy="80" rx="2.6" ry="3.4" />
+      <ellipse cx="160" cy="62" rx="2.6" ry="3.4" />
+      <ellipse cx="166" cy="82" rx="2.4" ry="3.2" />
+    </g>
+
+    <g class="lr-cactus-fill">
+      <path d="M209 130V92C209 84 221 84 221 92V130Z" />
+      <path d="M221 108H226C230 108 231 105 231 102V96C231 91 237 91 237 96V103C237 110 233 114 227 114H221Z" />
+      <path d="M246 130C246 122 252 117 260 117C268 117 274 122 276 130Z" />
+    </g>
+    <g class="lr-rib">
+      <path d="M215 88V130" />
+    </g>
+    <g class="lr-tuft">
+      <path d="M104 130l-4-8M104 130l0-10M104 130l4-7" />
+      <path d="M190 130l-3-6M190 130l1-8M190 130l4-5" />
+      <path d="M288 130l-3-7M288 130l1-9M288 130l4-6" />
+    </g>
+  </svg>
+  <svg class="lr-desert-cluster lr-desert-right" viewBox="0 0 300 130">
+    <g class="lr-cactus-fill">
+      <path d="M40 130Q22 116 6 110Q24 122 32 130Z" />
+      <path d="M40 130Q28 104 20 88Q36 108 37 130Z" />
+      <path d="M41 130Q40 102 45 78Q47 104 45 130Z" />
+      <path d="M43 130Q54 106 66 92Q57 112 49 130Z" />
+      <path d="M45 130Q62 118 78 114Q61 124 53 130Z" />
+      <path d="M37 130Q31 120 22 117Q31 126 34 130Z" />
+      <path d="M84 130C84 123 89 119 96 119C103 119 108 123 110 130Z" />
+    </g>
+
+    <g class="lr-waving-cactus" data-waving-cactus>
+      <rect class="lr-cactus-hit" x="140" y="30" width="62" height="100" />
+      <g class="lr-cactus-fill">
+        <path d="M162 130V44C162 33 178 33 178 44V130Z" />
+        <path d="M162 96H154C147 96 144 92 144 85V66C144 59 153 59 153 66V84C153 86 154 87 156 87H162Z" />
+      </g>
+      <g class="lr-rib">
+        <path d="M166 40V130M170 37V130M174 40V130" />
+        <path d="M148.5 64V92" />
+      </g>
+      <g class="lr-cactus-arm">
+        <path
+          class="lr-cactus-fill"
+          d="M178 84H184C188 84 189 81 189 77V62C189 55 198 55 198 62V80C198 89 193 93 186 93H178Z"
+        />
+        <path class="lr-rib" d="M193.5 60V88" />
+      </g>
+    </g>
+
+    <g class="lr-cactus-fill">
+      <path d="M224 130C224 112 229 103 236 103C243 103 248 112 248 130Z" />
+    </g>
+    <g class="lr-rib">
+      <path d="M230 108Q228 120 229 130M236 104V130M242 108Q244 120 243 130" />
+    </g>
+    <g class="lr-bloom">
+      <circle cx="232" cy="103" r="2" />
+      <circle cx="236" cy="101" r="2.2" />
+      <circle cx="240" cy="103" r="2" />
+    </g>
+
+    <g class="lr-ocotillo">
+      <path d="M280 130Q274 104 266 82" />
+      <path d="M280 130Q281 100 279 70" />
+      <path d="M280 130Q286 106 294 86" />
+    </g>
+    <g class="lr-bloom">
+      <circle cx="266" cy="81" r="2" />
+      <circle cx="279" cy="69" r="2.2" />
+      <circle cx="294" cy="85" r="2" />
+    </g>
+    <g class="lr-tuft">
+      <path d="M128 130l-3-7M128 130l1-9M128 130l4-6" />
+      <path d="M210 130l-3-6M210 130l1-8M210 130l4-5" />
+    </g>
+  </svg>
+
+  <div class="lr-fire-glow"></div>
+  <svg class="lr-campfire" viewBox="0 0 60 50">
+    <g class="lr-flames">
+      <path
+        class="lr-flame lr-flame-outer"
+        d="M30 44C20 44 17 36 21 28C23 33 25 33 26 30C24 22 28 14 33 10C32 18 38 20 39 28C40 24 42 23 42 23C44 32 41 44 30 44Z"
+      />
+      <path
+        class="lr-flame lr-flame-mid"
+        d="M30 44C24 44 22 38 25 32C26 35 28 35 28 33C28 27 31 22 34 19C34 25 37 28 37 33C37 40 35 44 30 44Z"
+      />
+      <path
+        class="lr-flame lr-flame-core"
+        d="M30 44C27 44 26 41 27 38C28 39 29 39 29 37C29 34 31 31 32 30C32 34 34 36 34 39C34 42 32 44 30 44Z"
+      />
+    </g>
+    <g class="lr-sparks">
+      <circle cx="28" cy="22" r="1" />
+      <circle cx="33" cy="20" r="0.9" />
+      <circle cx="25" cy="26" r="0.8" />
+      <circle cx="36" cy="25" r="0.9" />
+    </g>
+    <g class="lr-logs">
+      <path d="M14 46L45 38M16 38L47 46" />
+    </g>
+    <g class="lr-stones">
+      <ellipse cx="8" cy="47" rx="5" ry="3.5" />
+      <ellipse cx="18" cy="48" rx="4.5" ry="3" />
+      <ellipse cx="42" cy="48" rx="4.5" ry="3" />
+      <ellipse cx="52" cy="47" rx="5" ry="3.5" />
+    </g>
+  </svg>
+
+  <div class="lr-tumble" data-tumble>
+    <img
+      class="lr-tumbleweed"
+      src={tumbleweedImg.src}
+      width="160"
+      height="160"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+</div>

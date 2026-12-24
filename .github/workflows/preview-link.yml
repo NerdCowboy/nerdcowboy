@@ -1,0 +1,45 @@
+name: Preview link
+
+on:
+  status:
+
+permissions:
+  pull-requests: write
+
+jobs:
+  update-pr:
+    if: >-
+      github.event.context == 'deploy/netlify' &&
+      github.event.state == 'success' &&
+      startsWith(github.event.target_url, 'https://deploy-preview-')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const url = context.payload.target_url
+            const { data: pulls } = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+              owner,
+              repo,
+              commit_sha: context.payload.sha,
+            })
+            const marker = '<!-- netlify-preview -->'
+            const endMarker = '<!-- /netlify-preview -->'
+            const block = `${marker}\n**Preview:** ${url}\n${endMarker}`
+            const pattern = /<!-- netlify-preview -->[\s\S]*?<!-- \/netlify-preview -->/
+
+            for (const pr of pulls) {
+              if (pr.state !== 'open') continue
+              const body = pr.body ?? ''
+              const nextBody = pattern.test(body)
+                ? body.replace(pattern, block)
+                : `${block}\n\n${body}`.trim()
+              if (nextBody === body) continue
+              await github.rest.pulls.update({
+                owner,
+                repo,
+                pull_number: pr.number,
+                body: nextBody,
+              })
+            }

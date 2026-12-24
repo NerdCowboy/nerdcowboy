@@ -1,0 +1,71 @@
+---
+import '../../styles/site/theme-menu.css'
+import { THEME_LABELS } from './theme'
+import type { ThemeChoice } from './theme'
+
+const THEME_RAYS =
+  'M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41'
+const THEME_MOON = 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'
+const themeChoices = (
+  ['light', 'dark', 'system'] satisfies Array<ThemeChoice>
+).map((value) => ({ label: THEME_LABELS[value], value }))
+---
+
+<div class="lr-theme" data-theme-menu>
+  <button
+    type="button"
+    class="lr-theme-toggle"
+    data-theme-toggle
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-controls="lr-theme-menu"
+    aria-label="Color theme"
+  >
+    <svg class="lr-theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <g class="lr-theme-rays">
+        <path d={THEME_RAYS}></path>
+      </g>
+      <circle class="lr-theme-core" cx="12" cy="12" r="4.5"></circle>
+      <path class="lr-theme-moonmark" d={THEME_MOON}></path>
+    </svg>
+  </button>
+  <ul
+    id="lr-theme-menu"
+    class="lr-theme-menu"
+    role="menu"
+    aria-label="Color theme"
+    hidden
+  >
+    {themeChoices.map((choice) => (
+      <li role="none">
+        <button
+          type="button"
+          role="menuitemradio"
+          aria-checked="false"
+          data-theme-choice={choice.value}
+          tabindex="-1"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            {choice.value === 'light' && (
+              <>
+                <circle cx="12" cy="12" r="4" />
+                <path d={THEME_RAYS} />
+              </>
+            )}
+            {choice.value === 'dark' && <path d={THEME_MOON} />}
+            {choice.value === 'system' && (
+              <path d="M3 5h18v11H3zM9 20h6M12 16v4" />
+            )}
+          </svg>
+          {choice.label}
+        </button>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  import { initThemeMenu } from './themeMenu'
+
+  initThemeMenu()
+</script>

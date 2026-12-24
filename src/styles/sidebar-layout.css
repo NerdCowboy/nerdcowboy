@@ -1,0 +1,41 @@
+.sidebar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 5.5rem;
+  align-items: start;
+
+  @media (width < 53.75em) {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+}
+
+.paper-aside {
+  position: sticky;
+  top: 2rem;
+  isolation: isolate;
+
+  @media (width < 53.75em) {
+    position: relative;
+  }
+}
+
+/* Wrapper carries any shadow; the torn paper is its child so the mask doesn't clip the shadow. */
+.paper-aside-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: rotate(var(--paper-tilt, 1deg));
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    mask: var(--deckle-mask) center / 100% 100% no-repeat;
+  }
+
+  @media (width < 53.75em) {
+    transform: none;
+  }
+}

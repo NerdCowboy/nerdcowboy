@@ -1,0 +1,56 @@
+---
+title: My Design Process
+subtitle: Getting it done right fast
+description: The design process doesn't have to take weeks. How I adapt Lean UX to each project, from discovery to shipping and iterating.
+date: '2026-12-22'
+tags: ux, design, process
+---
+
+The design process doesn't have to take weeks.
+
+It can feel productive to run multiple design exercises and polish pixel-perfect mockups without actually getting any closer to a solution. That's why I loosely follow the [Lean UX](https://jeffgothelf.com/books/) workflow. It gets us to working software as quickly as possible, so we can test it in the wild with users and iterate.
+
+A common mistake is using the same design process for every project. Rather than follow a rigid checklist, I adapt the plan to the project's needs and timeline. The four phases below are a set of tools I pull from, not steps I march through in order.
+
+## 1. Discover
+
+Before doing anything, the most important step is to define which problems we're solving and which ones we aren't.
+
+- **Heuristic Evaluation:** If there's an existing product, I walk through it the first time by myself and note any points of friction or opportunities for improvement. It's important to do this before getting a walkthrough from a stakeholder, because it makes clear what can confuse a brand-new user.
+- **Stakeholder Alignment:** Stakeholders often have very different visions and requirements. Shocking, I know. These gaps are frequently invisible to the stakeholders themselves, so it's critical to get alignment up front on what success looks like to avoid weeks of rework later.
+- **User Research:** User surveys and interviews capture both quantitative and qualitative data. They help us understand what problems users face and what their goals are, and they make sure stakeholders' vision matches what users need.
+
+Shadowing a user at their workstation is also really helpful, since you sometimes find workarounds, like the sticky notes below, that highlight gaps that might not be obvious if you're only watching their screen.
+
+![Sticky note cheat sheet attached to a computer screen](./sticky-notes-on-computer.jpg)
+
+- **Competitive Landscape:** I compile a list of competitors and do a heuristic evaluation of each of their products. I look for what they do well and things we can incorporate, things they do poorly that we can capitalize on, and any holes or niches in the landscape where I believe we can gain a competitive advantage.
+- **AI-Assisted Research:** AI can't replace talking with users, but it can speed things up. It can compile interview transcripts and cluster common themes, summarize survey responses, and suggest where to focus, so we can spend more time building and less time poring over data.
+
+## 2. Define & Align
+
+Once we have alignment on what problems we want to solve, we define the scope and lock in visual design and branding for the project.
+
+- **Shared Goals & Scope:** I work with PMs and engineers to define the scope for each phase of the project and set explicit milestones for each.
+- **Brand & Voice:** For new products or redesigns, I use design exercises I pulled from Aarron Walter's [Designing for Emotion](https://abookapart.com/products/designing-for-emotion). The goal of the exercises is to make sure the brand personality lines up with what stakeholders are trying to project to their users or customers. This in turn gives clear guidelines they can point back to for things like voice and tone for copy, color scheme, and motifs for the brand if any disagreements come up.
+- **Design Systems First:** I create or update a design system and component library, focusing on atomic design, composable components, and design tokens to ensure we have a flexible solution that scales.
+
+## 3. Explore, Build & Test
+
+This is where design and engineering come together. With modern component libraries and AI-first coding tools, it's usually much faster to jump straight to a real coded prototype.
+
+- **Sketch When It Helps:** For more complex workflows or if we anticipate some stakeholder misalignment, I'll do some quick sketches on a whiteboard or an online canvas tool such as FigJam to explore a few directions before committing.
+- **Design in Code:** AI makes it incredibly easy to build real coded prototypes in a fraction of the time. This gives us more accurate results during user tests, as browsers expose responsive edge cases, state transitions, and interaction details that static frames hide.
+
+![Brent coding out a design.](./coding.jpg)
+
+- **Accessibility Built In:** Accessibility isn't something we shoehorn in at the end. Keyboard navigation, focus management, semantic markup, color contrast, and screen-reader behavior are all baked in from the start, and we keep them enforced with linting and AI audits.
+- **Usability Testing on Real Code:** I start with an internal sanity check on the tests themselves to make sure we don't run into any issues. Then we test with users on working code. Testing the real thing lets people move through an entire workflow and catches issues a mock prototype never could.
+
+## 4. Ship, Measure & Iterate
+
+Shipping isn't the finish line. It's where the rubber meets the road.
+
+- **Intentional Instrumentation:** I add event-based tracking tied to critical workflows so we can determine if both the business and the user can achieve their goals easily. I also use feature flags, A/B tests, and privacy-conscious session replay, which makes it easy to spot common friction points or usability issues that might not turn up in a user test.
+- **Close the Loop:** If we find any issues or friction points, like users abandoning a critical workflow, we jump right back into discovery and iterate.
+- **🎉 Celebrate a job well done!** Stepping back to take a moment to celebrate the team's accomplishments is really important. It helps the team see how far they've come and how far they can go if they keep the momentum going!

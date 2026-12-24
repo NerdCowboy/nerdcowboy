@@ -1,25 +1,28 @@
 import type { APIContext } from 'astro'
+import { getImage } from 'astro:assets'
 import rss from '@astrojs/rss'
 
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts'
 import { blogSlug, getBlogPostsSorted } from './articles'
+import { toFeedItem } from './feedItem'
+import { postAssetUrls, postImages } from './postAssets'
 import { renderPostHtml } from './renderPostHtml'
 
-const descriptionOrEmpty = (
-  primary: string | undefined,
-  secondary: string | undefined
-): string => {
-  if (typeof primary === 'string' && primary.length > 0) {
-    return primary
-  }
-  if (typeof secondary === 'string' && secondary.length > 0) {
-    return secondary
-  }
-  return ''
+/** Same optimized files the post page serves (getImage with the page's defaults). */
+const feedAssetUrls = async (
+  postId: string
+): Promise<Record<string, string>> => {
+  const optimized = await Promise.all(
+    Object.entries(postImages(postId)).map(async ([fileName, image]) => {
+      const { src } = await getImage({ src: image })
+      return [fileName, src] as const
+    })
+  )
+  return { ...postAssetUrls(postId), ...Object.fromEntries(optimized) }
 }
 
 export const buildRssFeed = async (
-  context: Readonly<APIContext>
+  context: Readonly<Partial<Pick<APIContext, 'site'>>>
 ): Promise<Response> => {
   const posts = await getBlogPostsSorted()
 
@@ -28,35 +31,14 @@ export const buildRssFeed = async (
     throw new TypeError('Site URL is not configured in astro.config')
   }
 
-  const siteOrigin = site.origin
-
   const items = await Promise.all(
     posts.map(async (post) => {
-      const description = descriptionOrEmpty(
-        post.data.description,
-        post.data.subtitle
-      )
-      const content = await renderPostHtml(post, siteOrigin)
-
-      const item: {
-        categories?: Array<string>
-        content: string
-        description: string
-        link: string
-        pubDate: Date
-        title: string
-      } = {
-        content,
-        description,
-        link: blogSlug(post),
-        pubDate: post.data.date,
-        title: post.data.title,
-      }
-      const { tags } = post.data
-      if (typeof tags === 'string' && tags.length > 0) {
-        item.categories = tags.split(',').map((tag) => tag.trim())
-      }
-      return item
+      const link = blogSlug(post)
+      const content = await renderPostHtml(post, {
+        assets: await feedAssetUrls(post.id),
+        pageUrl: new URL(link, site).href,
+      })
+      return toFeedItem(post.data, link, content)
     })
   )
 

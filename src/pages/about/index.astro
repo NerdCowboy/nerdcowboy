@@ -2,116 +2,357 @@
 import { Image } from 'astro:assets'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import { CAREER_START_YEAR } from '../../consts'
-import cx from 'classnames'
-import headshot from '../../media/images/headshot-wide.jpg'
-import styles from './styles.module.scss'
+import headshot from '../../media/images/about-desert-banner.jpg'
+import '../../styles/sidebar-layout.css'
 
 const yearsOfExperience = new Date().getFullYear() - CAREER_START_YEAR
 ---
 
 <BaseLayout
   title="About"
-  description="Brent Larson wrangles code and pixels at Hearst Magazines as a Tech Lead"
+  description="Brent Larson wrangles code, pixels, and a herd of AI bots at Hearst Magazines as a Tech Lead"
 >
-  <header class={cx('pageHeader', styles.aboutHeader)}>
-    <h1 class="pageTitle">About Me</h1>
-    <p class="pageSubTitle">
-      I wrangle code and pixels at{' '}
-      <a href="https://www.hearst.com/magazines">Hearst Magazines</a> as a Tech
-      Lead
-    </p>
+  <header class="banner">
+    <Image
+      class="banner-image"
+      src={headshot}
+      alt="Headshot of me looking dapper"
+      widths={[800, 1280]}
+      sizes="100vw"
+      loading="eager"
+    />
+    <div class="banner-copy">
+      <h1 class="page-title">About Me</h1>
+      <p class="page-subtitle">
+        I wrangle code, pixels, and a herd of AI bots at{' '}
+        <a href="https://www.hearst.com/magazines">Hearst Magazines</a> as a
+        Tech Lead
+      </p>
+    </div>
   </header>
 
-  <div class={styles.headshotWrapper}>
-    <div class={styles.headshot}>
-      <Image
-        src={headshot}
-        alt="Headshot of me looking dapper"
-        widths={[800, 1200, 1600]}
-        sizes="100vw"
-        loading="eager"
-      />
-    </div>
-  </div>
+  <div class="layout sidebar-layout">
+    <div class="main">
+      <section>
+        <h2>What I Do</h2>
+        <p class="lead">
+          While earning a degree in Graphic Communications from Minnesota State
+          University Moorhead, I discovered I didn’t have to choose between
+          design and development.
+        </p>
+        <p>
+          Designing and coding for over {yearsOfExperience} years has allowed me
+          to acquire a wide breadth of skills that help me bring ideas to life
+          quickly and to think of creative solutions to complex problems.
+        </p>
+        <p>
+          Historically, my expertise has been in front-end development,
+          especially CSS and <a href="https://react.dev/">React</a>. I’m also a
+          designer, so I think about the user at every step. This site is built
+          with <a href="https://astro.build/">Astro</a>, and I use AI tools to
+          move faster across the stack.
+        </p>
+        <p>
+          These days, my focus has shifted more toward solving system-level
+          problems. I’m currently leading our AI software factory initiative at
+          Hearst, where I run a herd of bots that monitor every part of the
+          development workflow, including catching issues, suggesting
+          improvements, and surfacing what actually needs my attention.
+        </p>
+        <p class="resume-action">
+          <a
+            class="resume-button"
+            href="/brent-larson-resume-no-contact-info.pdf"
+            download
+          >
+            <svg
+              class="resume-icon"
+              viewBox="0 0 20 20"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M10 3v10"></path>
+              <path d="M6 9l4 4 4-4"></path>
+              <path d="M4 16h12"></path>
+            </svg>
+            <span>Download resume (PDF)</span>
+          </a>
+        </p>
+      </section>
 
-  <div class="textWidth">
-    <h2>What I Do</h2>
-    <p>
-      While earning a degree in Graphic Communications from Minnesota State
-      University Moorhead, I discovered I didn’t have to choose between design
-      and development.
-    </p>
-    <p>
-      Designing and coding for over {yearsOfExperience} years has allowed me to
-      acquire a wide breadth of skills that help me bring ideas to life quickly
-      and to think of creative solutions to complex problems.
-    </p>
-    <h3>How I Work</h3>
-    <p>
-      Many designers get stuck in the trap of creating design artifacts that get
-      them no closer to a solution. When I create mockups, I refer to them as
-      "conversation pieces." They’re meant to be iterated on and adjusted to
-      meet deadlines.
-    </p>
-    <p>I do my best to never waste time.</p>
-    <p>
-      I loosely follow a{' '}
-      <a
-        href="https://www.scaledagileframework.com/lean-ux/"
-        rel="noopener noreferrer"
-      >
-        Lean UX model
-      </a>{' '}
-      by creating a prototype (clickable or coded) and regularly testing it to
-      ensure no time is wasted going too far down the wrong path.
-    </p>
-    <p>
-      Through research-led UI/UX design decisions, I’m able to design clean,
-      accessible, intuitive, and professionally polished user interfaces.
-    </p>
-    <p>
-      <a href="/my-design-process/">Read more about my design process</a>
-    </p>
-    <p>
-      Historically, my expertise has been in front-end development, especially
-      CSS and{' '}
-      <a href="https://react.dev/" rel="noopener noreferrer">
-        React
-      </a>
-      . I’m also a designer, so I think about the user at every step. This site
-      is built with{' '}
-      <a href="https://astro.build/" rel="noopener noreferrer">
-        Astro
-      </a>
-      , and I use AI tools to move faster across the stack.
-    </p>
-    <p>
-      These days, my focus has shifted more toward solving system-level
-      problems. I’m currently leading our AI software factory initiative at
-      Hearst, where I run a team of bots that monitor every part of the
-      development workflow, including catching issues, suggesting improvements,
-      and surfacing what actually needs my attention.
-    </p>
-    <p>
-      Accessibility isn’t an afterthought for me. I make sure AI-generated code
-      uses semantic HTML, proper ARIA labels, and good color contrast. Since
-      code is easier than ever to write, I focus on making it durable and making
-      sure the interface works for everyone.
-    </p>
-    <h3>Getting Personal</h3>
-    <p>
-      I grew up on a small dairy farm in Minnesota. Farming was never really my
-      thing, so when my dad bought a Windows 3.1 computer to help with his
-      accounting, it opened up a whole world for me.
-    </p>
-    <p>
-      I’m currently living in Phoenix, Arizona, with my beautiful wife,
-      Kimberly, and our derpy dog, Winston.
-    </p>
-    <p>
-      When I’m not learning more about design and development, I like to work
-      out, hike, play/watch sports, cook, make cocktails, garden, and study
-      languages.
-    </p>
+      <section>
+        <h2 class="subhead">How I Work</h2>
+        <ol class="principles">
+          <li>
+            <span class="num" aria-hidden="true">
+              01
+            </span>
+            <div>
+              <p>
+                Many designers get stuck in the trap of creating design
+                artifacts that get them no closer to a solution. When I create
+                mockups, I refer to them as “conversation pieces.” They’re meant
+                to be iterated on and adjusted to meet deadlines.
+              </p>
+              <p>I do my best to never waste time.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">
+              02
+            </span>
+            <div>
+              <p>
+                I loosely follow a{' '}
+                <a
+                  href="https://www.scaledagileframework.com/lean-ux/"
+                  rel="noopener noreferrer"
+                >
+                  Lean UX model
+                </a>{' '}
+                by creating a prototype (clickable or coded) and regularly
+                testing it to ensure no time is wasted going too far down the
+                wrong path.
+              </p>
+              <p>
+                Through research-led UI/UX design decisions, I’m able to design
+                clean, accessible, intuitive, and professionally polished user
+                interfaces.
+              </p>
+              <p>
+                <a href="/blog/my-design-process/">
+                  Read more about my design process
+                </a>
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">
+              03
+            </span>
+            <div>
+              <p>
+                Accessibility isn’t an afterthought for me. I make sure
+                AI-generated code uses semantic HTML, proper ARIA labels, and
+                good color contrast. Since code is easier than ever to write, I
+                focus on making it durable and making sure the interface works
+                for everyone.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <aside class="personal paper-aside">
+      <div class="personal-paper paper-aside-sheet" aria-hidden="true"></div>
+      <h2 class="subhead">Getting Personal</h2>
+      <p>
+        I grew up on a small dairy farm in Minnesota. Farming was never really
+        my thing, so when my dad bought a Windows 3.1 computer to help with his
+        accounting, it opened up a whole world for me.
+      </p>
+      <p>
+        I’m currently living in Phoenix, Arizona, with my beautiful wife,
+        Kimberly, my darling daughter Raya, and our derpy dog, Winston.
+      </p>
+      <p>
+        When I’m not learning more about design and development, I like to work
+        out, hike, play/watch sports, cook, make cocktails, garden, and study
+        languages.
+      </p>
+    </aside>
   </div>
 </BaseLayout>
+
+<style>
+  .banner {
+    position: relative;
+    width: 100vw;
+    height: clamp(17.5rem, 28vw, 23.75rem);
+    margin: calc(-1 * var(--space-6)) 0 4.5rem calc(50% - 50vw);
+    overflow: hidden;
+  }
+
+  .banner-image {
+    position: absolute;
+    top: 0;
+    right: max(0rem, 50% - 36.875rem);
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+    mask-image:
+      linear-gradient(90deg, transparent 0, #000 30%),
+      linear-gradient(180deg, #000 70%, transparent);
+    mask-composite: intersect;
+    filter: grayscale(1) sepia(0.18) contrast(1.04) brightness(0.97);
+  }
+
+  .banner-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100%;
+    max-width: 73.75rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .banner-copy > * {
+    width: min(30rem, 44%);
+  }
+
+  .layout {
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .main {
+    max-width: 42.5rem;
+  }
+
+  .main section + section {
+    margin-top: 4rem;
+  }
+
+  .subhead {
+    margin-top: 0;
+    margin-bottom: calc(var(--flow) / 2);
+    font-size: 1.625rem;
+    letter-spacing: normal;
+  }
+
+  .lead {
+    font-size: 1.375rem;
+    line-height: 1.5;
+  }
+
+  .resume-action {
+    margin-top: 1.75rem;
+  }
+
+  .resume-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    border-bottom: 0.1875rem solid var(--accent-dark, #7f2e18);
+    border-radius: 0.1875rem;
+    text-decoration: none;
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--ink) 16%, transparent);
+    transition:
+      background-color 150ms ease,
+      transform 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .resume-button:hover,
+  .resume-button:focus-visible {
+    color: var(--bg);
+    background: var(--accent-hover, #9e3d22);
+    transform: translateY(-0.0625rem);
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--ink) 20%, transparent);
+  }
+
+  .resume-button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .resume-button:active {
+    transform: translateY(0.0625rem);
+    box-shadow: 0 3px 8px color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+
+  .resume-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  .principles {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .principles li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1rem;
+    margin: 0;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  }
+
+  .principles li:first-child {
+    border-top: 1px solid var(--ink);
+  }
+
+  .principles p:last-child {
+    margin-bottom: 0;
+  }
+
+  .num {
+    font-family: var(--serif);
+    font-size: 2.125rem;
+    line-height: 1.1;
+    color: var(--accent);
+  }
+
+  .personal {
+    padding: 2.25rem 1.875rem 1.875rem;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .personal-paper {
+    --paper-tilt: 1.2deg;
+
+    filter: drop-shadow(0 0.0625rem 0.375rem rgb(60 40 20 / 16%));
+  }
+
+  .personal p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (width < 53.75em) {
+    .banner {
+      height: auto;
+    }
+
+    .banner-image {
+      position: relative;
+      height: 56vw;
+      mask-image: linear-gradient(180deg, #000 50%, transparent);
+    }
+
+    .banner-copy {
+      display: block;
+      padding: 0.5rem 1.25rem 0;
+    }
+
+    .banner-copy > * {
+      width: auto;
+    }
+  }
+</style>

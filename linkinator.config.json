@@ -1,0 +1,11 @@
+{
+  "checkCss": true,
+  "checkFragments": true,
+  "recurse": true,
+  "skip": [
+    "^https?://(?!(localhost|127\\.0\\.0\\.1)[:/])",
+    "^(mailto|tel):",
+    "/%23"
+  ],
+  "verbosity": "error"
+}

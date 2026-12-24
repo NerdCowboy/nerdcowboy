@@ -1,0 +1,244 @@
+---
+import type { ArticlePreviewItem } from '../../lib/articles'
+
+interface Props {
+  posts: Array<ArticlePreviewItem>
+  title?: string
+  allLink?: boolean
+  featured?: boolean
+}
+
+const { posts, title, allLink = false, featured = false } = Astro.props
+---
+
+<section class:list={['lr-posts', { 'lr-posts--featured': featured }]}>
+  {title && (
+    <header>
+      <h2>{title}</h2>
+      {allLink && (
+        <a class="lr-arrow-link" href="/blog/">
+          All posts{' '}
+          <span class="lr-arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      )}
+    </header>
+  )}
+  <ol>
+    {posts.map((post, index) => (
+      <li>
+        <a href={post.slug}>
+          <span class="lr-num">{String(index + 1).padStart(2, '0')}</span>
+          <span class="lr-post-body">
+            <span class="lr-post-title">{post.title}</span>
+            {post.subtitle && <span class="lr-post-sub">{post.subtitle}</span>}
+            {featured && index === 0 && post.description && (
+              <span class="lr-post-lead">{post.description}</span>
+            )}
+          </span>
+          <span class="lr-post-date">{post.date}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style is:global>
+  .lr-posts ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lr-posts li {
+    margin: 0;
+  }
+
+  /* Posts */
+  .lr-posts {
+    padding-top: 1.5rem;
+  }
+
+  .lr-posts header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .lr-posts h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 2.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .lr-posts header a {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .lr-posts li a {
+    display: grid;
+    grid-template-columns: 5rem 1fr auto;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.625rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .lr-posts li:last-child a {
+    border-bottom: 0;
+  }
+
+  .lr-num {
+    position: relative;
+    display: inline-block;
+    justify-self: start;
+    transform-origin: 40% 70%;
+    font-family: var(--serif);
+    font-size: 2.125rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .lr-post-title {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    transition: color 150ms ease;
+  }
+
+  .lr-post-sub {
+    display: block;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+
+  .lr-post-date {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .lr-posts li a:hover .lr-post-title {
+    color: var(--accent);
+  }
+
+  /* A solid outline hugs the link box; the default `auto` style also wraps the
+     scaled number and its underline, so the ring juts out. */
+  .lr-posts li a:focus-visible {
+    outline-style: solid;
+    outline-width: 2px;
+    outline-offset: 4px;
+  }
+
+  .lr-num::after {
+    content: '';
+    position: absolute;
+    left: 0.0625rem;
+    right: 0.0625rem;
+    bottom: -0.5rem;
+    height: 0.25rem;
+    border-radius: 0.125rem;
+    background: var(--accent);
+    opacity: 0.85;
+    filter: url('#lr-ink-stamp');
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 260ms cubic-bezier(0.34, 1.3, 0.64, 1) 120ms;
+  }
+
+  .lr-posts li a:hover .lr-num,
+  .lr-posts li a:focus-visible .lr-num {
+    animation: lr-num-stamp 340ms cubic-bezier(0.3, 0.7, 0.4, 1) forwards;
+  }
+
+  .lr-posts li a:hover .lr-num::after,
+  .lr-posts li a:focus-visible .lr-num::after {
+    transform: scaleX(1);
+  }
+
+  @keyframes lr-num-stamp {
+    0% {
+      transform: none;
+    }
+
+    40% {
+      transform: scale(1.22) rotate(-9deg);
+    }
+
+    70% {
+      transform: scale(0.97) rotate(-5deg);
+    }
+
+    100% {
+      transform: scale(1.04) rotate(-6deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lr-posts li a:hover .lr-num,
+    .lr-posts li a:focus-visible .lr-num {
+      animation: none;
+    }
+  }
+
+  .lr-posts--featured li:first-child a {
+    grid-template-columns: 5rem 1fr auto;
+    padding: 2.125rem 0 2.375rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .lr-posts--featured li:first-child .lr-num {
+    font-size: 4rem;
+  }
+
+  .lr-posts--featured li:first-child .lr-post-title {
+    font-size: clamp(2.125rem, 4.4vw, 3.25rem);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .lr-posts--featured li:first-child .lr-post-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.3125rem;
+    margin-top: 0.5rem;
+  }
+
+  .lr-post-lead {
+    display: block;
+    max-width: 58ch;
+    margin-top: 0.875rem;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .lr-posts a {
+    background: none;
+    padding-bottom: 0;
+  }
+
+  @media (width <= 53.75em) {
+    .lr-posts li a,
+    .lr-posts--featured li:first-child a {
+      grid-template-columns: 3.25rem 1fr;
+    }
+
+    .lr-posts--featured li:first-child .lr-num {
+      font-size: 2.5rem;
+    }
+
+    .lr-post-date {
+      display: none;
+    }
+  }
+</style>

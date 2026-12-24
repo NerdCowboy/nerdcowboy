@@ -1,0 +1,309 @@
+.lr-cowbell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.lr-cowbell:is(:hover, :focus-visible) .lr-cowbell-number {
+  color: var(--accent);
+}
+
+.lr-bell-wrap {
+  display: inline-block;
+  transform-origin: 50% 8%;
+}
+
+.lr-bell {
+  display: block;
+  width: 1.5rem;
+  height: 1.8125rem;
+  overflow: visible;
+}
+
+.lr-bell-strap {
+  fill: none;
+  stroke: #3c2317;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.lr-bell-body {
+  stroke: #2c1a11;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.lr-bell-rust {
+  fill: none;
+  stroke: #9e4b28;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.lr-bell-rim {
+  fill: none;
+  stroke: #2c1a11;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* Percentages of the 40×48 viewBox, so the swing scales with the icon. */
+.lr-bell-clapper {
+  fill: #2c1a11;
+  transform-box: view-box;
+  transform-origin: 50% 75%;
+}
+
+.lr-cowbell.is-ringing .lr-bell-wrap {
+  animation: lr-bell-swing calc(0.7s + var(--ring, 0) * 0.08s)
+    cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.lr-cowbell.is-beat .lr-bell-wrap {
+  animation: lr-bell-beat 0.38s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.lr-cowbell.is-beat .lr-bell-clapper {
+  animation: lr-clapper-beat 0.38s ease-out;
+}
+
+@keyframes lr-bell-beat {
+  0% {
+    transform: rotate(0);
+  }
+
+  18% {
+    transform: rotate(calc(var(--beat-dir, 1) * 18deg));
+  }
+
+  55% {
+    transform: rotate(calc(var(--beat-dir, 1) * -6deg));
+  }
+
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes lr-clapper-beat {
+  0% {
+    transform: translateX(0);
+  }
+
+  18% {
+    transform: translateX(calc(var(--beat-dir, 1) * -10%));
+  }
+
+  60% {
+    transform: translateX(calc(var(--beat-dir, 1) * 3.75%));
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.lr-cowbell.is-ringing .lr-bell-clapper {
+  animation: lr-clapper calc(0.7s + var(--ring, 0) * 0.08s) ease-in-out;
+}
+
+@keyframes lr-bell-swing {
+  0% {
+    transform: rotate(0);
+  }
+
+  15% {
+    transform: rotate(calc(-14deg - var(--ring, 0) * 3deg));
+  }
+
+  35% {
+    transform: rotate(calc(11deg + var(--ring, 0) * 2.5deg));
+  }
+
+  55% {
+    transform: rotate(calc(-7deg - var(--ring, 0) * 1.5deg));
+  }
+
+  75% {
+    transform: rotate(4deg);
+  }
+
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes lr-clapper {
+  0% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(10%);
+  }
+
+  40% {
+    transform: translateX(-10%);
+  }
+
+  60% {
+    transform: translateX(6.25%);
+  }
+
+  80% {
+    transform: translateX(-3.75%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.lr-producer {
+  position: fixed;
+  right: clamp(0.5rem, 4vw, 4rem);
+  bottom: 0;
+  z-index: 50;
+  width: clamp(10rem, 19vw, 15rem);
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgb(31 20 10 / 35%));
+  transform-origin: 70% 100%;
+  transform: translateY(150%) rotate(8deg);
+  opacity: 0;
+
+  /* The entrance curve reversed: a little lift, then he drops out of frame. */
+  transition:
+    transform 0.55s cubic-bezier(0.4, 0, 0.66, -0.7),
+    opacity 0s linear 0.55s;
+}
+
+.lr-producer img {
+  margin: 0;
+  border-radius: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lr-producer-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 92%;
+  width: 12.5rem;
+  height: 5.125rem;
+  margin-left: -10rem;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgb(31 20 10 / 18%));
+}
+
+.lr-producer-bubble svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lr-producer-bubble path {
+  fill: #faf4e8;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.lr-producer-bubble span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 64.4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 0.125rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.lr-producer.is-in {
+  transform: translateY(6%) rotate(-4deg);
+  opacity: 1;
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.7, 0.6, 1),
+    opacity 0.15s ease;
+}
+
+.lr-producer-close {
+  position: absolute;
+  top: 6%;
+  right: 6%;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0.125rem solid #2c1a11;
+  border-radius: 50%;
+  background: #faf4e8;
+  color: #2c1a11;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:is(:hover, :focus-visible) {
+    background: #2c1a11;
+    color: #faf4e8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-cowbell.is-ringing .lr-bell-wrap {
+    animation: lr-bell-beat 0.38s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .lr-cowbell.is-ringing .lr-bell-clapper,
+  .lr-cowbell.is-beat :is(.lr-bell-wrap, .lr-bell-clapper) {
+    animation: none;
+  }
+
+  .lr-producer,
+  .lr-producer.is-in {
+    transition: opacity 0.2s ease;
+    transform: translateY(6%) rotate(-4deg);
+    opacity: 0;
+  }
+
+  .lr-producer.is-in {
+    opacity: 1;
+  }
+}

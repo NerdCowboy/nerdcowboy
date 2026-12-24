@@ -1,43 +1,36 @@
 import { defineConfig } from 'astro/config'
 import mdx from '@astrojs/mdx'
-import path from 'node:path'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import svgr from 'vite-plugin-svgr'
 
-const projectRoot = import.meta.dirname
+const UNLISTED_PATHS = new Set(['/404/', '/contact/thanks/'])
 
 export default defineConfig({
   // Astro 7 defaults to JSX whitespace handling, which strips spaces between inline elements.
   compressHTML: true,
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [
+    react(),
+    mdx(),
+    sitemap({
+      filter: (page) => !UNLISTED_PATHS.has(new URL(page).pathname),
+    }),
+  ],
   markdown: {
     shikiConfig: {
       theme: 'night-owl',
       wrap: true,
     },
   },
+  redirects: {
+    '/my-design-process': '/blog/my-design-process/',
+  },
   site: 'https://nerdcowboy.com',
-  trailingSlash: 'always',
   vite: {
+    // Vite's default transformer (PostCSS) doesn't add vendor prefixes; Lightning CSS does.
     css: {
-      preprocessorOptions: {
-        scss: {
-          additionalData: `@import "${path
-            .join(projectRoot, 'src/styles/resources.scss')
-            .replaceAll('\\', '/')}";\n`,
-          loadPaths: [
-            path.join(projectRoot, 'node_modules'),
-            path.join(projectRoot, 'src/styles'),
-          ],
-        },
-      },
+      transformer: 'lightningcss',
     },
     plugins: [svgr()],
-    resolve: {
-      alias: {
-        '@': path.resolve(projectRoot, 'src'),
-      },
-    },
   },
 })

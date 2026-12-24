@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets'
+import {
+  clientLogos,
+  getLatestPosts,
+  recommendationsUrl,
+  shortHook,
+  testimonials,
+} from './content'
+import Cta from './Cta.astro'
+import PostList from './PostList.astro'
+import cowboyAvatar from '../../media/images/brent-cowboy-desert.jpg'
+import './HomeContent.css'
+
+const posts = await getLatestPosts(3)
+const { bas, fede, stephanie } = testimonials
+---
+
+<div class="lr-lasso-zone">
+  <svg class="lr-rope lr-lasso" aria-hidden="true"></svg>
+
+  <section class="lr-hero">
+    <div class="lr-hero-copy">
+      <h1>Howdy! I’m Brent Larson</h1>
+      <p class="lr-dek">
+        Tech lead at{' '}
+        <a href="https://www.hearst.com/magazines">Hearst Magazines</a>,
+        wrangling code, pixels, and a herd of AI bots into products people
+        actually enjoy using.
+      </p>
+
+      <figure class="lr-pull">
+        <blockquote>“{bas.quote}”</blockquote>
+        <figcaption>
+          <span class="lr-avatar">
+            <span class="lr-avatar-paper">
+              <Image src={bas.avatar} alt="" width={116} height={116} />
+            </span>
+          </span>
+          <span>
+            <strong>{bas.name}</strong> {bas.title}, {bas.company}
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="lr-portrait-wrap">
+      <div class="lr-portrait">
+        <div class="lr-photo">
+          <Image
+            src={cowboyAvatar}
+            alt="Brent Larson"
+            widths={[480, 800]}
+            sizes="340px"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lr-logos" aria-label="Outfits I’ve ridden with">
+    <div class="lr-logos-paper" aria-hidden="true"></div>
+    <h2>Outfits I’ve ridden with</h2>
+    <ul>
+      {clientLogos.map(({ name, Logo }) => (
+        <li>
+          <Logo className="lr-logo" role="img" aria-label={name} />
+        </li>
+      ))}
+    </ul>
+  </section>
+</div>
+
+<section class="lr-quotes">
+  {[stephanie, fede].map((t) => (
+    <figure>
+      <blockquote>“{t.quote}”</blockquote>
+      <figcaption>
+        <span class="lr-avatar">
+          <span class="lr-avatar-paper">
+            <Image src={t.avatar} alt="" width={108} height={108} />
+          </span>
+        </span>
+        <span>
+          <strong>{t.name}</strong>
+          {t.title}, {t.company}
+        </span>
+      </figcaption>
+    </figure>
+  ))}
+  <div class="lr-hook">
+    <figure>
+      <blockquote>“{shortHook.quote}”</blockquote>
+      <figcaption>
+        <span class="lr-avatar">
+          <span class="lr-avatar-paper">
+            <Image src={shortHook.avatar} alt="" width={108} height={108} />
+          </span>
+        </span>
+        <span>
+          <strong>{shortHook.name}</strong>
+          {shortHook.title}, {shortHook.company}
+        </span>
+      </figcaption>
+    </figure>
+    <a class="lr-arrow-link" href={recommendationsUrl}>
+      More recommendations on LinkedIn{' '}
+      <span class="lr-arrow" aria-hidden="true">
+        →
+      </span>
+    </a>
+  </div>
+</section>
+
+<PostList posts={posts} title="Nerd Posts" allLink />
+
+<Cta />
+
+<script>
+  import { initLasso } from './lasso'
+
+  initLasso()
+</script>

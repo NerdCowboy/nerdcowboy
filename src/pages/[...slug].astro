@@ -3,7 +3,9 @@ import type { CollectionEntry } from 'astro:content'
 import type { GetStaticPathsResult } from 'astro'
 import { getCollection, render } from 'astro:content'
 import { mdxComponents } from '../components/mdx-components'
+import PageHeader from '../components/PageHeader.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { pageRouteSlug } from '../lib/articles'
 
 interface Props {
   page: CollectionEntry<'pages'>
@@ -11,13 +13,10 @@ interface Props {
 
 export const getStaticPaths = async (): Promise<GetStaticPathsResult> => {
   const pages = await getCollection('pages')
-  return pages.map((page) => {
-    const id = page.id.replace(/\/index$/u, '')
-    return {
-      params: { slug: id },
-      props: { page },
-    }
-  })
+  return pages.map((page) => ({
+    params: { slug: pageRouteSlug(page) },
+    props: { page },
+  }))
 }
 
 const { page } = Astro.props
@@ -28,11 +27,8 @@ const { Content } = await render(page)
   title={page.data.title}
   description={page.data.description || page.data.subtitle}
 >
-  <header class="pageHeader">
-    <h1 class="pageTitle">{page.data.title}</h1>
-    {page.data.subtitle && <p class="pageSubTitle">{page.data.subtitle}</p>}
-  </header>
-  <div class="textWidth">
+  <PageHeader title={page.data.title} subtitle={page.data.subtitle} />
+  <div class="text-width">
     <Content components={mdxComponents} />
   </div>
 </BaseLayout>

@@ -1,0 +1,71 @@
+---
+import '../../styles/site/header.css'
+import { LogoEmblem, LogoText } from '../brand'
+import { navLinks, socialIcons, socialLinks } from '../lariat/content'
+import ThemeMenu from './ThemeMenu.astro'
+
+interface Props {
+  currentPath: string
+}
+
+const { currentPath } = Astro.props
+
+const currentAttr = (href: string): 'page' | null => {
+  if (currentPath.startsWith(href)) {
+    return 'page'
+  }
+  return null
+}
+---
+
+<header class="lr-header">
+  <a href="/" class="lr-brand" aria-label="Nerd Cowboy home">
+    <span class="lr-emblem-wrap" data-tooltip="Howdy!">
+      <LogoEmblem className="lr-emblem" />
+    </span>
+    <LogoText className="lr-wordmark" />
+  </a>
+  <div class="lr-header-right">
+    <nav aria-label="Main">
+      <ul class="lr-nav">
+        {navLinks.map((link) => (
+          <li>
+            <a href={link.href} aria-current={currentAttr(link.href)}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <ul class="lr-social">
+      {socialLinks.map((link) => {
+        const icon = socialIcons[link.label]
+        return (
+          <li>
+            <a
+              href={link.href}
+              rel="me"
+              aria-label={link.label}
+              data-tooltip={icon.tooltip}
+            >
+              <svg
+                class="lr-social-icon"
+                viewBox={icon.viewBox}
+                aria-hidden="true"
+              >
+                <path d={icon.d} fill="currentColor" />
+              </svg>
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+    <ThemeMenu />
+  </div>
+</header>
+
+<script>
+  import { initBrandHowdy } from './brandHowdy'
+
+  initBrandHowdy()
+</script>

@@ -1,0 +1,365 @@
+/* Sundown easter egg */
+.lr-sky {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14.375rem;
+  overflow: hidden;
+  mask: linear-gradient(180deg, transparent, #000 40%);
+}
+
+.lr-sky-glow,
+.lr-afterglow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+}
+
+.lr-sky-glow {
+  height: 10.625rem;
+  background: radial-gradient(
+    ellipse 30% 85% at 76% 100%,
+    rgb(240 168 96 / 34%),
+    rgb(240 168 96 / 0%) 72%
+  );
+  transition: opacity 1.8s ease;
+}
+
+.lr-afterglow {
+  left: -60%;
+  right: -60%;
+  height: 14.375rem;
+  background:
+    radial-gradient(
+      ellipse 45.5% 75% at 61.8% 100%,
+      rgb(206 86 52 / 46%),
+      rgb(232 140 80 / 28%) 45%,
+      rgb(232 140 80 / 0%) 80%
+    ),
+    radial-gradient(
+      ellipse 34% 50% at 40% 100%,
+      rgb(176 82 88 / 18%),
+      rgb(176 82 88 / 0%) 75%
+    );
+  transform-origin: 61.8% 100%;
+}
+
+.lr-sun-track {
+  position: absolute;
+  left: 76%;
+  bottom: 3.6875rem;
+  width: 0;
+  height: 0;
+  transform: translateY(-3.125rem);
+  transition: opacity 1.2s ease;
+}
+
+.lr-sun,
+.lr-sun-rays {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.lr-sun {
+  left: -1.1875rem;
+  bottom: -1.1875rem;
+  width: 2.375rem;
+  height: 2.375rem;
+  background: radial-gradient(circle at 50% 40%, #fdeab4, #f5bd6e 55%, #ec9a52);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.lr-sun::before {
+  content: '';
+  position: absolute;
+  inset: -0.875rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(248 190 112 / 40%),
+    rgb(248 190 112 / 0%) 68%
+  );
+}
+
+.lr-sun::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #f4a463, #dc6a3c 60%, #bf4d2d);
+  opacity: 0;
+}
+
+.lr-sun-rays {
+  left: -12.5rem;
+  bottom: -12.5rem;
+  width: 25rem;
+  height: 25rem;
+  background:
+    repeating-conic-gradient(
+      from 3deg,
+      rgb(240 150 80 / 0%) 0deg 5deg,
+      rgb(240 150 80 / 50%) 7deg,
+      rgb(240 150 80 / 0%) 9deg 13deg
+    ),
+    repeating-conic-gradient(
+      from 0deg,
+      rgb(226 118 70 / 0%) 0deg 9deg,
+      rgb(226 118 70 / 36%) 12deg,
+      rgb(226 118 70 / 0%) 15deg 23deg
+    );
+  mask: radial-gradient(
+    circle,
+    transparent 5%,
+    #000 10%,
+    rgb(0 0 0 / 55%) 36%,
+    transparent 66%
+  );
+  filter: blur(2px);
+  opacity: 0;
+}
+
+.lr-footer:is(:hover, :focus-within) .lr-sky-glow {
+  opacity: 1;
+}
+
+/* .is-dusk-fading keeps the sun's animations applied but paused after the footer
+   is left, so it fades out in place instead of snapping back to its start. */
+.lr-footer:is(:hover, :focus-within, .is-dusk, .is-dusk-fading) .lr-sun-track {
+  animation: lr-sun-track 18s cubic-bezier(0.25, 0.5, 0.6, 0.85) forwards;
+}
+
+.lr-footer:is(:hover, :focus-within) .lr-sun {
+  opacity: 1;
+}
+
+.lr-footer:is(:hover, :focus-within, .is-dusk, .is-dusk-fading) .lr-sun {
+  animation: lr-sun-swell 18s cubic-bezier(0.25, 0.5, 0.6, 0.85) forwards;
+}
+
+.lr-footer:is(:hover, :focus-within, .is-dusk, .is-dusk-fading) .lr-sun::after {
+  animation: lr-sun-redden 12s ease-in forwards;
+}
+
+.lr-footer:is(:hover, :focus-within, .is-dusk, .is-dusk-fading) .lr-sun-rays {
+  animation:
+    lr-rays-in 18s ease-in-out forwards,
+    lr-rays-turn 70s linear infinite;
+}
+
+.lr-footer.is-dusk-fading .lr-sun-track {
+  opacity: 0;
+}
+
+.lr-footer.is-dusk-fading :is(.lr-sun-track, .lr-sun, .lr-sun-rays),
+.lr-footer.is-dusk-fading .lr-sun::after {
+  animation-play-state: paused;
+}
+
+.lr-footer:is(:hover, :focus-within) .lr-afterglow {
+  animation: lr-afterglow 20s ease-in-out forwards;
+}
+
+.lr-shooting-star {
+  position: absolute;
+  left: 24%;
+  bottom: 9.375rem;
+  width: 6rem;
+  height: 0.125rem;
+  margin-left: -6rem;
+  border-radius: 0.125rem;
+  background: linear-gradient(
+    90deg,
+    rgb(214 112 58 / 0%),
+    rgb(214 112 58 / 85%) 80%,
+    #fff1d2
+  );
+  filter: drop-shadow(0 0 3px rgb(240 160 90 / 90%));
+  transform-origin: right center;
+  opacity: 0;
+}
+
+.lr-shooting-star.is-shooting {
+  animation: lr-shoot 1.3s ease-in forwards;
+}
+
+@keyframes lr-shoot {
+  0% {
+    opacity: 0;
+    transform: rotate(15deg) translateX(0) scaleX(0.2);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(15deg) translateX(20rem) scaleX(1);
+  }
+}
+
+.lr-footer:is(:hover, :focus-within) .lr-desert-far {
+  fill: var(--hill-far-dusk);
+}
+
+.lr-footer:is(:hover, :focus-within) .lr-desert-mid {
+  fill: var(--hill-mid-dusk);
+}
+
+.lr-footer:is(:hover, :focus-within) .lr-desert-near {
+  fill: var(--hill-near-dusk);
+}
+
+.lr-footer:is(:hover, :focus-within)
+  :is(.lr-desert-far, .lr-desert-mid, .lr-desert-near) {
+  transition: fill 18s cubic-bezier(0.4, 0, 0.7, 1);
+}
+
+@keyframes lr-sun-track {
+  from {
+    transform: translateY(-3.125rem);
+  }
+
+  to {
+    transform: translateY(3.875rem);
+  }
+}
+
+@keyframes lr-sun-swell {
+  from {
+    transform: scale(0.88);
+  }
+
+  to {
+    transform: scale(1.6, 1.42);
+  }
+}
+
+@keyframes lr-sun-redden {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lr-rays-in {
+  0%,
+  8% {
+    opacity: 0;
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes lr-rays-turn {
+  from {
+    rotate: 0deg;
+  }
+
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes lr-afterglow {
+  0%,
+  25% {
+    opacity: 0;
+    transform: scale(0.3, 0.6);
+  }
+
+  60% {
+    opacity: 0.55;
+    transform: scale(0.7, 0.85);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+}
+
+/* Faint stars over the cacti after local sundown, in dark mode, or once the hover sunset ends. */
+.lr-stars span {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--y);
+  width: var(--size, 0.5625rem);
+  height: var(--size, 0.5625rem);
+  background: #b98143;
+  clip-path: polygon(
+    50% 0,
+    60% 40%,
+    100% 50%,
+    60% 60%,
+    50% 100%,
+    40% 60%,
+    0 50%,
+    40% 40%
+  );
+  opacity: 0;
+  transition: opacity 3s ease;
+  animation-duration: var(--twinkle);
+}
+
+:root[data-theme='dark'] .lr-footer .lr-stars span,
+.lr-footer:is(.is-night, :hover, :focus-within) .lr-stars span {
+  opacity: 0.7;
+  animation-name: lr-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.lr-footer:is(:hover, :focus-within):not(.is-night) .lr-stars span {
+  transition-delay: 15s;
+}
+
+@keyframes lr-twinkle {
+  from {
+    scale: 1;
+    filter: brightness(1);
+  }
+
+  to {
+    scale: 0.6;
+    filter: brightness(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-footer:is(:hover, :focus-within, .is-dusk, .is-dusk-fading)
+    :is(.lr-sun, .lr-sun-rays) {
+    animation: none;
+    opacity: 0;
+  }
+
+  .lr-footer:is(:hover, :focus-within) .lr-afterglow {
+    animation: none;
+    opacity: 1;
+  }
+
+  .lr-shooting-star.is-shooting,
+  :root[data-theme='dark'] .lr-footer .lr-stars span,
+  .lr-footer:is(.is-night, :hover, :focus-within) .lr-stars span {
+    animation: none;
+  }
+}

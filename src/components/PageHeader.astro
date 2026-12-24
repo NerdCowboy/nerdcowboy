@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string
+  subtitle?: string
+  wide?: boolean
+}
+
+const { subtitle, title, wide = false } = Astro.props
+const hasSubtitle = Boolean(subtitle) || Astro.slots.has('subtitle')
+---
+
+<header class:list={['page-header', { 'page-header-wide': wide }]}>
+  <h1 class="page-title">{title}</h1>
+  {hasSubtitle && (
+    <p class="page-subtitle">
+      {subtitle}
+      <slot name="subtitle" />
+    </p>
+  )}
+  <slot />
+</header>

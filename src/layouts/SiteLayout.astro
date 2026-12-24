@@ -1,0 +1,197 @@
+---
+import '../styles/tokens.css'
+import '../styles/site/shell.css'
+import '../styles/site/drift.css'
+import tumbleweedImg from '../media/images/tumbleweed.webp'
+import horseGallopImg from '../media/images/horse-gallop.webp'
+import SiteFilters from '../components/site/SiteFilters.astro'
+import SiteFooter from '../components/site/SiteFooter.astro'
+import SiteHeader from '../components/site/SiteHeader.astro'
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_AUTHOR,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_TWITTER_HANDLE,
+  SITE_URL,
+} from '../consts'
+import { buildStructuredData } from '../lib/structuredData'
+import type { ArticleMeta } from '../lib/structuredData'
+
+interface Props {
+  title?: string
+  description?: string
+  keywords?: Array<string>
+  image?: string
+  imageAlt?: string
+  mainClass?: string
+  noindex?: boolean
+  ogType?: 'article' | 'website'
+  publishedDate?: string
+  // Wandering tumbleweeds (yeehaw + idle). Off where a page already has its own.
+  tumbleDrift?: boolean
+}
+
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  keywords = [],
+  image = DEFAULT_OG_IMAGE,
+  imageAlt = SITE_TITLE,
+  mainClass,
+  noindex = false,
+  ogType = 'website',
+  publishedDate,
+  tumbleDrift = true,
+} = Astro.props
+
+const buildTitle = (pageTitle: string | null): string => {
+  if (pageTitle) {
+    return `${pageTitle} | ${SITE_TITLE}`
+  }
+  return SITE_TITLE
+}
+
+const site = Astro.site ?? SITE_URL
+const documentTitle = buildTitle(title ?? null)
+const socialTitle = title ?? SITE_TITLE
+const canonicalUrl = new URL(Astro.url.pathname, site).href
+const imageUrl = new URL(image, site).href
+
+let article: ArticleMeta | null = null
+if (ogType === 'article' && publishedDate) {
+  article = {
+    datePublished: publishedDate,
+    description,
+    image: imageUrl,
+    title: socialTitle,
+    url: canonicalUrl,
+  }
+}
+const structuredData = buildStructuredData(new URL('/', site).href, article)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{documentTitle}</title>
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_AUTHOR} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {keywords.length > 0 && (
+      <meta name="keywords" content={keywords.join(', ')} />
+    )}
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    {publishedDate && (
+      <meta property="article:published_time" content={publishedDate} />
+    )}
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <meta name="twitter:creator" content={SITE_TWITTER_HANDLE} />
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/favicons/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="/favicons/site.webmanifest" />
+    <link
+      rel="mask-icon"
+      href="/favicons/safari-pinned-tab.svg"
+      color="#1f1916"
+    />
+    <meta name="msapplication-TileColor" content="#f5efe6" />
+    <meta name="theme-color" content="#f5efe6" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE_TITLE}
+      href="/rss.xml"
+    />
+    {!noindex && (
+      <script type="application/ld+json" set:html={structuredData} />
+    )}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap"
+    />
+    <slot name="head" />
+    {/* Always resolves to light or dark before paint, so CSS only needs
+        :root[data-theme='dark'] (System is resolved here and in theme.ts).
+        The theme-color values must match --bg in tokens.css. */}
+    <script is:inline>
+      {
+        let theme = 'system'
+        try {
+          theme = localStorage.getItem('theme') || 'system'
+        } catch {
+          // Blocked storage: follow the system theme.
+        }
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = 'light'
+          if (matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark'
+          }
+        }
+        document.documentElement.dataset.theme = theme
+        if (theme === 'dark') {
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute('content', '#171311')
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="lr-skip">
+      Skip to content
+    </a>
+    <SiteFilters />
+    <div class="lr">
+      <div class="lr-strap" aria-hidden="true"></div>
+      <SiteHeader currentPath={Astro.url.pathname} />
+
+      <main id="main" class={mainClass} tabindex="-1">
+        <slot />
+      </main>
+
+      <SiteFooter />
+      {tumbleDrift && (
+        <div
+          class="lr-drift-stage"
+          data-drift-stage
+          data-src={tumbleweedImg.src}
+          data-horse-src={horseGallopImg.src}
+          aria-hidden="true"
+        />
+      )}
+    </div>
+
+    <script>
+      import { logConsoleGreeting } from '../components/site/consoleGreeting'
+      import { initTumbleweedDrift } from '../components/lariat/tumbleweedDrift'
+
+      logConsoleGreeting()
+
+      const driftStage =
+        document.querySelector<HTMLElement>('[data-drift-stage]')
+      if (driftStage) {
+        initTumbleweedDrift(driftStage)
+      }
+    </script>
+  </body>
+</html>
