@@ -21,13 +21,20 @@ import RopeDivider from './RopeDivider.astro'
 <style is:global>
   /* CTA */
 
-  /* Above the footer sky: on narrow screens the sun and moon rise into the CTA. */
+  /* Above the footer sky: on narrow screens the sun and moon rise into the CTA.
+     Its padding overlaps the desert, so only its content takes the pointer. */
   .lr-cta {
     position: relative;
     z-index: 1;
     text-align: center;
     padding-top: 6rem;
     padding-bottom: 6rem;
+    pointer-events: none;
+  }
+
+  .lr-cta > :not(.lr-cowbell-row),
+  .lr-cowbell-row > * {
+    pointer-events: auto;
   }
 
   .lr-cta p {

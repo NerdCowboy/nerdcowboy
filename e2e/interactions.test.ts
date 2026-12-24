@@ -73,3 +73,11 @@ test('the cowbell producer can be stopped', async ({ page }) => {
   await expect(cowbell).toBeFocused()
   expect(await playingSequence()).toStrictEqual([])
 })
+
+test('the footer desert takes the pointer under the CTA', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  await page.locator('.lr-campfire').hover()
+  await page.locator('.lr-cactus-hit').hover()
+  await expect(page.locator('[data-waving-cactus]')).toHaveClass(/is-waving/u)
+})
