@@ -19,8 +19,7 @@
   align-items: center;
   justify-content: space-between;
   padding-top: 1.25rem;
-  padding-bottom: 1.125rem;
-  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 0.75rem;
 }
 
 .lr-brand {
