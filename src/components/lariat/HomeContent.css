@@ -179,15 +179,11 @@
     drop-shadow(0 12px 16px rgb(40 25 10 / 20%));
   cursor: grab;
   user-select: none;
-  touch-action: none;
+  -webkit-touch-callout: none;
 }
 
-/* Let thumbs scroll the page past the portrait; sideways drags still lasso. */
-@media (pointer: coarse) {
-  .lr-portrait-wrap {
-    touch-action: pan-y;
-  }
-}
+/* No touch-action here on purpose: a quick swipe scrolls the page, and a held
+   press starts the lasso (see lassoDrag.ts). */
 
 .lr-portrait-wrap.is-dragging {
   cursor: grabbing;
