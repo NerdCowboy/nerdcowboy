@@ -58,18 +58,20 @@ const stars = [
     />
   </svg>
   <svg class="lr-desert-cluster lr-desert-left" viewBox="0 0 300 130">
-    <g class="lr-ocotillo">
-      <path d="M22 130Q17 102 9 72" />
-      <path d="M22 130Q21 98 19 64" />
-      <path d="M22 130Q26 100 32 74" />
-      <path d="M22 130Q30 110 41 92" />
-      <path d="M22 130Q14 114 3 100" />
-    </g>
-    <g class="lr-bloom">
-      <circle cx="9" cy="71" r="2.2" />
-      <circle cx="19" cy="63" r="2.2" />
-      <circle cx="32" cy="73" r="2.2" />
-      <circle cx="41" cy="91" r="2" />
+    <g class="lr-desert-extra">
+      <g class="lr-ocotillo">
+        <path d="M22 130Q17 102 9 72" />
+        <path d="M22 130Q21 98 19 64" />
+        <path d="M22 130Q26 100 32 74" />
+        <path d="M22 130Q30 110 41 92" />
+        <path d="M22 130Q14 114 3 100" />
+      </g>
+      <g class="lr-bloom">
+        <circle cx="9" cy="71" r="2.2" />
+        <circle cx="19" cy="63" r="2.2" />
+        <circle cx="32" cy="73" r="2.2" />
+        <circle cx="41" cy="91" r="2" />
+      </g>
     </g>
 
     <g class="lr-cactus-fill">
@@ -110,22 +112,24 @@ const stars = [
       <ellipse cx="166" cy="82" rx="2.4" ry="3.2" />
     </g>
 
-    <g class="lr-cactus-fill">
-      <path d="M209 130V92C209 84 221 84 221 92V130Z" />
-      <path d="M221 108H226C230 108 231 105 231 102V96C231 91 237 91 237 96V103C237 110 233 114 227 114H221Z" />
-      <path d="M246 130C246 122 252 117 260 117C268 117 274 122 276 130Z" />
-    </g>
-    <g class="lr-rib">
-      <path d="M215 88V130" />
+    <g class="lr-desert-extra">
+      <g class="lr-cactus-fill">
+        <path d="M209 130V92C209 84 221 84 221 92V130Z" />
+        <path d="M221 108H226C230 108 231 105 231 102V96C231 91 237 91 237 96V103C237 110 233 114 227 114H221Z" />
+        <path d="M246 130C246 122 252 117 260 117C268 117 274 122 276 130Z" />
+      </g>
+      <g class="lr-rib">
+        <path d="M215 88V130" />
+      </g>
     </g>
     <g class="lr-tuft">
       <path d="M104 130l-4-8M104 130l0-10M104 130l4-7" />
-      <path d="M190 130l-3-6M190 130l1-8M190 130l4-5" />
-      <path d="M288 130l-3-7M288 130l1-9M288 130l4-6" />
+      <path class="lr-desert-extra" d="M190 130l-3-6M190 130l1-8M190 130l4-5" />
+      <path class="lr-desert-extra" d="M288 130l-3-7M288 130l1-9M288 130l4-6" />
     </g>
   </svg>
   <svg class="lr-desert-cluster lr-desert-right" viewBox="0 0 300 130">
-    <g class="lr-cactus-fill">
+    <g class="lr-cactus-fill lr-desert-extra">
       <path d="M40 130Q22 116 6 110Q24 122 32 130Z" />
       <path d="M40 130Q28 104 20 88Q36 108 37 130Z" />
       <path d="M41 130Q40 102 45 78Q47 104 45 130Z" />
@@ -154,30 +158,32 @@ const stars = [
       </g>
     </g>
 
-    <g class="lr-cactus-fill">
-      <path d="M224 130C224 112 229 103 236 103C243 103 248 112 248 130Z" />
-    </g>
-    <g class="lr-rib">
-      <path d="M230 108Q228 120 229 130M236 104V130M242 108Q244 120 243 130" />
-    </g>
-    <g class="lr-bloom">
-      <circle cx="232" cy="103" r="2" />
-      <circle cx="236" cy="101" r="2.2" />
-      <circle cx="240" cy="103" r="2" />
-    </g>
+    <g class="lr-desert-extra">
+      <g class="lr-cactus-fill">
+        <path d="M224 130C224 112 229 103 236 103C243 103 248 112 248 130Z" />
+      </g>
+      <g class="lr-rib">
+        <path d="M230 108Q228 120 229 130M236 104V130M242 108Q244 120 243 130" />
+      </g>
+      <g class="lr-bloom">
+        <circle cx="232" cy="103" r="2" />
+        <circle cx="236" cy="101" r="2.2" />
+        <circle cx="240" cy="103" r="2" />
+      </g>
 
-    <g class="lr-ocotillo">
-      <path d="M280 130Q274 104 266 82" />
-      <path d="M280 130Q281 100 279 70" />
-      <path d="M280 130Q286 106 294 86" />
-    </g>
-    <g class="lr-bloom">
-      <circle cx="266" cy="81" r="2" />
-      <circle cx="279" cy="69" r="2.2" />
-      <circle cx="294" cy="85" r="2" />
+      <g class="lr-ocotillo">
+        <path d="M280 130Q274 104 266 82" />
+        <path d="M280 130Q281 100 279 70" />
+        <path d="M280 130Q286 106 294 86" />
+      </g>
+      <g class="lr-bloom">
+        <circle cx="266" cy="81" r="2" />
+        <circle cx="279" cy="69" r="2.2" />
+        <circle cx="294" cy="85" r="2" />
+      </g>
     </g>
     <g class="lr-tuft">
-      <path d="M128 130l-3-7M128 130l1-9M128 130l4-6" />
+      <path class="lr-desert-extra" d="M128 130l-3-7M128 130l1-9M128 130l4-6" />
       <path d="M210 130l-3-6M210 130l1-8M210 130l4-5" />
     </g>
   </svg>

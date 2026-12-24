@@ -153,6 +153,12 @@
   right: max(0.5rem, calc(50% - 36.875rem));
 }
 
+@media (width <= 39em) {
+  .lr-desert-extra {
+    display: none;
+  }
+}
+
 .lr-cactus-fill {
   fill: var(--silhouette);
 }
