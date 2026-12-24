@@ -57,6 +57,14 @@
   transition: opacity 1.2s ease;
 }
 
+/* Phones: the CTA phone number sits at sun and moon height, so put them just
+   right of it (the cowbell row is centered, about 7rem to each side). */
+@media (width <= 39em) {
+  .lr-sun-track {
+    left: calc(50% + 8.75rem);
+  }
+}
+
 .lr-sun,
 .lr-sun-rays {
   position: absolute;
