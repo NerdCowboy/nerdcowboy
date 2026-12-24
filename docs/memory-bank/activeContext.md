@@ -17,4 +17,4 @@ The Lariat redesign on the `lariat-redesign` branch ([PR #25](https://github.com
 ## Open threads
 
 - A stash named "lariat untracked" holds untracked files from the `sw-unregister` branch. Restore it if work resumes there.
-- The 2026 resumes are generated outside the repo (Playwright HTML-to-PDF using the site's leather, stitching, and stamp assets). `public/` still has the older resume PDFs and is intentionally untouched.
+- The 2026 resumes are generated outside the repo (Playwright HTML-to-PDF using the site's leather, stitching, and stamp assets) and copied into `public/` (`brent_larson_resume.pdf` and `brent-larson-resume-no-contact-info.pdf`). Only the no-contact version is linked on the About page.
