@@ -57,22 +57,16 @@
   transition: opacity 1.2s ease;
 }
 
-/* Phones: keep the sun on the mesa, but sit it lower so it clears the CTA
-   phone number. Its resting point is now just above the mesa top. */
+/* Phones: the CTA phone number sits at sun height. The sun goes just right of
+   the number (its row is centered, about 7rem to each side); the moon goes to
+   the right edge. */
 @media (width <= 39em) {
   .lr-sun-track {
-    bottom: 1.5rem;
-    transform: translateY(-1.5rem);
+    left: calc(50% + 8.75rem);
   }
 
-  @keyframes lr-sun-track {
-    from {
-      transform: translateY(-1.5rem);
-    }
-
-    to {
-      transform: translateY(2.5rem);
-    }
+  :root[data-theme='dark'] .lr-sun-track {
+    left: calc(100% - 1.5rem);
   }
 }
 
