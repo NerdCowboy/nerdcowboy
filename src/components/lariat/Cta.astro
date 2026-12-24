@@ -20,7 +20,11 @@ import RopeDivider from './RopeDivider.astro'
 
 <style is:global>
   /* CTA */
+
+  /* Above the footer sky: on narrow screens the sun and moon rise into the CTA. */
   .lr-cta {
+    position: relative;
+    z-index: 1;
     text-align: center;
     padding-top: 6rem;
     padding-bottom: 6rem;
