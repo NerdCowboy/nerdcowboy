@@ -36,7 +36,7 @@
 }
 
 .lr-emblem {
-  width: 1.85rem;
+  width: 2.15rem;
   overflow: visible;
   fill: var(--medal-ink, currentcolor);
 }
@@ -53,8 +53,8 @@
   display: inline-grid;
   flex-shrink: 0;
   place-items: center;
-  width: 3.15rem;
-  height: 3.15rem;
+  width: 3.55rem;
+  height: 3.55rem;
   padding: 0.28rem;
   border-radius: 50%;
   background: var(--medal-fill);
@@ -67,6 +67,9 @@
 
 .lr-emblem .lr-straw {
   transform-origin: 168px 227px;
+  stroke: var(--medal-ink, currentcolor);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
 }
 
 .lr-emblem :is(.lr-emblem-band, .lr-emblem-shine) {
@@ -153,7 +156,7 @@
 }
 
 .lr-wordmark {
-  width: 10.5rem;
+  width: 11.5rem;
   fill: currentcolor;
   transform: translateY(0.0625rem);
 }
@@ -394,11 +397,17 @@
   height: 1.125rem;
 }
 
+/* Lit brass coin: the warm highlight keeps the ink emblem crisp against the dark header. */
 :root[data-theme='dark'] .lr-emblem-wrap {
-  --medal-face: var(--rope);
-  --medal-fill: var(--rope);
-  --medal-ring: var(--rope-dark);
-  --medal-edge: color-mix(in srgb, var(--rope) 55%, transparent);
+  --medal-face: #d6a067;
+  --medal-fill: radial-gradient(
+    circle at 35% 30%,
+    #f0b97e 0%,
+    #b07a45 45%,
+    #5a3a1e 100%
+  );
+  --medal-ring: rgb(242 235 225 / 35%);
+  --medal-edge: rgb(20 12 6 / 70%);
   --medal-shadow: rgb(0 0 0 / 45%);
   --medal-ink: #1a130e;
 }
@@ -430,16 +439,16 @@
   }
 
   .lr-emblem-wrap {
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 3.1rem;
+    height: 3.1rem;
   }
 
   .lr-emblem {
-    width: 1.6rem;
+    width: 1.85rem;
   }
 
   .lr-wordmark {
-    width: 9.125rem;
+    width: 10rem;
   }
 }
 
