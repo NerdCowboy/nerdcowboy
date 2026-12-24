@@ -55,10 +55,24 @@
   height: 0;
   transform: translateY(-3.125rem);
   transition: opacity 1.2s ease;
+}
 
-  /* Clear of the CTA phone number, which the sun and moon rise behind here. */
-  @media (width <= 39em) {
-    left: calc(100% - 1.5rem);
+/* Phones: keep the sun on the mesa, but sit it lower so it clears the CTA
+   phone number. Its resting point is now just above the mesa top. */
+@media (width <= 39em) {
+  .lr-sun-track {
+    bottom: 1.5rem;
+    transform: translateY(-1.5rem);
+  }
+
+  @keyframes lr-sun-track {
+    from {
+      transform: translateY(-1.5rem);
+    }
+
+    to {
+      transform: translateY(2.5rem);
+    }
   }
 }
 
