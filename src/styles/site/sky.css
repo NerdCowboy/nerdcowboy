@@ -55,6 +55,11 @@
   height: 0;
   transform: translateY(-3.125rem);
   transition: opacity 1.2s ease;
+
+  /* Clear of the CTA phone number, which the sun and moon rise behind here. */
+  @media (width <= 39em) {
+    left: calc(100% - 1.5rem);
+  }
 }
 
 .lr-sun,
